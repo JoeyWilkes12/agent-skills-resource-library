@@ -322,7 +322,9 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "The 37-skill map",
+      "What changed since September",
+      "September concerns rechecked",
+      "The 40-skill map",
       "Security review",
       "Engineering skills",
       "Productivity, misc, and beta",
@@ -333,9 +335,9 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "Skill-by-skill static evidence",
     ],
     href: "/guides/matt-pocock-skills-skillspector-review",
-    title: "Matt Pocock’s Skills for Real Engineers: all 37 reviewed",
+    title: "Matt Pocock’s Skills for Real Engineers: all 40 reviewed",
     summary:
-      "A commit-pinned, skill-by-skill review of Matt Pocock’s modular engineering collection, with SkillSpector evidence, community feedback, and a direct comparison to Obra Superpowers.",
+      "A commit-pinned, skill-by-skill review of Matt Pocock’s modular engineering collection, updated December 2026 with what changed since September, which concerns were fixed, SkillSpector and skills.sh evidence, and a comparison to Obra Superpowers.",
   },
   {
     contentTopics: [
