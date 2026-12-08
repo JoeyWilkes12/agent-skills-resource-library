@@ -1,6 +1,21 @@
 {
-  "generatedFrom": "d1b50fedd81fe33df97d72348c2d3092e07eaab5",
+  "generatedFrom": "230b6f94e730a17c054136700cf08e05586b9f4d",
   "releases": [
+    {
+      "date": "2026-12-07",
+      "sections": [
+        {
+          "type": "Changed",
+          "items": [
+            {
+              "kind": "project",
+              "text": "Update the Matt Pocock skills review to all 40 skills with December changes.",
+              "commit": "230b6f94e730a17c054136700cf08e05586b9f4d"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-10-26",
       "sections": [
@@ -10,7 +25,7 @@
             {
               "kind": "project",
               "text": "Update website dependencies to resolve security vulnerabilities.",
-              "commit": "d1b50fedd81fe33df97d72348c2d3092e07eaab5"
+              "commit": "c5910df64f580b333d5e28487aa30486d5ef0cf7"
             }
           ]
         }
