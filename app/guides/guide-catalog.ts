@@ -450,9 +450,9 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "Defensible pilot",
     ],
     href: "/guides/jetbrains-rtk-token-benchmark",
-    title: "JetBrains tests rtk: compression versus the bill",
+    title: "rtk compresses output, but the bill doesn't shrink",
     summary:
-      "A reading guide to JetBrains' rtk trial and its warning that a tool's token counter can rise while the measured agent bill does too.",
+      "JetBrains ran a token-saving hook on 86 coding tasks. It reported 96 million tokens saved while the cost of the work went up.",
   },
   {
     contentTopics: [

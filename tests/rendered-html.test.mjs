@@ -486,3 +486,21 @@ test("server-renders the independent Microsoft SkillOpt snapshot", async () => {
   assert.match(html, /526\.7M/);
   assert.match(html, /independent Resource Library assessment/i);
 });
+
+test("server-renders guide covers and data-driven diagrams as readable text", async () => {
+  const response = await renderPath("/guides/jetbrains-rtk-token-benchmark");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<img[^>]+class="guide-hero-cover"[^>]*>/);
+  assert.match(html, /\/guides\/covers\/jetbrains-rtk-token-benchmark\.svg/);
+  for (const kind of ["flow", "bars", "compare"]) {
+    assert.match(html, new RegExp(`data-guide-diagram="${kind}"`));
+  }
+  assert.equal(
+    (html.match(/<figcaption/g) ?? []).length,
+    (html.match(/data-guide-diagram=/g) ?? []).length,
+    "every diagram needs a visible caption",
+  );
+  assert.doesNotMatch(html, /```|&quot;kind&quot;/);
+});
