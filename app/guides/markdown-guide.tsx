@@ -51,7 +51,7 @@ function isTableDivider(line: string) {
 }
 
 /** Matches a standalone image with an optional quoted caption. */
-const IMAGE_LINE = /^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]+)")?\)$/;
+const IMAGE_LINE = /^!\[([^\]]*)\]\(([^()"]+?)(?:\s+"([^"]+)")?\)$/;
 
 function isBlockStart(line: string, nextLine?: string) {
   return (
@@ -111,7 +111,7 @@ export function parseMarkdownGuide(source: string): MarkdownGuide {
       continue;
     }
 
-    const codeFenceMatch = line.match(/^```([\w-]*)$/);
+    const codeFenceMatch = line.match(/^```\s*([\w-]*)$/);
     if (codeFenceMatch) {
       const codeLines: string[] = [];
       while (index + 1 < lines.length) {

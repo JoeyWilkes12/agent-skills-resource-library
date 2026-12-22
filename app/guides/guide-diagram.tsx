@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { barGeometry, checkDiagram, type DiagramTone, type GuideDiagramSpec } from "./guide-diagram-spec";
 import { GuideFigure } from "./guide-figure";
 
+// Lists set role="list" because Safari drops list semantics when markers are hidden.
 const toneClass = (tone: DiagramTone = "neutral") => `is-${tone}`;
 
 /** Draws the connector between steps; it turns downward on narrow screens. */
@@ -16,7 +17,7 @@ function Arrow() {
 function FlowDiagram({ loop, steps }: Extract<GuideDiagramSpec, { kind: "flow" }>) {
   return (
     <>
-      <ol className="guide-diagram-flow" data-count={steps.length}>
+      <ol className="guide-diagram-flow" role="list" data-count={steps.length}>
         {steps.map((step, index) => (
           <li key={step.label}>
             <div className={`guide-diagram-node ${toneClass(step.tone)}`}>
@@ -42,7 +43,7 @@ function FlowDiagram({ loop, steps }: Extract<GuideDiagramSpec, { kind: "flow" }
 
 function DecisionDiagram({ otherwise, questions }: Extract<GuideDiagramSpec, { kind: "decision" }>) {
   return (
-    <ol className="guide-diagram-decision">
+    <ol className="guide-diagram-decision" role="list">
       {questions.map((item) => (
         <li key={item.question}>
           <b className="guide-diagram-question">{item.question}</b>
@@ -70,7 +71,7 @@ function CompareDiagram({ columns }: Extract<GuideDiagramSpec, { kind: "compare"
         <div className={`guide-diagram-column ${toneClass(column.tone)}`} key={column.label}>
           <b>{column.label}</b>
           {column.note ? <span>{column.note}</span> : null}
-          <ul>
+          <ul role="list">
             {column.items.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
@@ -83,7 +84,7 @@ function LayersDiagram({ axis, layers }: Extract<GuideDiagramSpec, { kind: "laye
   return (
     <div className="guide-diagram-layers">
       {axis ? <p className="guide-diagram-axis">{axis.from}</p> : null}
-      <ol>
+      <ol role="list">
         {layers.map((layer) => (
           <li className={`guide-diagram-node ${toneClass(layer.tone)}`} key={layer.label}>
             <b>{layer.label}</b>
@@ -101,15 +102,17 @@ function BarsDiagram({ bars, measure }: Extract<GuideDiagramSpec, { kind: "bars"
   return (
     <div className="guide-diagram-bars" style={{ "--zero": `${geometry.zero}%` } as CSSProperties}>
       <p className="guide-diagram-measure">{measure}</p>
-      <ul>
+      <ul role="list">
         {bars.map((bar, index) => (
           <li key={bar.label}>
             <span className="guide-diagram-bar-label">{bar.label}</span>
             <span aria-hidden="true" className="guide-diagram-track">
-              <span
-                className={toneClass(bar.tone)}
-                style={{ left: `${geometry.bars[index].left}%`, width: `${geometry.bars[index].width}%` }}
-              />
+              {geometry.bars[index].width > 0 ? (
+                <span
+                  className={toneClass(bar.tone)}
+                  style={{ left: `${geometry.bars[index].left}%`, width: `${geometry.bars[index].width}%` }}
+                />
+              ) : null}
             </span>
             <b>{bar.display}</b>
           </li>
@@ -120,15 +123,16 @@ function BarsDiagram({ bars, measure }: Extract<GuideDiagramSpec, { kind: "bars"
 }
 
 function ShareDiagram({ parts, whole }: Extract<GuideDiagramSpec, { kind: "share" }>) {
+  const total = parts.reduce((sum, part) => sum + part.value, 0);
   return (
     <div className="guide-diagram-share">
       <p className="guide-diagram-measure">{whole}</p>
       <div aria-hidden="true" className="guide-diagram-share-bar">
         {parts.map((part) => (
-          <span className={toneClass(part.tone)} key={part.label} style={{ flexGrow: part.value }} />
+          <span className={toneClass(part.tone)} key={part.label} style={{ flexGrow: (part.value / total) * 100 }} />
         ))}
       </div>
-      <ul>
+      <ul role="list">
         {parts.map((part) => (
           <li key={part.label}>
             <span aria-hidden="true" className={`guide-diagram-key ${toneClass(part.tone)}`} />

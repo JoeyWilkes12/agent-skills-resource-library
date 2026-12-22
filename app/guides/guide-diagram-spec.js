@@ -18,16 +18,21 @@ const LIST_LIMITS = {
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
+const isOptionalText = (value) => value === undefined || isText(value);
 
 const ITEM_CHECKS = {
-  flow: (step) => isText(step.label),
+  flow: (step) => isText(step.label) && isOptionalText(step.detail) && isOptionalText(step.stat),
   decision: (item) =>
     isText(item.question) &&
     ["Yes", "No"].includes(item.exit?.when) &&
     isText(item.exit?.outcome),
   compare: (column) =>
-    isText(column.label) && Array.isArray(column.items) && column.items.length > 0 && column.items.every(isText),
-  layers: (layer) => isText(layer.label),
+    isText(column.label) &&
+    isOptionalText(column.note) &&
+    Array.isArray(column.items) &&
+    column.items.length > 0 &&
+    column.items.every(isText),
+  layers: (layer) => isText(layer.label) && isOptionalText(layer.detail),
   bars: (bar) =>
     isText(bar.label) && isText(bar.display) && isNumber(bar.value) && (bar.from === undefined || isNumber(bar.from)),
   share: (part) => isText(part.label) && isText(part.display) && isNumber(part.value) && part.value > 0,
@@ -46,24 +51,37 @@ export function checkDiagram(spec) {
     fail("source needs both a label and an href");
   }
 
-  const limits = LIST_LIMITS[spec.kind];
-  if (!limits) fail(`unknown kind "${spec.kind}"; use ${Object.keys(LIST_LIMITS).join(", ")}`);
+  if (typeof spec.kind !== "string" || !Object.hasOwn(LIST_LIMITS, spec.kind)) {
+    fail(`unknown kind "${spec.kind}"; use ${Object.keys(LIST_LIMITS).join(", ")}`);
+  }
+  const checkTone = (tone) => {
+    if (tone !== undefined && !DIAGRAM_TONES.includes(tone)) {
+      fail(`unknown tone "${tone}"; use ${DIAGRAM_TONES.join(", ")}`);
+    }
+  };
 
-  const [key, minimum, maximum] = limits;
+  const [key, minimum, maximum] = LIST_LIMITS[spec.kind];
   const items = spec[key];
   if (!Array.isArray(items) || items.length < minimum || items.length > maximum) {
     fail(`${spec.kind} needs ${minimum} to ${maximum} ${key}`);
   }
   items.forEach((item, index) => {
-    if (!ITEM_CHECKS[spec.kind](item)) fail(`${key} item ${index + 1} is incomplete`);
-    const tone = item.tone ?? item.exit?.tone;
-    if (tone !== undefined && !DIAGRAM_TONES.includes(tone)) {
-      fail(`unknown tone "${tone}"; use ${DIAGRAM_TONES.join(", ")}`);
-    }
+    if (!item || !ITEM_CHECKS[spec.kind](item)) fail(`${key} item ${index + 1} is incomplete`);
+    checkTone(item.tone);
+    checkTone(item.exit?.tone);
   });
 
-  if (spec.kind === "decision" && !isText(spec.otherwise?.outcome)) {
-    fail("decision needs an otherwise outcome for readers who pass every question");
+  if (spec.kind === "flow" && !isOptionalText(spec.loop)) {
+    fail("loop needs to be a sentence");
+  }
+  if (spec.kind === "layers" && spec.axis !== undefined && !(isText(spec.axis?.from) && isText(spec.axis?.to))) {
+    fail("axis needs both a from and a to label");
+  }
+  if (spec.kind === "decision") {
+    if (!isText(spec.otherwise?.outcome)) {
+      fail("decision needs an otherwise outcome for readers who pass every question");
+    }
+    checkTone(spec.otherwise.tone);
   }
   if (spec.kind === "bars" && !isText(spec.measure)) {
     fail("bars needs a measure naming the one quantity every bar shares");
