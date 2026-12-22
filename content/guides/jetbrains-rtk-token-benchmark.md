@@ -36,18 +36,18 @@ You can run the same estimate on your own transcripts. If the ceiling is 3%, no 
 
 ## What the paired runs measured
 
-JetBrains ran [SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks in pairs: the same task, model and settings, with rtk v0.43.0 as the only difference. The model was Claude Sonnet 5, and all 86 tasks ran once at low effort and again at high effort.
+JetBrains ran [SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks in pairs: the same task, model and settings, with rtk v0.43.0 as the only difference. The model was Claude Sonnet 5, and all 86 tasks ran once at low effort and again at high effort. A task that errored in either arm was left out of the comparison, which leaves 80 pairs at low effort and 71 at high.
 
 ```diagram
 {
   "kind": "bars",
   "title": "Tasks that used rtk most got more expensive",
-  "measure": "Change in cost per task with rtk installed, compared with the same task without it",
+  "measure": "Median change in cost per task with rtk installed, compared with the same task without it",
   "bars": [
     { "label": "Hook rewrote many commands", "value": 24, "display": "about +24%", "tone": "stop" },
     { "label": "Hook rewrote few commands", "value": 5, "display": "+5%", "tone": "neutral" },
-    { "label": "All tasks, low effort", "value": 7.6, "display": "+7.6%", "tone": "accent" },
-    { "label": "All tasks, high effort", "value": 0.1, "display": "+0.1%", "tone": "accent" }
+    { "label": "All 80 pairs, low effort", "value": 7.6, "display": "+7.6%", "tone": "accent" },
+    { "label": "All 71 pairs, high effort", "value": 0.1, "display": "+0.1%", "tone": "accent" }
   ],
   "caption": "The first two bars split the low-effort run by how often the hook fired. The low-effort increase is statistically significant (p = 0.004). The high-effort figure is not distinguishable from zero (p = 0.99).",
   "source": { "label": "JetBrains, findings 2 and 3", "href": "https://blog.jetbrains.com/ai/2026/07/rtk-claude-code-token-savings/" }
@@ -56,7 +56,7 @@ JetBrains ran [SkillsBench](https://github.com/benchflow-ai/skillsbench) tasks i
 
 At low effort the agent also took 13.8% more turns. JetBrains read the transcripts and found no single cause: one kind of `find` command that rtk rewrote incorrectly, a few files read a second time after compression, and a lot of ordinary variation. The penalty did not reappear at high effort, and JetBrains is careful not to claim it knows why.
 
-Quality was a tie. At low effort rtk scored better on five tasks, worse on four and the same on 71. One task could not run at all, because rtk's binary needed a newer version of a system library (glibc) than the task's container had.
+Quality was a tie. At low effort rtk scored better on five tasks, worse on four and the same on 71. At high effort the split was 5, 4 and 62. One task could not run at all, because rtk's binary needed a newer version of a system library (glibc) than the task's container had.
 
 ## Why the tool's own counter disagreed
 
