@@ -1,20 +1,14 @@
 import { GuideBlocks, type MarkdownGuide } from "./markdown-guide";
+import { GuideHero, GuideTrustReceipt, type GuideCover, type GuideTrustReceiptContent } from "./guide-hero";
 import { GuideReadingLayout } from "./guide-reading-layout";
 import { SiteHeader } from "../site-header";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-type GuideTrustReceipt = {
-  sourceClass: string;
-  lastVerified: string;
-  interactionMode: string;
-  effects: string;
-  outcome: string;
-};
-
 export function MarkdownGuidePage({
   backHref = "/guides",
   backLabel = "Back to guides",
+  cover,
   eyebrow,
   download,
   guide,
@@ -24,11 +18,12 @@ export function MarkdownGuidePage({
 }: {
   backHref?: string;
   backLabel?: string;
+  cover?: GuideCover;
   eyebrow: string;
   download?: { href: string; filename: string };
   guide: MarkdownGuide;
   path: string;
-  trustReceipt?: GuideTrustReceipt;
+  trustReceipt?: GuideTrustReceiptContent;
   numbered?: boolean;
 }) {
   const articleSections = guide.sections.filter((section) => section.id !== "contents");
@@ -44,53 +39,24 @@ export function MarkdownGuidePage({
       <article
         className={`guide-article prose-guide${trustReceipt ? " prose-guide-with-receipt" : ""}`}
       >
-        <header className="guide-hero prose-guide-hero">
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{guide.title}</h1>
-          {deckLines?.length ? (
-            <div className="prose-guide-deck">
-              {deckLines.map((line) => <p key={line}>{line}</p>)}
-            </div>
+        <GuideHero
+          actions={download ? (
+            <a
+              className="guide-hero-download"
+              href={`${basePath}${download.href}`}
+              download={download.filename}
+            >
+              Download Markdown ↓
+            </a>
           ) : null}
-          {download ? (
-            <div className="guide-hero-actions">
-              <a
-                className="guide-hero-download"
-                href={`${basePath}${download.href}`}
-                download={download.filename}
-              >
-                Download Markdown ↓
-              </a>
-            </div>
-          ) : null}
-        </header>
+          cover={cover}
+          eyebrow={eyebrow}
+          title={guide.title}
+        >
+          {deckLines?.length ? deckLines.map((line) => <p key={line}>{line}</p>) : null}
+        </GuideHero>
 
-        {trustReceipt ? (
-          <section className="guide-trust-receipt" aria-label="Guide trust receipt">
-            <dl>
-              <div>
-                <dt>Source</dt>
-                <dd>{trustReceipt.sourceClass}</dd>
-              </div>
-              <div>
-                <dt>Last verified</dt>
-                <dd>{trustReceipt.lastVerified}</dd>
-              </div>
-              <div>
-                <dt>Reading mode</dt>
-                <dd>{trustReceipt.interactionMode}</dd>
-              </div>
-              <div className="guide-trust-receipt-effects">
-                <dt>Linked workflow effects</dt>
-                <dd>{trustReceipt.effects}</dd>
-              </div>
-              <div>
-                <dt>Outcome</dt>
-                <dd>{trustReceipt.outcome}</dd>
-              </div>
-            </dl>
-          </section>
-        ) : null}
+        {trustReceipt ? <GuideTrustReceipt receipt={trustReceipt} /> : null}
 
         <GuideReadingLayout
           className="prose-guide-reading-layout"
