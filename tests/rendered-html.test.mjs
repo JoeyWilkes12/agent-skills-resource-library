@@ -151,10 +151,10 @@ test("server-renders the controlled variation guide", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Controlled variation: the capability and control problem/);
-  assert.match(html, /Nondeterminism is a system property/);
-  assert.match(html, /A variability budget is more useful/);
-  assert.match(html, /Flexible reasoning\. Explicit method\. Deterministic mechanics/);
+  assert.match(html, /<h1>Decide where your agent is allowed to vary<\/h1>/);
+  assert.match(html, /Put each rule where it can hold/);
+  assert.match(html, /Escalation when the agent meets prohibited data/);
+  assert.match(html, /a validation step that blocks the run or a required approval/);
   assert.doesNotMatch(html, /last_verified|status: Published/);
 });
 

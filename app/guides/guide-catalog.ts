@@ -168,21 +168,23 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Generative flexibility",
-      "Nondeterminism as a system property",
-      "Four levels of reproducibility",
+      "Controlled variation",
+      "Nondeterminism",
+      "Setting the temperature to zero",
       "Repeated-run reliability",
-      "Variability budgets",
+      "pass@k and pass^k",
+      "Vendor security review example",
       "Skills and deterministic scripts",
       "Guardrails and evals",
-      "Vendor-risk review example",
-      "Constraint violation rates",
-      "Accountable human judgment",
+      "Say what has to repeat",
+      "Test the spread before you rely on it",
+      "Violation rates and the rule of three",
+      "Human approval",
     ],
     href: "/guides/controlled-variation-agent-nondeterminism",
-    title: "Controlled variation: the capability and control problem of AI agents",
+    title: "Decide where your agent is allowed to vary",
     summary:
-      "Why agent flexibility creates both novel problem-solving value and reliability risk—and how Skills, scripts, guardrails, and evals control the tradeoff.",
+      "Agents can take a different route every time. Which steps benefit from that, which need a check the model can't skip, and how to measure the spread.",
   },
   {
     contentTopics: [
