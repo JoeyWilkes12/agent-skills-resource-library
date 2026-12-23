@@ -170,6 +170,24 @@ export default function ObraSuperpowersSkillSpectorReview() {
                 and added a fifteenth skill, so scan the version you would
                 actually install.
               </p>
+              <GuideFigure caption="The 14 skills in the reviewed commit, in the README's four groups.">
+                <div className="superpowers-theme-image superpowers-theme-image-light">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt={mapAlt}
+                    className="spectrum-image"
+                    src={`${basePath}/images/obra-superpowers-skills-overview-light.jpg`}
+                  />
+                </div>
+                <div className="superpowers-theme-image superpowers-theme-image-dark">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt={mapAlt}
+                    className="spectrum-image"
+                    src={`${basePath}/images/obra-superpowers-skills-overview-dark.jpg`}
+                  />
+                </div>
+              </GuideFigure>
             </div>
 
             <section className="prose-guide-section" id="read-the-findings">
@@ -340,29 +358,11 @@ export default function ObraSuperpowersSkillSpectorReview() {
             <section className="prose-guide-section" id="overview-map">
               <h2>How the 14 skills fit together</h2>
               <p>
-                The README sorts the skills into testing, debugging,
-                collaboration and meta, meaning skills about skills. Nine of the
-                14 are in collaboration. The groups describe purpose and have
-                nothing to do with risk.
+                The map at the top of this page uses the README&apos;s groups:
+                testing, debugging, collaboration and meta, meaning skills about
+                skills. Nine of the 14 are in collaboration. The groups describe
+                purpose and have nothing to do with risk.
               </p>
-              <GuideFigure caption="The 14 skills in the reviewed commit, in the README's four groups.">
-                <div className="superpowers-theme-image superpowers-theme-image-light">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    alt={mapAlt}
-                    className="spectrum-image"
-                    src={`${basePath}/images/obra-superpowers-skills-overview-light.jpg`}
-                  />
-                </div>
-                <div className="superpowers-theme-image superpowers-theme-image-dark">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    alt={mapAlt}
-                    className="spectrum-image"
-                    src={`${basePath}/images/obra-superpowers-skills-overview-dark.jpg`}
-                  />
-                </div>
-              </GuideFigure>
               <GuideDiagram
                 spec={{
                   kind: "flow",

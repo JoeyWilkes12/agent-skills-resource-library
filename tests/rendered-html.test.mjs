@@ -522,3 +522,14 @@ test("every guide cover exists, has useful alt text, and leaves no diagram uncap
     }
   }
 });
+
+test("shows the Superpowers skill map right after the introduction, in both themes", async () => {
+  const response = await renderPath("/guides/obra-superpowers-skillspector-review");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  for (const theme of ["light", "dark"]) {
+    const map = html.search(new RegExp(`<img[^>]+src="/images/obra-superpowers-skills-overview-${theme}\\.jpg"`));
+    assert.ok(map > 0 && map < html.indexOf('id="read-the-findings"'), `the ${theme} map belongs near the top`);
+  }
+});
