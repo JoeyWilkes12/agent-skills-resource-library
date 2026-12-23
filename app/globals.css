@@ -1864,6 +1864,7 @@ footer p:first-child {
 
 .guide-hero-actions a {
   display: inline-flex;
+  gap: 0.35em;
   min-height: 44px;
   align-items: center;
   padding: 10px 16px;
@@ -2173,6 +2174,7 @@ footer p:first-child {
 }
 
 .guide-checklist-preview-header h2 {
+  color: var(--ink);
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.6rem, 5vw, 4.6rem);
@@ -3290,9 +3292,6 @@ footer p:first-child {
 }
 
 .guide-resource-link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.22em;
   color: var(--link-evidence);
   font-weight: 720;
   text-decoration-line: underline;
@@ -3302,10 +3301,17 @@ footer p:first-child {
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
+/* Keeps the arrow on the same line as the last word when a link wraps. */
+.guide-resource-link-end {
+  white-space: nowrap;
+}
+
 .guide-resource-link-icon {
+  display: inline-block;
   width: 0.86em;
   height: 0.86em;
-  flex: 0 0 auto;
+  margin-left: 0.22em;
+  vertical-align: baseline;
   transition: transform 160ms ease;
 }
 
@@ -3334,6 +3340,24 @@ footer p:first-child {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.12rem;
   line-height: 1.55;
+}
+
+:root[data-theme="dark"] .guide-checklist-preview-header h2 {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .prose-guide-section blockquote,
+:root[data-theme="dark"] .prose-guide-intro blockquote {
+  color: var(--theme-text);
+  background: var(--theme-surface-soft);
+}
+
+.prose-guide-section .guide-callout p {
+  margin: 0 0 14px;
+}
+
+.prose-guide-section .guide-callout p:last-child {
+  margin-bottom: 0;
 }
 
 .prose-guide-section .spectrum-list,

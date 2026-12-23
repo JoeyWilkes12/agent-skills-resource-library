@@ -357,7 +357,7 @@ test("server-renders the downloadable SkillSpector Review v2 guide", async () =>
   assert.match(html, /download="skillspector-review-v2\.zip"/);
   assert.match(
     html,
-    /<a class="guide-resource-link" href="\/guides\/skillspector-skill-demo">v1 anatomy guide<svg/,
+    /<a class="guide-resource-link" href="\/guides\/skillspector-skill-demo">v1 anatomy <span class="guide-resource-link-end">guide<svg/,
   );
   assert.doesNotMatch(
     html,
@@ -425,7 +425,7 @@ test("server-renders the Matt Pocock skill-by-skill security review", async () =
   assert.match(html, /href="https:\/\/www\.reddit\.com\/r\/vibecoding\/comments\/1uxvmle\/superpowers_or_mattpocock\/"/);
   assert.equal((html.match(/class="guide-resource-link"/g) ?? []).length >= 5, true);
   assert.equal((html.match(/class="guide-resource-link-icon"/g) ?? []).length >= 5, true);
-  assert.match(html, /class="guide-resource-link"[^>]*>Rhi’s running review<svg/);
+  assert.match(html, /class="guide-resource-link"[^>]*>Rhi’s running <span class="guide-resource-link-end">review<svg/);
 });
 
 test("server-renders the attributed Anthropic verbatim guide", async () => {
@@ -437,7 +437,7 @@ test("server-renders the attributed Anthropic verbatim guide", async () => {
   const html = await response.text();
   assert.match(html, /Anthropic’s Complete Guide For Building Skills For Claude \[VERBATIM\]/);
   assert.match(html, /Anthropic(?:&apos;|&#x27;|')s work, presented without edits/);
-  assert.match(html, /Original publisher-hosted PDF/);
+  assert.match(html, /Original publisher-hosted <span class="guide-resource-link-end">PDF</);
   assert.match(
     html,
     /https:\/\/resources\.anthropic\.com\/hubfs\/The-Complete-Guide-to-Building-Skill-for-Claude\.pdf/,
@@ -503,4 +503,22 @@ test("server-renders guide covers and data-driven diagrams as readable text", as
     "every diagram needs a visible caption",
   );
   assert.doesNotMatch(html, /```|&quot;kind&quot;/);
+});
+
+test("every guide cover exists, has useful alt text, and leaves no diagram uncaptioned", async () => {
+  for (const file of await guideHtmlFiles()) {
+    const html = await readFile(file, "utf8");
+    const covers = html.match(/<img[^>]*class="guide-hero-cover"[^>]*>/g) ?? [];
+    assert.ok(covers.length <= 1, `${file.pathname} should have at most one cover`);
+    for (const cover of covers) {
+      const source = cover.match(/src="[^"]*(\/guides\/covers\/[a-z0-9-]+\.svg)"/)?.[1];
+      assert.ok(source, `${file.pathname} has a cover outside /guides/covers`);
+      await readFile(new URL(`../public${source}`, import.meta.url));
+      assert.ok((cover.match(/alt="([^"]*)"/)?.[1] ?? "").length > 40, `${file.pathname} needs descriptive cover alt text`);
+    }
+    const diagrams = html.match(/<figure class="guide-figure guide-diagram [\s\S]*?<\/figure>/g) ?? [];
+    for (const diagram of diagrams) {
+      assert.match(diagram, /<figcaption>[\s\S]*\S[\s\S]*<\/figcaption>/, `${file.pathname} has a diagram without a caption`);
+    }
+  }
 });
