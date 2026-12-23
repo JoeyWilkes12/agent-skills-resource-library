@@ -430,14 +430,15 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "Terse agent narration",
       "Advertised 65% token saving",
       "Measured 8.5% saving",
-      "Results that generalize",
-      "Enterprise FinOps takeaway",
-      "Defensible pilot",
+      "One task reversed the cost result",
+      "When it's worth turning on",
+      "Caveman has changed since the test",
+      "Paired pilot",
     ],
     href: "/guides/jetbrains-caveman-token-benchmark",
-    title: "JetBrains tests Caveman: real token savings",
+    title: "Caveman trims 8.5% of a coding agent's output",
     summary:
-      "A reading guide to JetBrains' paired benchmark of terse agent narration, where the advertised 65% saving became 8.5% on real coding-agent work.",
+      "The skill advertised 65%. JetBrains ran 82 paired tasks and found that most of what an agent writes is code and commands that Caveman leaves alone.",
   },
   {
     contentTopics: [
