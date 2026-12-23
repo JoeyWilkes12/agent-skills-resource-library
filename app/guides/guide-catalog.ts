@@ -73,14 +73,16 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "Error discovery",
       "LLM judges",
       "Held-out human labels",
+      "Code checks",
+      "Synthetic test data",
       "RAG grounding",
       "SkillSpector",
       "skills.sh security audits",
     ],
     href: "/guides/ai-evals-short-guide",
-    title: "AI evals: a quick guide",
+    title: "AI evals: read your traces first",
     summary:
-      "Start with human trace review, choose practical evaluation checks, and inspect scoped security results for all nine evals-skills packages.",
+      "Nine open-source skills for running evals with a coding agent: which one to start with, how to turn traces into checks, and what a security review of all nine found.",
   },
   {
     contentTopics: [
