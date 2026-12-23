@@ -357,19 +357,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "A reusable operating procedure",
-      "Frontmatter makes the workflow discoverable",
-      "Ordered behavior",
-      "Implicit activation",
-      "NVIDIA SkillSpector",
-      "Safety boundaries",
       "Codex skill anatomy",
-      "Skill-authoring checklist",
+      "SKILL.md",
+      "openai.yaml",
+      "The name and description decide when it runs",
+      "The body is a procedure in a fixed order",
+      "Implicit activation",
+      "Acting without being asked drew a finding",
+      "The skill says where its permission ends",
+      "Check your own skill against this one",
+      "NVIDIA SkillSpector",
     ],
     href: "/guides/skillspector-skill-demo",
-    title: "What an agent skill looks like: SkillSpector Review",
+    title: "What's inside an agent skill",
     summary:
-      "An annotated walkthrough of a real Codex skill that turns a security policy into a discoverable, reusable workflow.",
+      "A real skill taken apart: the two files it needs, the description that decides when it runs, and the line that drew a scanner finding.",
   },
   {
     contentTopics: [
