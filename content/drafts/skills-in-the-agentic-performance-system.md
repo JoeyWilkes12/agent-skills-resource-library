@@ -14,7 +14,7 @@ A model does not perform professional work by itself. Neither does a Skill.
 
 The outcome comes from a configured system: a task given to a particular model, operating under instructions, with selected context, data, tools, permissions, software, runtime behavior, and human oversight. Change any one of those conditions and the result can change.
 
-This suggests a useful expansion of the [Spectrum of skill sophistication](./spectrum-of-skill-sophistication):
+This suggests a useful expansion of the [Spectrum of skill sophistication](/guides/spectrum-of-skill-sophistication):
 
 > **A professional outcome is a property of the whole agentic system, not a property of the model or Skill alone.**
 
@@ -414,7 +414,7 @@ That preserves the accessibility of Skills while giving the audience a path towa
 
 ## Online sources that help describe the framework
 
-For a deeper, annotated bibliography organized by AAIF/Linux Foundation, Amazon, Anthropic, OpenAI, Google, Microsoft, research papers, and O'Reilly Radar, see the [Agentic performance source library](../research/agentic-performance-source-library.md). It identifies the evidence type, maps each source to the seven performance levers, and separates peer-reviewed work from arXiv preprints and practitioner commentary.
+For a deeper, annotated bibliography organized by AAIF/Linux Foundation, Amazon, Anthropic, OpenAI, Google, Microsoft, research papers, and O'Reilly Radar, see the [Agentic performance source library](/guides/agentic-performance-source-library). It identifies the evidence type, maps each source to the seven performance levers, and separates peer-reviewed work from arXiv preprints and practitioner commentary.
 
 The Agentic AI Foundation is especially useful as a map of the open interfaces around agentic systems. Its three founding project contributions were MCP, goose, and AGENTS.md; its [current project index](https://github.com/aaif) also lists agentgateway and Agent2Agent. Its working groups on accuracy and reliability, observability and traceability, identity and trust, security and privacy, governance, and workflow integration show where the surrounding ecosystem is trying to turn interoperability into production discipline.
 
