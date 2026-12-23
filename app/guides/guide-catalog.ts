@@ -109,21 +109,25 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Executive summary",
-      "Skill, tool, and plugin",
-      "Personalized Skills",
+      "Literature review",
+      "SkillsBench",
+      "Agents often miss the right skill",
+      "Personalized skills",
       "Task-matched guidance",
       "Retrieval and context",
       "Plugins and tools",
-      "Capability gain is not packaging gain",
-      "Evaluation design",
-      "Product architecture",
+      "Plugin packaging",
+      "Decide whether to add a skill",
+      "Test it on your own work",
+      "What these studies leave open",
+      "Memory and tool-use studies",
+      "MCP and plugin standards",
       "Security and cost",
     ],
     href: "/guides/skills-plugins-impact",
-    title: "Literature review of Skills Efficacy",
+    title: "What the research says about agent skills and plugins",
     summary:
-      "A research synthesis on personalized Skills, task-matched guidance, retrieval, plugin packaging, cost, and security—with the full supporting notes.",
+      "Skills help most when someone has already matched them to the task. A literature review of the measured gains, the failures and what nobody has tested yet.",
   },
   {
     contentTopics: [
