@@ -305,20 +305,23 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "The fourteen-skill map",
-      "What each category does",
-      "Static scan at a glance",
-      "Per-skill results and JSON evidence",
-      "How to read the findings",
-      "Archived ChatGPT thread",
+      "Obra Superpowers",
+      "What the flagged lines say",
+      "Settle these points before you install",
+      "Results for all 14 skills",
+      "How the 14 skills fit together",
+      "Solve rates in two tests",
+      "What the scan can't show",
       "Commit-pinned review",
       "NVIDIA SkillSpector",
+      "Per-skill JSON evidence",
+      "Archived ChatGPT thread",
       "Sources and audit files",
     ],
     href: "/guides/obra-superpowers-skillspector-review",
-    title: "Obra Superpowers: 14 skills and a SkillSpector review",
+    title: "Superpowers: what 46 scanner findings come down to",
     summary:
-      "A commit-pinned map of Obra's 14-skill workflow, with per-skill static findings, JSON evidence, and the archived research thread that started the review.",
+      "A static scan rated three of Obra's 14 skills high or critical. Read line by line, the alerts leave a short list of things to settle before you install.",
   },
   {
     contentTopics: [
