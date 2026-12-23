@@ -189,20 +189,23 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "How to use this library",
       "A twelve-resource starting shelf",
+      "What changed since August 2026",
+      "Which source to cite for which claim",
+      "What the sources agree on",
       "Agentic AI Foundation and the Linux Foundation",
+      "Amazon Web Services",
       "Anthropic, OpenAI, Google, and Microsoft",
       "Research papers and benchmarks",
       "O'Reilly Radar",
-      "Independent trust and lifecycle baselines",
-      "Reading paths for different audiences",
-      "Citation hygiene",
+      "Independent risk and monitoring frameworks",
+      "NIST risk framework 2.0 draft",
+      "Reading paths by job",
     ],
     href: "/guides/agentic-performance-source-library",
     title: "Agentic performance source library",
     summary:
-      "An annotated, source-labeled reading map spanning AAIF, major providers, research papers, and O'Reilly Radar.",
+      "About ninety annotated sources on what makes AI agents work well, a twelve-item starting shelf, and advice on which source to cite for which claim.",
   },
   {
     contentTopics: [
