@@ -394,19 +394,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "Optimization loop",
-      "Skill definition becomes trainable text",
-      "Developer experience",
-      "Evaluator and evaluation layer",
-      "Research maturity",
-      "Total cost",
-      "Authority boundary",
-      "Agentic self-service",
-      "Measured adoption decision",
+      "Pilot-capable, not ready for unattended self-evolution",
+      "What has changed since August",
+      "How SkillOpt edits a skill",
+      "What you have to build yourself",
+      "Evaluator and task set",
+      "How far to trust the published results",
+      "What a run costs",
+      "Keep permissions out of the search",
+      "When to adopt the edited skill",
+      "SkillOpt-Sleep",
     ],
     href: "/guides/microsoft-skillopt-third-party-snapshot",
-    title: "Microsoft SkillOpt: third-party developer snapshot",
+    title: "Microsoft SkillOpt: worth a pilot, if you can score the work",
     summary:
-      "An independent developer review of SkillOpt's maturity, operating costs, security boundaries, and fit for governed self-service skills.",
+      "SkillOpt improves a skill by testing small edits against your own tasks. What to build first, what a run costs and why it isn't ready to run unattended.",
   },
   {
     contentTopics: [
