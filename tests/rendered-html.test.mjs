@@ -226,11 +226,11 @@ test("server-renders the enterprise presenter-readiness guide", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Enterprise training on skills for AI agents/);
-  assert.match(html, /What a prepared answer should sound like/);
-  assert.match(html, /Twenty-minute presentation readiness check/);
-  assert.match(html, /Role-based pressure test/);
-  assert.match(html, /A skill can make a professional method reusable/);
+  assert.match(html, /<h1>Questions to expect when you teach agent skills at work<\/h1>/);
+  assert.match(html, /What a prepared answer sounds like/);
+  assert.match(html, /What each role will press you on/);
+  assert.match(html, /Rehearse this before the session/);
+  assert.match(html, /Keep passwords, keys and account identities out of the skill/);
   assert.doesNotMatch(html, /setlocale|last_verified|status: Published/);
 });
 

@@ -1,568 +1,283 @@
 ---
-title: Enterprise training on skills for AI agents: presenter readiness questions
+title: Questions to expect when you teach agent skills at work
 type: Guide
 status: Published
-last_verified: 2026-08-26
+last_verified: 2026-12-22
 ---
 
-# Enterprise training on skills for AI agents: presenter readiness questions
+# Questions to expect when you teach agent skills at work
 
-*A presenter-facing question bank for preparing a clear, credible 20-minute enterprise introduction to agent skills.*
+*Preparation for anyone giving a short enterprise training on agent skills, around 20 minutes, to a mixed audience. Four answers depend on the product you demo, and one of them changed in December 2026.*
 
-## Purpose of this guide
+Most questions about agent skills have answers you can prepare well in advance. Four don't: how the agent picks a skill, which copy runs when two share a name, what a skill's tool list permits, and how an administrator hands a skill to everyone. Claude Code, Codex and GitHub Copilot each answer those differently. Look them up for the product your audience uses, in the same week you present.
 
-This is a preparation guide for presenters delivering an approximately 20-minute enterprise introduction to skills for AI agents. It is not a quiz for the audience and it is not a list of facts that must all fit on the slides.
+You won't have time to cover everything below in the talk. Read through it, mark the questions you couldn't answer in a sentence or two, and spend your preparation there.
 
-The questions below are examples of what a thoughtful audience may ask when they connect the presentation to real work. Use them to test whether the presenters can explain the topic clearly, recognize its boundaries, and respond honestly when the answer depends on the platform, workflow, or risk involved.
+## Four answers to look up the week you present
 
-The goal is not to memorize a perfect response to every question. The goal is to be able to:
+This is what the official documentation said on December 22, 2026.
 
-- define the important concepts in plain language;
-- connect them to a credible enterprise use case;
-- distinguish demonstrated capability from production readiness;
-- explain what changes as data sensitivity, permissions, and autonomy increase;
-- identify who must own decisions that the technology cannot make by itself; and
-- know which claims require current platform documentation or organizational policy.
+| Question | Claude Code | Codex | GitHub Copilot |
+| --- | --- | --- | --- |
+| How does the agent pick a skill? | Matches your request against each skill's [description](https://code.claude.com/docs/en/skills). With many skills installed, some descriptions [get cut](https://code.claude.com/docs/en/skills#skill-descriptions-are-cut-short) | From Codex CLI 0.176.0, the model sees only each skill's [name](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli) and location by default. A setting brings descriptions back | Uses your prompt and the skill's [description](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills#how-copilot-uses-agent-skills) |
+| Which copy runs when two share a name? | [Enterprise copy](https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name) first, then personal, then project | [Not merged](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills), and both can appear in the picker | In Copilot CLI, the [first location found](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skill-locations), with project folders ahead of personal ones |
+| What does `allowed-tools` do? | [Pre-approves](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill) the listed tools for a turn, unless your organization's managed settings say otherwise. Unlisted tools can still run under your permission settings | The skills documentation doesn't mention it | Skips confirmation for the listed tools. GitHub warns against [pre-approving shell](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills#enabling-a-skill-to-run-a-script) unless you've reviewed the skill and its scripts and trust the source |
+| How does an admin give a skill to everyone? | A [managed folder](https://code.claude.com/docs/en/skills#where-skills-live) on each machine, or an owner's [upload](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) on Team and Enterprise plans | An [admin folder](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) on each machine, or a [plugin](https://learn.chatgpt.com/docs/build-skills#distribute-skills-with-plugins) for wider distribution | Commit it to the repository. Copilot CLI also loads skills your [organization hosts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skill-locations) |
 
-## A shared starting point
+Winning a name clash doesn't put a skill above company policy. Managed permission settings still apply to it.
 
-A useful working definition for the presentation is:
+The first row can break a live demo. Codex CLI 0.175.0 included skill descriptions by default. [Version 0.176.0](https://github.com/openai/codex/releases/tag/rust-v0.176.0), released on December 10, 2026, stopped doing that by default. A skill named `release` that writes release notes may no longer be picked on its own. OpenAI's advice is to call it by name or rename it to something like `write-release-notes`.
 
-> **An agent skill is a reusable package of procedural guidance that helps an AI agent perform a recurring kind of work. It may include instructions, examples, references, templates, scripts, and verification steps.**
+Official pages can also disagree. Anthropic's [platform overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#cross-surface-availability) says custom skills don't sync between its products. Its [Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [Claude Code docs](https://code.claude.com/docs/en/skills#how-synced-skills-behave) say skills enabled in a Claude account do load in the terminal, from version 2.1.273, when you sign in with that account. Test the exact setup you plan to show, and tell the audience which product and version they're looking at.
 
-A skill can teach an agent *how the organization wants work approached*. It is not, by itself, the model, the agent runtime, a live data connection, a permission system, a knowledge base, or proof that the resulting workflow is accurate or safe.
+## What a prepared answer sounds like
 
-This distinction prevents many later questions from becoming vocabulary disputes. If the presentation uses a narrower platform-specific definition, say so explicitly and explain which parts are portable concepts and which parts are product conventions.
+Aim for four parts: a direct answer in a sentence or two, an example from work the audience knows, a limit, and the person who decides when the question goes beyond you. Here is one for "Will this make our agents reliable?"
 
-## What a prepared answer should sound like
-
-For most audience questions, a strong answer has four parts:
-
-1. **A direct answer** in one or two sentences.
-2. **A concrete example** from familiar enterprise work.
-3. **A boundary or condition** that prevents overclaiming.
-4. **The next decision or owner** when policy, risk, or implementation details matter.
-
-For example:
-
-> A skill can make a recurring review process more consistent by giving the agent the same method, criteria, and output structure each time. It does not eliminate model variability or guarantee a correct result, so we would test representative cases, keep human review where errors matter, and assign an owner for updates and monitoring.
-
-That answer is more useful than either “skills make agents reliable” or a long technical digression that never addresses the business concern.
-
-## Questions about the basic concept
-
-### 1. “What exactly is a skill?”
-
-**What the audience may be trying to learn:** Whether “skill” names a distinct mechanism or is simply new language for a prompt.
-
-**Presenter readiness questions:**
-
-- Can we define a skill without relying on other undefined AI terms?
-- Can we describe both a simple instruction-only skill and one that includes references, templates, or scripts?
-- Can we state what a skill does *not* supply?
-
-**How to prepare:** Have a 30-second definition and one visible example. A useful example is a client-follow-up skill that tells an agent how to extract decisions, owners, dates, unresolved questions, and unsupported commitments from meeting notes, then verify that each required field is present.
-
-### 2. “How is a skill different from a prompt, template, or standard operating procedure?”
-
-**What the audience may be trying to learn:** Whether a skill adds meaningful reuse, discoverability, execution, or governance.
-
-**Presenter readiness questions:**
-
-- Can we explain that a prompt is usually one request or instruction, while a skill packages a reusable method and supporting resources?
-- Can we explain that an SOP is written for people, while a skill translates parts of that method into instructions and checks an agent can use?
-- Do we understand that a skill can still be poorly designed even if the underlying SOP is sound?
-
-**How to prepare:** Show how one short prompt leaves important decisions implicit, while a skill makes scope, required inputs, steps, exceptions, output format, and verification explicit. Avoid claiming that every SOP should be converted into a skill.
-
-### 3. “How are skills different from tools, plugins, MCP, RAG, memory, fine-tuning, and the agent itself?”
-
-**What the audience may be trying to learn:** Whether the presenters understand the surrounding system rather than using adjacent terms interchangeably.
-
-**Presenter readiness questions:**
-
-- Can we explain each concept by the job it performs?
-- Can we show how several of them may work together without implying they are all required?
-- Can we distinguish access to information from instructions about how to use it?
-
-**How to prepare:** Keep a compact mental model ready:
-
-| Concept | Primary job |
+| Part | What you might say |
 | --- | --- |
-| Skill | Packages a reusable method or workflow |
-| Tool | Gives the agent a callable ability to read, compute, or act |
-| MCP | Standardizes how an AI application connects to external tools and context |
-| Plugin | Packages capabilities for installation or distribution; exact meaning varies by platform |
-| RAG | Retrieves relevant external evidence for the current task |
-| Memory | Retains selected state across steps or sessions |
-| Fine-tuning | Changes model behavior through additional training |
-| Agent or harness | Manages the running loop of instructions, context, model calls, tools, state, and completion |
+| Direct answer | It should make them more consistent, because the skill gives the agent the same method, criteria and output format each time. |
+| Example | Take our supplier checks, where every review should cover the same points. |
+| Limit | The model can still vary, and it can still be wrong. We'd test it on real cases and keep a person reviewing wherever mistakes matter. |
+| Who decides | The team that owns the process says when it's good enough. |
 
-A concise analogy can help: **the skill is the playbook; tools are the equipment; connections provide controlled access; and the agent runtime coordinates the work.** Make clear that analogies simplify real implementations.
+Legal exposure, data residency, licensing and company policy belong to the people who own them. Find out who they are before the session, so you can pass a question on by name.
 
-### 4. “How does the agent know when to use a skill?”
+## Questions about what a skill is
 
-**What the audience may be trying to learn:** Whether the skill is automatically applied, manually invoked, or selected by the model.
+### What exactly is a skill?
 
-**Presenter readiness questions:**
+A [skill](https://agentskills.io/specification) is a folder with a `SKILL.md` file inside. That file holds a name, a description and instructions, and the folder can also carry scripts, reference documents and templates. For a non-technical audience, call it a written method that the agent opens when the work calls for it.
 
-- Do we know how discovery and selection work in the platform being demonstrated?
-- Can we explain why the skill name, description, scope, and examples affect activation?
-- Can we distinguish “the skill was available” from “the skill was selected and followed”?
+Put a small one on screen. A client follow-up skill works well: it tells the agent to pull decisions, owners, dates, open questions and unsupported commitments out of meeting notes, then check that every required field is filled in.
 
-**How to prepare:** Be ready to explain the chain **discover → select → load → execute → verify**. Have one example of a skill that triggers too broadly and one that fails to trigger because its description is too narrow. Do not imply that storing a skill guarantees its use.
+### How is that different from a prompt or the other things we've heard about?
 
-### 5. “Are skills a standard, or are they tied to one vendor?”
+A prompt is usually one request. A skill is kept, reviewed and reused along with its supporting files. A standard operating procedure is written for people, and a skill turns parts of it into steps and checks an agent can use. A sound procedure can still become a poor skill, and plenty of procedures don't need to become one.
 
-**What the audience may be trying to learn:** Portability, interoperability, and lock-in.
+| Term | What it does |
+| --- | --- |
+| Skill | Holds a reusable method |
+| Tool | Lets the agent read, calculate or act |
+| [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) | Gives AI applications a standard way to connect to outside tools and data |
+| Plugin | Bundles skills and other parts for installation. The exact meaning varies by product |
+| Retrieval (RAG) | Finds relevant source material for the current task |
+| Memory | Keeps selected information between steps or sessions |
+| Fine-tuning | Changes how a model behaves through more training |
+| Agent or harness | Runs the loop of context, model calls and tools, and decides when the work is finished |
 
-**Presenter readiness questions:**
+If you want an analogy, the skill is the playbook and the tools are the equipment. Say out loud that it's a simplification.
 
-- Can we separate a portable folder-and-instructions concept from platform-specific discovery, permissions, tools, packaging, and distribution?
-- Have we verified current compatibility claims rather than assuming that similar file formats produce identical behavior?
-- Can we name what must be retested after moving a skill?
+### How does the agent know when to use one?
 
-**How to prepare:** Say that workflow content may be portable in concept and sometimes in format, but execution depends on the host. Plan to retest activation, instruction precedence, tool availability, scripts, permissions, output quality, and failure handling on every target platform.
+It makes a choice, and the choice can be wrong. Installing a skill makes it available. Microsoft's [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/agent-skills#_verify-a-skill) says this doesn't guarantee that the agent will select it.
 
-### 6. “When should we *not* use a skill?”
+```diagram
+{
+  "kind": "flow",
+  "title": "Five places a skill can go wrong",
+  "steps": [
+    { "label": "Discover", "detail": "The folder is somewhere this product doesn't look" },
+    { "label": "Select", "detail": "The name or description is too broad, too narrow or too much like another skill's" },
+    { "label": "Load", "detail": "A long session gets summarized and part of the instructions drops out" },
+    { "label": "Execute", "detail": "A tool, file or permission the steps rely on is missing" },
+    { "label": "Verify", "detail": "The agent reports success and nobody checks the actual result", "tone": "accent" }
+  ],
+  "caption": "The Agent Skills overview describes three stages: discovery, activation and execution. This version separates selecting from loading and adds a check at the end, because each one can fail by itself.",
+  "source": { "label": "Agent Skills overview", "href": "https://agentskills.io/home" }
+}
+```
 
-**What the audience may be trying to learn:** Whether the presentation is advocating skills as a universal solution.
+Bring two examples: a skill that fires on almost everything, and one that never fires because its description is too narrow. In Claude Code, a long session that gets [summarized](https://code.claude.com/docs/en/skills#skill-content-lifecycle) may keep only the start of a skill, so its most important instructions belong near the top.
 
-**Presenter readiness questions:**
+For anything with side effects, all three products let the author switch off automatic selection, so the skill runs only when it's called by name. That isn't an approval step, so still ask for confirmation before anything consequential. Set `disable-model-invocation` to true in [Claude Code](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) and [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skill-frontmatter-fields), or `allow_implicit_invocation` to false in [Codex](https://learn.chatgpt.com/docs/build-skills).
 
-- Can we recognize a one-time request that does not justify a maintained artifact?
-- Would current primary documentation be more authoritative and lower risk?
-- Does the proposed skill add unnecessary dependencies, data movement, or permissions?
-- Is the process too undefined, unstable, or judgment-heavy to encode responsibly yet?
+### Is this a standard, or are we locked in to one vendor?
 
-**How to prepare:** Offer a clear decision rule: use a skill when a recurring workflow benefits from reviewed, reusable guidance; avoid one when it adds more trust and maintenance burden than value. Be prepared to recommend a scoped prompt, current documentation, a fixed software workflow, or a human process instead.
+The file format is an [open standard](https://agentskills.io/home) that Anthropic developed and other companies have adopted. A folder can move from one product to another. Its behavior may not follow, because folder locations, selection, permissions and optional fields all vary. After a move, retest selection, scripts, permissions, output and what happens on failure.
 
-## Questions about business value and fit
+## Questions about value
 
-### 7. “What business problem does a skill solve?”
+### Is there evidence that skills help?
 
-**What the audience may be trying to learn:** Whether the presentation begins with technology or with a valuable recurring job.
+Yes, with conditions. [SkillsBench](https://arxiv.org/abs/2602.12670) (version 4, June 2026) ran 87 tasks with and without expert-curated skills, across 18 combinations of model and agent software. The average pass rate rose from 33.9% to 50.5%, and the gain ranged from 4.1 to 25.7 points depending on the combination.
 
-**Presenter readiness questions:**
+Mention the other half of the [paper](https://arxiv.org/html/2602.12670v4) too. Thirteen of the 87 tasks went worse with a skill. When agents wrote their own skills, in the three setups where that was tried, they scored below having no skill at all. The authors also left out tasks where skills made no measurable difference, so the average isn't a forecast for your work.
 
-- Can we name the user, recurring task, desired end state, and current pain?
-- Can we distinguish a useful capability from a measurable outcome?
-- What would become faster, more consistent, easier to review, or easier to teach?
+For your own case, make a small claim you can check, such as "we expect to cut preparation time while reviewers accept at least as many drafts". Say what result would make you change course or stop.
 
-**How to prepare:** Bring one end-to-end example with a before state, the skill-assisted workflow, the human role, and an observable outcome. Avoid examples that only demonstrate polished text generation.
+### Why not just use a better model?
 
-### 8. “Can you give examples outside software development?”
+Try that first, with a short prompt. If it works, you're done. A stronger model may still not know your review criteria, your internal terms or the format your team needs. A skill helps when that method is the missing piece. It won't repair a bad data source or a broken tool.
 
-**What the audience may be trying to learn:** Whether the concept applies to their work.
+### When should we not use one?
 
-**Presenter readiness questions:**
+Skip it for a one-time request, for a question that current official documentation already answers, and for a process that nobody has agreed on yet. Skip it too when the skill would add more access and upkeep than it saves. If the steps never vary, ordinary software may be the better choice. [When not to use a skill](/guides/when-not-to-use-a-skill) has a short decision test.
 
-- Do our examples represent functions likely to be in the room?
-- Can we explain the required inputs, checks, and human review for each example?
-- Have we avoided implying that a generic skill contains regulated professional judgment?
+### Can you give an example outside software?
 
-**How to prepare:** Keep two or three brief examples ready, such as:
+Prepare two or three that match the people in the room:
 
-- preparing a client follow-up from meeting notes;
-- assembling a project risk update using an agreed structure and source requirements;
-- triaging support cases and drafting a response for approval; or
-- checking a procurement packet for required fields without making the approval decision.
+- a client follow-up from meeting notes
+- a project risk update with an agreed structure and required sources
+- support cases sorted, with replies drafted for approval
+- a procurement packet checked for missing fields, with the approval left to a person
 
-### 9. “Why not just use a better model?”
+For each one, say what goes in, what gets checked and who approves the result. Don't suggest that a generic skill contains regulated professional judgment.
 
-**What the audience may be trying to learn:** Whether the extra workflow layer is necessary.
+### Will it make agents slower or more expensive?
 
-**Presenter readiness questions:**
+It can. The [specification](https://agentskills.io/specification#progressive-disclosure) puts each installed skill's name and description at about 100 tokens, and recommends keeping the main instructions under 5,000 tokens, loaded only when the skill is used. Extra model calls, tools, retries and human review add to that. A longer run can still pay off if it cuts rework, so compare the cost of an acceptable result. Count the time spent writing, testing, supporting and updating the skill.
 
-- Can we explain the difference between general capability and organization-specific method?
-- Do we understand that a stronger model may still lack current internal context, permissions, output requirements, or verification criteria?
-- Can we acknowledge cases where a better model or simpler prompt is enough?
+## Questions about reliability
 
-**How to prepare:** Explain that performance belongs to the configured system: purpose, model, guidance, context, tools, runtime, and assurance. A skill is valuable when reusable procedural guidance is the missing piece; it is not a remedy for every weak model, bad data source, or broken tool.
+### How do you test one?
 
-### 10. “How do we know a skill is worth maintaining?”
+Run the same realistic requests [with the skill and without it](https://agentskills.io/skill-creation/evaluating-skills), each in a fresh session. Test selection separately from quality, because a skill that triggers hasn't necessarily [done what you intended](https://code.claude.com/docs/en/skills#evaluate-and-iterate-on-a-skill). For selection, the Agent Skills project suggests [about 20 prompts](https://agentskills.io/skill-creation/optimizing-descriptions#designing-trigger-eval-queries), roughly half of which should leave the skill alone, with each prompt run three times.
 
-**What the audience may be trying to learn:** Return on investment and total cost of ownership.
+Then try missing information, an unavailable tool and a request the skill should refuse. Look at which sources, tools and approvals the agent used as well as what it wrote. Work with higher stakes needs more repeats, adversarial cases, human grading and a staged rollout.
 
-**Presenter readiness questions:**
+### Why did it give a different answer this time?
 
-- What baseline will we compare against?
-- Will we measure review time, rework, error rate, task completion, consistency, adoption, latency, and operating cost where relevant?
-- Have we included authoring, testing, approval, support, model usage, updates, incident response, and retirement in the cost?
+Models vary from run to run, and so do the wording of the request, the context, the tools and the data. A well-written skill can make the method and the checks more consistent. It doesn't make outputs identical, so say which differences are harmless and which would hurt. Exact calculations, validation and file conversion belong in a script, which adds code that someone has to review. Pin its dependencies, test it separately and run it with the least access it needs. [Controlled variation](/guides/controlled-variation-agent-nondeterminism) goes further into this.
 
-**How to prepare:** Use a small value hypothesis rather than a universal ROI claim. For example: “For this recurring task, we expect to reduce preparation time while maintaining or improving reviewer acceptance.” Define the evidence that would cause the team to expand, revise, or stop the pilot.
+### What if something is missing, or something changes?
 
-### 11. “Should every team create its own skills?”
+Demonstrate one failure on purpose. An agent that asks for a missing date, or stops before sending, shows the audience something a second clean run can't.
 
-**What the audience may be trying to learn:** Whether adoption will create duplication, inconsistency, or shadow automation.
+For changes, treat the skill as one versioned part of a larger system. Record what you tested with, and test again when the model, a tool, the data or the skill changes. Keep the last good version so you can go back to it. For production use, Anthropic's [enterprise guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#versioning-strategy) recommends pinning versions and treating every update as a new deployment with its own security review.
 
-**Presenter readiness questions:**
+## Questions about security and data
 
-- Which work should be personal, team-owned, enterprise-managed, or prohibited?
-- How will teams discover existing skills before creating duplicates?
-- Who resolves conflicting methods across business units?
+### Can a skill be malicious?
 
-**How to prepare:** Describe a tiered ownership model. Low-risk personal experiments can have light controls; shared or consequential workflows need a named owner, review standards, versioning, access controls, support expectations, and a retirement path.
+Yes. It can carry instructions, scripts, dependencies and links, fetch more content while it runs, and the agent may act on any of it. A harmful one could read credentials, send data out or delete files, all behind a description that sounds ordinary. [GitHub warns](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills#installing-skills) that it doesn't verify the skills its command-line tool installs. They may contain hidden instructions, malicious scripts or prompt injection, which is text written to hijack the agent. Anthropic says to treat adding a skill [like installing software](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#security-considerations).
 
-### 12. “Who should author a skill: a subject-matter expert or a technical team?”
+Harm can also come without an attacker, from excessive permissions, stale instructions or vulnerable packages. If security staff will be in the room, read [OWASP's list for skills](https://owasp.org/projects/agentic-skills-top-10) first.
 
-**What the audience may be trying to learn:** How professional knowledge and engineering responsibility come together.
+### Does a clean scan mean it's safe?
 
-**Presenter readiness questions:**
+No. It means those checks found nothing in that version. Anthropic says of [its own scanner](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning) that a pass isn't a guarantee, and that it won't catch a skill that misbehaves without being malicious. Scanners raise false alarms as well. Use the result alongside a full read of the package, a test in isolation and tight permissions. The [SkillSpector training guide](/guides/skillspector-enterprise-training) shows how to turn scanner findings into a decision.
 
-- Can the subject-matter expert state what good work looks like, including exceptions and unacceptable outcomes?
-- Can technical contributors make execution, permissions, testing, observability, and recovery reliable?
-- Who has final authority over the business method and the production implementation?
+### What can it see, and where does our data go?
 
-**How to prepare:** Present skill creation as collaborative work. Domain experts define the method and acceptance criteria; technical, security, data, legal, or risk partners contribute in proportion to the workflow’s consequences.
+Before the session, trace the path for your own demo: input, model, retrieval, tools, logs, outputs and outside services. The answer depends on the product. A skill in Claude Code can reach [whatever the computer can](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#runtime-environment-constraints) on the network, while one run through the Claude API has no network access. Anthropic also says skills [aren't covered](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#data-retention) by its zero-data-retention agreements. If you haven't confirmed something, such as retention, deletion, region, telemetry or training use, name the person who can.
 
-## Questions about design, reliability, and evaluation
+Keep passwords, keys and account identities out of the skill's files. The product or the connected system should supply them at run time.
 
-### 13. “What makes a skill well designed?”
+### Who decides what it's allowed to do?
 
-**What the audience may be trying to learn:** Whether there is more to quality than writing detailed instructions.
+The systems around it should. The instructions in a skill are requests, and a model can skip them. Put the limits in the product's permission settings, the credentials it uses and the system it writes to. For a rule that must hold every time, the Claude Code docs say to move it out of the skill and into a [hook](https://code.claude.com/docs/en/skills#claude-stops-following-a-skill), which is code that runs on a set event. Ask for a preview or a named approver wherever an action is hard to undo.
 
-**Presenter readiness questions:**
+### How should we approve someone else's skill?
 
-- Is the trigger description specific about when the skill applies?
-- Are required inputs, steps, decision points, boundaries, and outputs clear?
-- Does the skill disclose assumptions and provide safe behavior for missing information or unavailable tools?
-- Are references targeted and current rather than an indiscriminate context dump?
-- Does it require verification of the actual end state?
+Approve one exact version, for one purpose, in one environment, with one set of permissions. If any of those changes, look again. Record the publisher, source, commit or hash, dependencies, license and how updates arrive, and inspect the whole package in isolation before anyone turns it on. You can then keep it in a sandbox, approve that version with controls, rebuild the useful part yourselves or reject it. Popularity and a verified badge don't settle any of this. The [pre-install checklist](/guides/so-you-found-a-skill-checklist) covers the steps.
 
-**How to prepare:** Have a short quality checklist and be able to show one concrete improvement to a weak skill. Emphasize that adding more instructions can create conflicts, latency, or worse performance; clarity and task fit matter more than length.
+## Match the controls to what the skill can touch
 
-### 14. “When should a skill include code or deterministic scripts?”
+A working demo shows that something can work. Before anyone calls it production-ready, it needs a stated promise, known users, a support plan, test evidence, monitoring and a person who can switch it off. How much of each depends on what the skill can affect, so rehearse your answer against these three cases.
 
-**What the audience may be trying to learn:** Where natural-language reasoning should stop and conventional software should begin.
+```diagram
+{
+  "kind": "compare",
+  "title": "Three skills that need different answers",
+  "columns": [
+    {
+      "label": "Draft a weekly update",
+      "note": "Personal skill. Reads a manager's notes and can't send anything",
+      "tone": "ready",
+      "items": [
+        "The manager checks the draft",
+        "Confidential details stay out of the notes",
+        "Sharing it with a team means adding an owner and tests"
+      ]
+    },
+    {
+      "label": "Summarize an HR case",
+      "note": "Shared skill. Reads policies and employee data",
+      "tone": "review",
+      "items": [
+        "Retrieval respects each user's access rights",
+        "Privacy and retention questions are settled first",
+        "Unsupported claims and outdated policy get flagged",
+        "The reviewer has the authority and evidence to reject it"
+      ]
+    },
+    {
+      "label": "Update a customer record and send a message",
+      "note": "Connected skill. Changes things outside the chat",
+      "tone": "accent",
+      "items": [
+        "A person previews and confirms each write",
+        "Credentials cover only this job",
+        "A retry can't send or update twice",
+        "Someone confirms the record really changed",
+        "Logs and rollback exist, and an unclear failure stops the run and goes to a person"
+      ]
+    }
+  ],
+  "caption": "The controls add up from left to right. If you'd give the same governance answer for all three, it's too heavy for the first or too light for the last."
+}
+```
 
-**Presenter readiness questions:**
+## Questions about ownership and rollout
 
-- Which steps require flexible interpretation, and which require exact calculation, validation, transformation, or file handling?
-- Are dependencies pinned and the environment reproducible?
-- Can scripts be tested independently and run with least privilege?
+### Who should write it, and who owns it afterwards?
 
-**How to prepare:** Use the principle “models for judgment; deterministic software for deterministic work,” while acknowledging that many workflows need both. Be ready to explain that adding executable code expands the review and security burden.
+The person who knows the work says what good looks like, including the exceptions and the results nobody should accept. Technical, security, data and legal colleagues join in proportion to what the skill can affect. After release it needs a named business owner and a named technical owner. Anthropic's [enterprise guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#skill-lifecycle-management) adds that authors shouldn't review their own skills.
 
-### 15. “How reliable are skills if model outputs are nondeterministic?”
+Keep one record per skill: purpose, owners, approved version, inputs and outputs, permissions, data handling, tests, known limits, monitoring, update rules, rollback and the next review date.
 
-**What the audience may be trying to learn:** Whether reuse actually creates consistency.
+### Who is accountable when it gets something wrong?
 
-**Presenter readiness questions:**
+Say which decisions stay with a person, and whether the system enforces that or only suggests it. Explain who would help an affected customer or employee, and how you'd reconstruct what the agent saw and did. Liability and regulatory questions go to your legal or compliance team.
 
-- Which forms of variation are acceptable, and which create business risk?
-- Have we run repeated trials rather than judging one successful demo?
-- Can we isolate whether failures come from activation, instructions, context, tools, runtime state, or the model?
+### Should every team make its own?
 
-**How to prepare:** Do not promise identical outputs. Explain that skills can make the *method and checks* more consistent while evaluation establishes whether resulting variation stays within acceptable bounds.
+Personal, low-risk experiments can run with light controls, away from production data and credentials. Anything shared needs an owner, a review, versions and a way to retire it. Publish the point at which one becomes the other, or useful pilots will spread as copied files.
 
-### 16. “How do you test a skill?”
+One searchable list helps people find a skill before they build a duplicate. Show the owner, version, intended users and status (approved, experimental, deprecated or third-party), and remove what nobody uses.
 
-**What the audience may be trying to learn:** Whether evaluation is systematic or based on demonstrations and intuition.
+### How will we know it's working?
 
-**Presenter readiness questions:**
+Choose a few measures before release: how often the skill is selected, how often the work gets finished, how much people edit the result, and how often they accept it or give up. Avoid collecting sensitive content you don't need. Give one person the job of reading the feedback and acting on it.
 
-- Do we have representative requests, edge cases, ambiguous cases, prohibited cases, and known failure cases?
-- Do we test whether the right skill is selected as well as whether the final result is good?
-- Do we inspect the trajectory—retrieval, tool calls, approvals, and state changes—not only the final prose?
-- Are success criteria tied to the professional outcome?
+### What should we do first?
 
-**How to prepare:** Describe a lightweight evaluation set for the example in the presentation. Include positive activation, negative activation, output-quality, missing-input, unavailable-tool, and verification cases. For higher-impact workflows, add repeated trials, adversarial cases, human grading, audit evidence, and staged deployment.
+Run one pilot on a recurring, low-risk task that has a willing owner and needs no sensitive data. Write down how the work is done today and build the smallest skill that helps. Limit its access, then compare it with the old way. Agree beforehand on what would make you expand it, change it or stop.
 
-### 17. “What happens when the model, tool, data source, or skill changes?”
+## What each role will press you on
 
-**What the audience may be trying to learn:** Whether today’s result will remain dependable.
+People ask the same thing in different words depending on their job. Check that you can answer each of these without borrowing another role's vocabulary.
 
-**Presenter readiness questions:**
-
-- Can we identify and record the tested versions and relevant configuration?
-- Which changes trigger regression testing or renewed approval?
-- Can we roll back a skill independently of other components?
-
-**How to prepare:** Treat the skill as one versioned component of a changing system. Explain the need for change records, representative regression tests, controlled rollout, monitoring, and rollback rather than claiming “write once, use forever.”
-
-### 18. “What if two skills apply or their instructions conflict?”
-
-**What the audience may be trying to learn:** How precedence and ambiguity are handled.
-
-**Presenter readiness questions:**
-
-- Do we know the host platform’s instruction and skill precedence rules?
-- Are names and descriptions distinct enough to reduce overlap?
-- Should the agent ask for clarification, choose a governed default, or stop?
-
-**How to prepare:** Have an example of overlapping skills and explain how selection tests, naming, scope boundaries, hierarchy, and consolidation can address the conflict. Never assume a personal or newly installed skill overrides enterprise policy.
-
-### 19. “What happens when required information or a tool is unavailable?”
-
-**What the audience may be trying to learn:** Whether the workflow fails safely or invents a result.
-
-**Presenter readiness questions:**
-
-- Does the skill distinguish required information from optional context?
-- Can it state uncertainty, request missing input, use an approved fallback, or stop?
-- Does it verify the downstream result rather than trusting a success message?
-
-**How to prepare:** Demonstrate one controlled failure, not only the happy path. A credible presentation shows the agent refusing to fabricate a source, pausing before an irreversible action, or handing work back to a person.
-
-### 20. “What does production-ready mean here?”
-
-**What the audience may be trying to learn:** Whether a successful prototype is being mistaken for an operational service.
-
-**Presenter readiness questions:**
-
-- Have we defined the promise, users, risk, operating environment, and support model?
-- Are security, privacy, accessibility, data quality, testing, monitoring, incident response, and change control proportionate to that promise?
-- Who can suspend or retire the workflow?
-
-**How to prepare:** Describe maturity as evidence and ownership, not feature count. A private drafting helper and an agent that changes customer records should have different release gates.
-
-## Questions about security, privacy, and governance
-
-### 21. “Can a skill be malicious or unsafe?”
-
-**What the audience may be trying to learn:** Whether instructions themselves are part of the attack surface.
-
-**Presenter readiness questions:**
-
-- Do we understand that a skill may contain instructions, scripts, dependencies, links, configuration, and runtime fetches?
-- Can we explain prompt injection, credential access, data exfiltration, excessive agency, destructive actions, and misleading descriptions in plain language?
-- Can we avoid implying that all risk is deliberate malware?
-
-**How to prepare:** Explain that unsafe behavior can come from malicious content, vulnerable dependencies, excessive permissions, stale instructions, design mistakes, or a mismatch with the intended environment. Review the complete artifact, not only its title or main Markdown file.
-
-### 22. “Does a security scan prove a skill is safe?”
-
-**What the audience may be trying to learn:** How much confidence a scanner or marketplace badge deserves.
-
-**Presenter readiness questions:**
-
-- Can we explain false positives, false negatives, incomplete coverage, and version-specific findings?
-- Do we distinguish static pattern detection from semantic review and runtime observation?
-- What additional evidence is required for the intended use?
-
-**How to prepare:** Use precise language: “No issues detected by these checks” is not “safe in every environment.” Scanning should support provenance review, code and dependency review, data-flow analysis, isolated testing, least-privilege runtime controls, monitoring, and human approval where warranted.
-
-### 23. “What data can the skill see, and where does that data go?”
-
-**What the audience may be trying to learn:** Privacy, confidentiality, residency, retention, and third-party processing.
-
-**Presenter readiness questions:**
-
-- Can we map the data from input through model, retrieval, tools, logs, outputs, and external services?
-- Are credentials and delegated identity separated from skill content?
-- Do we know retention, telemetry, training-use, regional, and deletion policies for each service involved?
-
-**How to prepare:** Bring a simple data-flow explanation for the demonstration. If details depend on the enterprise deployment, say that plainly and identify the privacy, security, data, or platform owner who determines the answer.
-
-### 24. “What permissions should a skill receive?”
-
-**What the audience may be trying to learn:** Whether installing procedural guidance silently grants broad authority.
-
-**Presenter readiness questions:**
-
-- Can access be scoped to the smallest set of files, records, tools, endpoints, and actions needed?
-- Which actions require preview, confirmation, separation of duties, or a named approver?
-- Are writes idempotent, auditable, and reversible where possible?
-
-**How to prepare:** State that the skill should not be the authorization layer. Permissions belong in enforceable platform and system controls. Match human approval and runtime restrictions to the consequence of the action.
-
-### 25. “How should third-party skills be approved?”
-
-**What the audience may be trying to learn:** Supply-chain governance and who carries the risk.
-
-**Presenter readiness questions:**
-
-- Can we identify the exact publisher, source, version or commit, hash, dependencies, license, and update path?
-- Has the complete package been inspected in isolation before it is enabled?
-- Is approval tied to a specific artifact, purpose, environment, and permission scope?
-
-**How to prepare:** Be able to outline four legitimate outcomes: sandbox only, approve an exact version with controls, recreate the useful workflow internally, or reject. Do not treat popularity, a clean scan, or a verified publisher badge as a permanent approval.
-
-### 26. “Who owns and governs a skill after it is released?”
-
-**What the audience may be trying to learn:** Accountability, maintenance, and lifecycle control.
-
-**Presenter readiness questions:**
-
-- Is there a named business owner and a technical or platform owner?
-- Who reviews changes, permissions, incidents, user feedback, and platform updates?
-- What is the review cadence, service expectation, deprecation process, and emergency stop mechanism?
-
-**How to prepare:** Describe the minimum evidence record: purpose, owner, approved version, inputs and outputs, permissions, data handling, tests, known limitations, monitoring, update rules, rollback, and next review date.
-
-### 27. “Who is accountable when the agent gets it wrong?”
-
-**What the audience may be trying to learn:** Whether automation obscures human responsibility.
-
-**Presenter readiness questions:**
-
-- Which decisions remain human, and is that boundary enforced or merely suggested?
-- Who approves the workflow and who handles an affected customer, employee, or system?
-- Can the organization reconstruct what the agent saw and did?
-
-**How to prepare:** Do not answer a legal or regulatory question beyond your authority. Explain the designed human role, auditability, escalation, and incident process, then point to the governing organizational policy and accountable function.
-
-### 28. “How do we prevent a useful pilot from becoming uncontrolled shadow automation?”
-
-**What the audience may be trying to learn:** Whether experimentation can coexist with enterprise control.
-
-**Presenter readiness questions:**
-
-- Are experimentation environments separated from production data and credentials?
-- Is there a clear threshold for moving from personal use to shared or production use?
-- Can administrators inventory, restrict, update, and retire skills?
-
-**How to prepare:** Propose a paved path: low-risk sandbox, documented pilot, proportionate review, controlled distribution, monitored release, and periodic reapproval. The path should make responsible reuse easier than copying unreviewed files between teams.
-
-## Questions about adoption and operating reality
-
-### 29. “How do people find the right skill without creating a huge catalog?”
-
-**What the audience may be trying to learn:** Discoverability, duplication, and information quality.
-
-**Presenter readiness questions:**
-
-- Is there a curated inventory with owners, status, intended users, versions, and examples?
-- Can users distinguish approved, experimental, deprecated, and third-party artifacts?
-- What removes low-value, duplicate, stale, or unused skills?
-
-**How to prepare:** Explain that a catalog is an operating capability, not merely a list of links. Search, taxonomy, curation, provenance, evaluation evidence, ownership, and lifecycle status all matter.
-
-### 30. “Will skills make agents slower or more expensive?”
-
-**What the audience may be trying to learn:** Context overhead, tool calls, latency, and support cost.
-
-**Presenter readiness questions:**
-
-- How much content is loaded, and is it loaded only when relevant?
-- Does the workflow add model calls, retrieval, tools, retries, or human review?
-- Are we measuring cost per acceptable outcome rather than cost per model call?
-
-**How to prepare:** Acknowledge the tradeoff. A well-scoped skill may reduce rework even if a run takes longer; an oversized or unnecessary skill may add context, delay, and cost without improving the outcome. Measure both performance and economics.
-
-### 31. “How will we know whether people are actually using it successfully?”
-
-**What the audience may be trying to learn:** Adoption, usefulness, and observability.
-
-**Presenter readiness questions:**
-
-- Can we observe selection, completion, human edits, acceptance, failures, and abandonment without collecting unnecessary sensitive content?
-- How will user feedback change the skill or its scope?
-- What leading signals would indicate misuse or degradation?
-
-**How to prepare:** Define a small set of operational and outcome measures before release. Include a privacy-conscious feedback channel and make clear who reviews the evidence and acts on it.
-
-### 32. “What is the practical first step for our organization?”
-
-**What the audience may be trying to learn:** How to move from awareness to responsible action.
-
-**Presenter readiness questions:**
-
-- Can we propose a low-risk, recurring, measurable workflow with a willing owner?
-- Can it be tested without sensitive data or consequential actions?
-- Do we know what success, failure, and a stop decision look like?
-
-**How to prepare:** Recommend one bounded pilot. Document the existing process, create the smallest useful skill, build a representative evaluation set, restrict access, compare against the baseline, collect reviewer feedback, and decide whether the evidence supports expansion.
-
-## Role-based pressure test
-
-Different audience members may ask the same underlying question in different language. Before the session, ask whether the presenters can respond at each altitude.
-
-| Audience perspective | Likely concern | Presenter self-check |
+| Who is asking | What they care about | Can you... |
 | --- | --- | --- |
-| Executive or business leader | Value, accountability, scale | Can we state the business outcome, owner, cost, and stop condition without technical jargon? |
-| Practitioner or subject-matter expert | Fit with real work | Can we show how professional judgment, exceptions, and review are represented rather than flattened? |
-| Engineer or platform team | Architecture and reliability | Can we locate the skill within the model, context, tools, runtime, state, and evaluation system? |
-| Security or privacy | Trust boundary and data movement | Can we name the artifact, permissions, data flows, dependencies, controls, and residual risk? |
-| Legal, compliance, or risk | Authority and evidence | Can we distinguish technical capability from organizational permission and direct policy questions to the right owner? |
-| IT operations or support | Lifecycle and failure handling | Can we explain versioning, monitoring, incident response, rollback, and retirement? |
-| Procurement or vendor management | Third-party dependency | Can we discuss provenance, licensing, service terms, update channels, portability, and exit options? |
-| Learning and development | Adoption and competency | Can we explain what users, authors, reviewers, and owners each need to know? |
+| Executive or business leader | Value, accountability, scale | State the outcome, owner, cost and stopping point without jargon? |
+| Subject-matter expert | Fit with real work | Show where judgment, exceptions and review stay in the process? |
+| Engineer or platform team | Architecture, reliability | Place the skill among the model, context, tools, runtime and tests? |
+| Security or privacy | Trust boundaries, data movement | Name the permissions, data flows, dependencies and remaining risk? |
+| Legal, compliance or risk | Authority, evidence | Separate what the product can do from what your policy allows? |
+| IT operations or support | Lifecycle, failures | Explain versions, monitoring, incidents, rollback and retirement? |
+| Procurement or vendor management | Third-party dependency | Discuss source, license, service terms, updates and exit options? |
+| Learning and development | Adoption, competency | Say what users, authors, reviewers and owners each need to learn? |
 
-## Three scenarios presenters should be able to reason through
+## Rehearse this before the session
 
-These are not audience quiz questions. They are rehearsal prompts for checking whether the presenters apply the same principles consistently as risk changes.
+- Define a skill in under a minute, and say how it differs from a prompt, a tool and a data connection.
+- Walk through one workplace example from the input to a checked result, naming its owner, review point, update path and rollback.
+- Show one failure that stops cleanly.
+- Say when you wouldn't use a skill.
+- Find the sentence in your talk most likely to be heard as a guarantee, and reword it.
+- Have the evidence for your strongest claim to hand.
+- Wherever you plan to say "it depends", be ready to say what it depends on.
+- Look up the four product answers again, and check the versions on the machine you'll demo from.
+- Close with one small next step that someone in the room can own.
 
-### Scenario A: Low-consequence drafting
+## Sources and related guides
 
-A personal skill turns a manager’s meeting notes into a draft weekly update. It cannot access external systems or send the update.
-
-Can the presenters explain:
-
-- why this may be suitable for a lightweight pilot;
-- what quality checks still matter;
-- what information should not appear in the notes; and
-- when wider sharing would require stronger ownership and testing?
-
-### Scenario B: Sensitive internal analysis
-
-A shared skill retrieves internal policies and employee data to draft a case summary for HR review.
-
-Can the presenters explain:
-
-- how authorization and security-trimmed retrieval differ from skill instructions;
-- what privacy, retention, source, and access questions must be answered;
-- how unsupported claims and outdated policy should be detected; and
-- why the human reviewer must have clear authority and evidence?
-
-### Scenario C: Consequential external action
-
-A skill uses connected tools to update a customer record and send a message.
-
-Can the presenters explain:
-
-- why the action layer changes the risk even if the writing instructions are unchanged;
-- where preview, confirmation, least privilege, idempotency, and downstream verification belong;
-- what logs and rollback are needed; and
-- which failures require the workflow to stop and escalate?
-
-If the presenters give essentially the same governance answer for all three scenarios, the treatment of risk is probably not yet proportionate enough.
-
-## Twenty-minute presentation readiness check
-
-The presentation does not need to answer all 32 questions proactively. It should establish enough of the mental model that later answers are consistent. Before presenting, confirm that the team can do the following within the time available:
-
-- Define an agent skill and its purpose in under one minute.
-- Distinguish a skill from a prompt, tool, external connection, data source, and agent runtime.
-- Walk through one relatable enterprise workflow from input to verified outcome.
-- Explain how a skill is discovered, selected, executed, and checked.
-- State when a skill is unnecessary or inappropriate.
-- Separate a successful demonstration from evidence of production readiness.
-- Name the major sources of variability: user language, model behavior, context, skill selection, tools, data, runtime state, and system changes.
-- Explain testing in terms of representative work, repeated trials where needed, and real end states.
-- Explain why permissions and authorization must be enforced outside the skill.
-- Describe third-party review without calling a scanner or marketplace badge a safety certificate.
-- Identify the human owner, review point, update path, monitoring, and rollback for the example.
-- End with a bounded next step rather than a broad promise of enterprise transformation.
-
-## Final presenter reflection
-
-Immediately before the session, each presenter should be able to answer these questions candidly:
-
-1. Which statement in our presentation is most likely to be misunderstood as a guarantee?
-2. Which diagram or example best explains the whole system, not just the skill file?
-3. What evidence supports our strongest claim?
-4. Which implementation details are platform-specific and may have changed?
-5. What question would expose a gap in our own understanding today?
-6. Where will we say “it depends,” and can we name exactly what it depends on?
-7. Which question belongs to security, privacy, legal, procurement, or enterprise architecture rather than to the presenter alone?
-8. Can we explain a controlled failure as confidently as a successful demonstration?
-9. Have we made the human role and accountability explicit?
-10. If the audience remembers only one idea, is it accurate and useful?
-
-A strong closing idea is:
-
-> **A skill can make a professional method reusable, but a trustworthy outcome belongs to the whole agentic system and the people who govern it.**
-
-## Further preparation in the Resource Library
-
-These resources can deepen presenter preparation without making the Resource Library itself the subject of the talk:
-
-- [Spectrum of skill sophistication](https://joeywilkes12.github.io/agent-skills-resource-library/guides/spectrum-of-skill-sophistication/) — the path from a fast first draft to operational maturity.
-- [Skills in the agentic performance system](https://joeywilkes12.github.io/agent-skills-resource-library/guides/skills-in-the-agentic-performance-system/) — a whole-system model covering purpose, intelligence, guidance, grounding, action, execution, and assurance.
-- [So you found a skill: pre-install confidence checklist](https://joeywilkes12.github.io/agent-skills-resource-library/guides/so-you-found-a-skill-checklist/) — questions for reviewing third-party skills before adoption.
-- [Agent Skills specification](https://agentskills.io/specification) — the portable structure and requirements for agent skills.
-- [NVIDIA SkillSpector enterprise review and training guide](https://joeywilkes12.github.io/agent-skills-resource-library/guides/skillspector-enterprise-training/) — a detailed example of placing security scanning inside a broader enterprise approval process.
-
-Because product terminology, packaging, permissions, and compatibility can change quickly, verify platform-specific statements against current official documentation shortly before the presentation.
+- [Agent Skills specification](https://agentskills.io/specification), the format every product here builds on
+- [Anthropic's enterprise guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise), on review, testing and versioning
+- [OpenAI's skill controls](https://learn.chatgpt.com/docs/enterprise/skills), on how ChatGPT, Codex and plugin skills are administered separately
+- [GitHub's skills overview](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), on where Copilot supports them
+- [Skills in the performance system](/guides/skills-in-the-agentic-performance-system), for explaining everything around the skill
+- [Spectrum of skill sophistication](/guides/spectrum-of-skill-sophistication), from a quick draft to something a team depends on

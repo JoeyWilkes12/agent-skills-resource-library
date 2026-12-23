@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#010a15" flood-opacity=".55"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="noise"/>
+      <feColorMatrix in="noise" values="0 0 0 0 .03  0 0 0 0 .1  0 0 0 0 .2  0 0 0 .16 -.03"/>
+      <feComposite in2="SourceGraphic" operator="in" result="speck"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Microphone on a bent neck, fixed to the high edge of the lectern. -->
+  <path d="M286 196C306 150 306 118 284 98" fill="none" stroke="#aee7ce" stroke-width="7" stroke-linecap="round"/>
+  <g filter="url(#lift)"><g filter="url(#grain)" transform="rotate(34 268 86)">
+    <path d="M250 73H286Q299 73 299 86T286 99H250Q237 99 237 86T250 73Z" fill="#fffdf8"/>
+  </g></g>
+  <!-- Cue cards, fanned from one point on the slanted top. -->
+  <g filter="url(#lift)"><g filter="url(#grain)" transform="rotate(-38 158 244)">
+    <path d="M116 112H200V240H116Z" fill="#f6f1e8"/>
+    <path d="M132 136H184M132 156H172" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)" transform="rotate(-10 158 244)">
+    <path d="M116 112H200V240H116Z" fill="#fffdf8"/>
+    <path d="M132 136H184M132 156H172M132 176H180" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)" transform="rotate(18 158 244)">
+    <path d="M116 112H200V240H116Z" fill="#f6f1e8"/>
+    <circle cx="158" cy="150" r="16" fill="#ff6954"/>
+  </g></g>
+  <!-- Lectern in profile: post, foot, and a slanted top with a lip at the low edge. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M142 236L226 214L212 434H152Z" fill="#1c795e"/>
+    <path d="M100 426H264L280 454H84Z" fill="#1c795e"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)" transform="rotate(-15 180 222)">
+    <path d="M50 184H68V210H306V236H50Z" fill="#aee7ce"/>
+  </g></g>
+  <!-- One empty chair in profile, facing the lectern. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M338 366H354V454H338ZM424 366H440V454H424Z" fill="#f6f1e8"/>
+    <path d="M430 232Q440 230 446 240L442 362H420Z" fill="#f6f1e8"/>
+    <path d="M326 350H446V374H326Z" fill="#fffdf8"/>
+  </g></g>
+</svg>
