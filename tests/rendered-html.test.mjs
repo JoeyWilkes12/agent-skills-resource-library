@@ -117,8 +117,9 @@ test("server-renders the Markdown-powered skill sophistication guide", async () 
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Spectrum of skill sophistication/);
-  assert.match(html, /A quick win is a beginning/);
+  assert.match(html, /<h1>How much rigor a skill needs<\/h1>/);
+  assert.match(html, /What a fast first draft is good for/);
+  assert.match(html, /a decision with serious consequences for anyone/);
   assert.match(html, /Rigor should match the promise/);
   assert.match(html, /guides\/spectrum-of-skill-sophistication\.jpeg/);
   assert.match(html, /id="professional-use-creates-more-handoffs"/);
@@ -251,7 +252,7 @@ test("server-renders the Guides index and its published entries", async () => {
   assert.match(html, /href="\/guides\/resource-ratings"/);
   assert.match(html, /href="\/guides\/headroom-context-compression-evidence"/);
   assert.match(html, /href="\/guides\/spectrum-of-skill-sophistication"/);
-  assert.match(html, /Spectrum of skill sophistication/);
+  assert.match(html, /How much rigor a skill needs/);
   assert.match(html, /More guides from the library/);
   assert.match(html, /href="\/guides\/enterprise-agent-skills-presenter-readiness"/);
   assert.match(html, /href="\/guides\/skills-in-the-agentic-performance-system"/);
