@@ -1,122 +1,173 @@
 # Langfuse CLI beta: security review
 
-*A scoped review of version 1.3.0-beta.2, with the evidence, privacy settings, and limits to consider before a pilot.*
+*This library found no malicious behavior in the code it read. Version 1.3.0-beta.2 can still publish a stray secret or contact the wrong project if it's set up carelessly.*
 
-Reviewed 2026-10-16 (America/Denver). Exact artifact: `@langfuse/cli@1.3.0-beta.2`, SHA-256 `55eadceb86b179dcb149cfa738aea8ed5df415a791c65a0f091ab7a3c3e404a7`. This is a targeted local Codex review of the inert npm artifact, not a comprehensive audit or external independent audit. No package installation, target execution, authentication, credential reading, or external semantic transmission occurred.
+The 1.3 beta of the [Langfuse CLI](https://langfuse.com/docs/api-and-data-platform/features/cli) can install agent skills from a Langfuse project and publish your own skills to it. On October 16, 2026, this library reviewed one exact package, `@langfuse/cli@1.3.0-beta.2`, by reading its code. The package was never installed or run, and no account or credentials were used.
 
-## Assessment
+The review recorded five caveats. Three of them need attention before you give the CLI a project key, because each one turns an ordinary mistake into a leak or a mix-up: a leftover host setting, an extra file in a skill folder, or a lockfile trusted for more than it records.
 
-No malicious behavior was identified in the reviewed CLI skill-management flows. The static scanner's high-severity leads are consistent with intended API functionality: repeated DELETE endpoint descriptions, explicit credential-file examples, and API cookie/BasicAuth construction. Its raw 100/CRITICAL result remains an unmodified preliminary scanner output, not a confirmed malware finding. Installation should remain deferred until the user decides to proceed with this exact reviewed version and a controlled trial; this report does not clear arbitrary future beta releases or skills downloaded through the CLI.
+This was a targeted review by a local coding agent (Codex), not a comprehensive audit, and it had no independent outside audit. Its advice was to hold off installing until you've chosen this exact version and planned a controlled trial. It doesn't clear later releases, or any skill you download through the CLI.
 
-The CLI includes useful content-integrity and filesystem defenses. The more consequential residual risks are configuration mistakes, publishing unintended local text, trusting the selected Langfuse project and mutable labels, and giving downloaded skill instructions authority inside an agent.
+## A newer version has replaced this beta
 
-## Disable AI data use for improvement
+As of December 22, 2026, the [npm package record](https://registry.npmjs.org/@langfuse%2Fcli) lists 1.6.0 as the latest version, and the skills commands have been in [stable releases](https://github.com/langfuse/langfuse-cli/releases) since November. The `beta` tag has moved to 1.3.0-beta.3. If you install by tag, or without naming a version, you get code this library hasn't read.
 
-**Recommended privacy setting:** go to **Settings > Org Settings > General**. In **AI Features**, disable **AI Data Use for Product/Service Improvement**. Its explanatory text is “Share data about your use of AI with Langfuse for product and service improvement.”
+**Primary source:** two later changes bear on the findings below. Inside a Git checkout, `skills push` now [leaves out ignored files](https://github.com/langfuse/langfuse-cli/pull/31), and a dry run lists what it included and excluded. The [1.6.0 README](https://github.com/langfuse/langfuse-cli/blob/v1.6.0/README.md) warns that files already tracked by Git are still uploaded, even when an ignore rule matches them. It adds that excluding a file later doesn't take it out of older versions, so replace any secret you've already published. Packages from 1.3.1 onward also carry a [provenance attestation](https://docs.npmjs.com/generating-provenance-statements), a signed record of where and how the package was built. The beta had none.
 
-1. Ask an organization admin or owner to open that settings path.
-2. Turn **AI Data Use for Product/Service Improvement** off.
-3. Confirm the switch remains off after reloading the settings page.
+## Four checks before a trial
 
-![Langfuse AI Features settings showing the separate AI Data Use for Product/Service Improvement switch in the off position.](/guides/langfuse-ai-data-use-setting.png)
+```diagram
+{
+  "kind": "decision",
+  "title": "Are you ready to try the reviewed beta?",
+  "questions": [
+    { "question": "Are you installing exactly 1.3.0-beta.2?", "exit": { "when": "No", "outcome": "This review doesn't cover it. Review the version you'll run.", "tone": "stop" } },
+    { "question": "Have you set the full HTTPS host, with no conflicting host variable?", "exit": { "when": "No", "outcome": "Fix the host first. Your key goes to whichever address wins.", "tone": "stop" } },
+    { "question": "Does the folder you'd push hold only files you mean to publish?", "exit": { "when": "No", "outcome": "Copy the skill to a clean staging folder and check it there.", "tone": "review" } },
+    { "question": "Has someone read each skill you plan to install?", "exit": { "when": "No", "outcome": "Read it before an agent can load it.", "tone": "review" } }
+  ],
+  "otherwise": { "outcome": "Start with one skill at a numeric version, in a throwaway project.", "tone": "ready" },
+  "caption": "The checks come from findings LF-SEC-01 to LF-SEC-03 and the review's advice for a trial. Passing them makes a mistake less likely. It doesn't certify the CLI."
+}
+```
 
-**UI evidence:** screenshot supplied October 16, 2026; the data-use switch is shown off. The navigation path is supplied by the user. No account setting was changed during this review.
+Installing the CLI and giving it a key are two separate decisions, and each needs its own approval. This review did neither.
 
-**Primary source:** Langfuse documents this as a separate organization-wide control for AI-feature tracing for product and service improvement. Turning it off does not disable the AI features themselves. It applies to all users and projects in the organization. See the [AI-feature privacy documentation](https://langfuse.com/security/ai-features).
+Create the key inside the throwaway project, for this trial only. Langfuse [project API keys](https://langfuse.com/docs/administration/rbac#api-keys) reach one project and default to full access, so pick the narrowest permissions that cover the trial. Don't use an organization key, which works in every project the organization has.
 
-This is not an offline switch for the CLI: normal API requests and skill uploads still send their intended data to the configured Langfuse host. To reverse the preference later, an admin or owner can deliberately re-enable the same switch after reviewing the current policy.
+After the first install, look at the lockfile and the new files before you let an agent load them.
 
-## Static scan and artifact receipt
+## The five findings
 
-**Independent finding:** NVIDIA SkillSpector **2.12.0**, updated from its verified NVIDIA origin, returned **100/CRITICAL · DO_NOT_INSTALL** in static-only mode. Local review below contextualizes those flags; it does not replace the raw result with a safety certificate.
+P2 marks a configuration, disclosure or reproducibility caveat to deal with before use. P3 marks behavior to plan for. None of them is a confirmed remote exploit. The [detailed review](/guides/langfuse-cli-beta-security-review/detailed-review) gives the code location for each one.
 
-| Evidence | Result | Limit |
+### LF-SEC-01 (P2): a leftover host variable can win
+
+The CLI chooses its host in this order: `--host`, `LANGFUSE_BASE_URL`, `LANGFUSE_HOST`, then `https://cloud.langfuse.com`. A file passed with `--env` replaces shell variables only when the names match. Suppose your shell still has `LANGFUSE_BASE_URL` from another project and your env file sets `LANGFUSE_HOST`. The old shell value wins, and your key goes to that address.
+
+The CLI accepts any self-hosted URL. It doesn't require HTTPS, and it doesn't check that a key belongs to the region or project you had in mind. Set the full HTTPS host yourself and give both variables the same value. Keep secret keys off the command line, where shell history and process lists can expose them.
+
+The CLI reads an env file only when you name one with `--env`. The review found no automatic search for credentials across a project.
+
+### LF-SEC-02 (P2): push uploads every supported text file
+
+`skills push` collects every regular file under the skill folder that has a supported text extension, up to 200 files and 1,000,000 bytes in total. Supported types include documents, configs, JSON and YAML, logs, and scripts such as `.sh`, `.py` and `.js`. If you push one skill and it contains an unsupported file, the push fails. With `--recursive`, the CLI marks that skill as skipped and carries on publishing the others, so check the output for skipped skills.
+
+The beta doesn't scan for secrets, block risky filenames or read `.gitignore`. A token in `notes.txt` or `.settings.json` would be published. A `.env` file does block its own skill, but only because the extension isn't on the list, so don't rely on that as protection. Push from a separate folder that contains only files you've checked.
+
+### LF-SEC-03 (P2): the lockfile doesn't say where a skill came from
+
+```diagram
+{
+  "kind": "compare",
+  "title": "What langfuse-skills.lock.json keeps for each skill",
+  "columns": [
+    {
+      "label": "Recorded",
+      "tone": "ready",
+      "items": ["Install path", "Skill name", "Selector, such as a label or version", "Numeric version"]
+    },
+    {
+      "label": "Not recorded",
+      "tone": "review",
+      "items": ["Langfuse host", "Project ID", "File digest", "Publisher signature"]
+    }
+  ],
+  "caption": "If you switch hosts or keys, the same name and version can resolve to a different project's content."
+}
+```
+
+Running `skills install` with no name restores the locked version numbers. `skills update` follows saved labels, so its result can change when someone moves a label. Skills pinned to a number stay where they are.
+
+The CLI does check each download against a hash, but the hash comes from the same service as the file. That catches corruption. It can't tell you who wrote the skill or whether its instructions are safe to follow. Review lockfile changes in Git, limit who can move labels, and read each skill. The server's own handling of versions, permissions and audit logs can't be judged from the CLI's code.
+
+### LF-SEC-04 (P3): a dry run still goes online
+
+`skills push --dry-run` reads and hashes your local files, then sends authenticated requests for the current `latest` manifest so it can compare them. In the code that was reviewed, it doesn't upload content, move labels or write the lockfile. The host does see the names of the skills you asked about.
+
+### LF-SEC-05 (P3): forced and bulk operations need a checkpoint
+
+Install and update refuse to replace a skill folder with local changes unless you add `--force`. With it, edited or extra files in that folder can be lost. Commands that cover several skills handle them one at a time, so if one fails, the installs or publications before it stay in place. A push with changed content creates a complete new version, and any file you leave out is missing from it. If nothing changed, the CLI keeps the existing version and can still add a label to it.
+
+Save your local work, then check the file list and labels before you run either kind of command. If a trial goes wrong, stop, see which operations succeeded, and restore only the affected files. Only an authorized editor can move a label back. Reverting the lockfile doesn't undo a remote promotion.
+
+## Protections the review confirmed
+
+- The CLI checks each downloaded file's length and SHA-256 hash before writing it. It checks the staged folder again before replacing the old one.
+- Skills install under `.agents/skills` by default. Installs must stay inside the project, and their folders can't overlap. `--no-lockfile` allows folders outside the project and stops the check against earlier installs. Folders in the same command still can't overlap.
+- A skill must have a root `SKILL.md`. Duplicate paths and paths that lead outside the skill folder are rejected. Files are written with `0644` permissions, which don't allow execution, and nothing is run.
+- Push refuses symlinks and anything else that isn't a regular file, and it reads the `SKILL.md` header with YAML aliases disabled. This review didn't test what happens when files change during a push, so don't treat these checks as a sandbox.
+- Requests for hosted skills send credentials only to the configured endpoint, refuse redirects and time out. The general API client, the health check and `get-skill` keep the default redirect behavior.
+- The review found no hidden telemetry and no code that starts another process. Four places in the code start network requests: to the configured API, the configured skills endpoint, the configured health endpoint and GitHub. One command can send several requests.
+- `--curl` prints a command without running it, and hides the authorization unless you add `--show-secrets`.
+
+The GitHub request belongs to `get-skill`, which prints Langfuse's own `SKILL.md` from the main branch. It installs nothing, but the text isn't pinned to a version or checked against a hash. Read it before you pass it to an agent.
+
+## Why the scanner reported 100/CRITICAL
+
+**Independent finding:** NVIDIA [SkillSpector](https://github.com/NVIDIA/SkillSpector) 2.12.0, in static-only mode, returned **100/CRITICAL · DO_NOT_INSTALL** with 143 flags. That is the scanner's raw output and it stays on the record. Reading the flagged code explains the flags without turning the result into a pass.
+
+```diagram
+{
+  "kind": "share",
+  "title": "One pattern produced most of the flags",
+  "whole": "143 flags in the October 16, 2026 scan",
+  "parts": [
+    { "label": "DELETE paths in seven bundled API definitions", "value": 128, "display": "128", "tone": "accent" },
+    { "label": "Version ranges for development dependencies", "value": 8, "display": "8", "tone": "neutral" },
+    { "label": "Everything else, listed below", "value": 7, "display": "7", "tone": "review" }
+  ],
+  "caption": "The scanner rated the DELETE matches high severity. They describe API operations the CLI can call, and each one runs only when the user picks that command.",
+  "source": { "label": "Static-scan receipt", "href": "/data/security-reviews/langfuse-cli/2026-10-16/cli-static-summary.json" }
+}
+```
+
+| Rule and severity | Flags | What the code review found |
 | --- | --- | --- |
-| Exact npm artifact | `@langfuse/cli@1.3.0-beta.2` | Future `beta` releases were not reviewed. |
-| Static coverage | **30.8%** fully inspected; 4 full and 9 partial files | Bundled code and generated contracts hit parser limits. |
-| Scanner flags | 143 total; 128 repeated DELETE endpoint matches | API definitions are not automatic deletion calls. |
-| Semantic assessment | Local Codex review of relevant raw code | Targeted review; no external independent audit. |
-| Registry integrity | SHA-1/SHA-512 matched; two npm signatures verified | No build-provenance attestation found. |
-| Vulnerability checks | OSV lookup failed under sandbox networking | No complete dependency advisory clearance. |
-| OWASP regex triage | Seven high-signal checks; zero matches | Regex checks cannot establish absence of injection. |
+| PE3, high | 2 | Documented examples of `--env .env`. No sign of credential hunting. |
+| YR1, high | 1 | Generic handling of API cookie parameters, next to the code that builds the login header. It doesn't read browser cookies. |
+| RP1, medium | 1 | A README example with an unpinned `npx` command, which the scanner read as an MCP server. Pin the version anyway. |
+| E1, medium | 1 | The address of the API documentation. |
+| AS3, medium | 1 | The public GitHub path that `get-skill` reads. |
+| SC4, low | 1 | Counted in the receipt; the review doesn't discuss it. |
 
-The package contains 13 files and 1,181,168 unpacked bytes. It declares no external runtime dependencies and no installation lifecycle hooks, but its bundle includes third-party code. AST and taint analyzers did not apply to this artifact. No CLI installation or target execution took place.
+## What the review leaves open
 
-**Tarball SHA-256:**
+| Check | Result on October 16, 2026 | Still unknown |
+| --- | --- | --- |
+| Scanner coverage | **30.8%**: 4 files fully inspected, 9 partially | Bundled code and generated definitions hit parser limits. The AST and taint analyzers didn't apply. |
+| Known vulnerabilities | The OSV lookup failed because of sandbox networking | Whether any bundled dependency has a published advisory. |
+| Package integrity | SHA-1 and SHA-512 matched; two npm signatures verified | How the package was built. No provenance attestation was found. |
+| Source match | The README matched commit `b25734a55a90cdf767d98753279b18b4d1145b94` byte for byte | Whether the executable matches its source. It wasn't rebuilt. |
+| Prompt-injection patterns | Seven high-signal OWASP checks, zero matches | Whether injection is absent. Pattern checks can't show that. |
+
+The package has 13 files and 1,181,168 unpacked bytes. It declares no external runtime dependencies and no install scripts, but its bundle contains third-party code. The YAML and Zod libraries inside it were read selectively. Zod can build validation functions at runtime; the review found no path from skill content to a shell.
+
+There were no runtime tests, no hostile filesystem tests, and no tests of Langfuse's servers or permissions. To confirm you have the same package, compare its SHA-256:
 
 ```text
 55eadceb86b179dcb149cfa738aea8ed5df415a791c65a0f091ab7a3c3e404a7
 ```
 
-Registry metadata identifies commit `b25734a55a90cdf767d98753279b18b4d1145b94`. The package README matched that commit byte for byte; the executable was not rebuilt to establish source-to-build equivalence. [Static-scan receipt](/data/security-reviews/langfuse-cli/2026-10-16/cli-static-summary.json).
+## Turn off AI data use for product improvement
 
-## Findings and caveats
+Langfuse has an organization-wide switch that lets it use data from its AI features to improve the product. This library recommends turning it off. **Primary source:** Langfuse's [AI features page](https://langfuse.com/security/ai-features) says that with sharing on, Langfuse and its service providers may keep the inputs, outputs and traces, though not to train models. The setting covers every user and project in the organization, and turning it off leaves the AI features working.
 
-P2 marks a configuration, disclosure, or reproducibility caveat to address before use. P3 marks an operational behavior to plan for. These priorities do not claim a confirmed remote exploit.
+1. Ask an organization admin or owner to open **Settings > Org Settings > General**.
+2. Under **AI Features**, turn off **AI Data Use for Product/Service Improvement**.
+3. Reload the page and confirm the switch is still off.
 
-### LF-SEC-01 — P2 configuration caveat: a stale base URL can shadow the intended host
+![Langfuse AI Features settings showing the separate AI Data Use for Product/Service Improvement switch in the off position.](/guides/langfuse-ai-data-use-setting.png "Screenshot and settings path supplied on October 16, 2026. The upper switch controls the AI features; the lower one controls data sharing. The review changed no account settings.")
 
-`dist/cli.js:187`, `pp()` and `mx()`: an explicit `--env` file is merged over process environment values of the same key. The final host precedence is `--host` > `LANGFUSE_BASE_URL` > `LANGFUSE_HOST` > `https://cloud.langfuse.com`. Thus, an inherited `LANGFUSE_BASE_URL` can still shadow a `LANGFUSE_HOST` in the chosen env file. The CLI accepts arbitrary self-hosted URLs and does not require HTTPS or bind keys to a region/project before constructing BasicAuth. Set the exact intended HTTPS host explicitly and keep both host variables consistent; avoid passing secret keys as CLI flags because command-line arguments can be exposed in history/process listings. The CLI reads an env file only when `--env` is explicitly supplied; no automatic project-wide credential search was found.
+The CLI still sends API requests and skill uploads to the Langfuse host you configured, whatever this switch says. An admin or owner can turn it back on later. Read the current data policy before doing that.
 
-### LF-SEC-02 — P2 publishing caveat: push selects all supported text, with no secret scan or gitignore filtering
+## Evidence files and sources
 
-`dist/cli.js:183`, `Uk()`, `Bk()`, `Hk()`, `Qk()`: push recursively reads every regular file beneath a selected skill directory, subject to a text-extension allowlist, UTF-8 validation, maximum 200 files, and 1,000,000 UTF-8 bytes in total. It rejects unsupported files rather than silently skipping them. Extensions include common documents, configs, JSON/YAML, logs, and executable-source text such as sh/py/js. There is no filename denylist, secret detector, `.gitignore`, or ignore-file evaluation in this selection flow. A token in `notes.txt`, `.settings.json`, or another allowed file can be published. `.env`/`credentials.env` have an unsupported `env` extension and would make a skill invalid, but that is not a general secret-protection mechanism. Use a staged, reviewed directory containing only intended skill files. No local credential files were opened for this review.
-
-### LF-SEC-03 — P2 trust/reproducibility caveat: the lockfile pins selection, not project identity or independently trusted content
-
-`dist/cli.js:178`, schema `kh`/`Al` and constant `ft`; `:179`, `Il()`: the actual filename is `langfuse-skills.lock.json`. Entries store only `path`, `name`, `selector`, and numeric `version`; no host, project ID, file digest, or publisher signature is stored. Bare `skills install` restores locked numeric versions; `skills update` follows saved labels while explicit numeric selectors remain pinned. Switching host or credentials can resolve the same skill name/version to another project's content. Download hashes are checked against the manifest returned by the same authenticated service; this provides useful consistency/integrity checks but does not establish publisher trust, semantic safety, or source-build provenance. Treat Git review, project/host selection, permissions to move labels, and review of each skill as part of the trust boundary. CLI code cannot prove server-side immutability, authorization enforcement, or audit-log behavior.
-
-### LF-SEC-04 — P3 operational caveat: push dry-run is authenticated and networked
-
-`dist/cli.js:183`, `sp()` → `Xk()` → `bl()`; `:178`, `Fe()`: `skills push ... --dry-run` reads and hashes local skill files, then performs authenticated GETs for the current `latest` manifest so it can compare changes. In the reviewed branches, it does not POST content, PATCH labels, or write the lockfile. It is a useful publishing preview, not an offline command. It still contacts the configured host and reveals requested skill names to that host.
-
-### LF-SEC-05 — P3 operational caveat: force replacement and bulk operations are consequential
-
-`dist/cli.js:179`, `jl()`; `:183`, `Zh()`/`Mh()` and `sp()`: installation/update compares local files with the requested snapshot and, for label updates, the previous locked version. Divergent local files are rejected unless `--force` is supplied. Replacement stages a new directory, renames the old one to a temporary backup, renames the staging directory into place, then removes the backup. `--force` can therefore discard extra/edited local files in the target directory. Multi-skill installs and pushes are sequential rather than a transaction; earlier successful writes/publications remain when a later operation fails. Push creates a complete new snapshot; files omitted from that snapshot become removed in that new version. Do not use force or bulk publication until the exact file set and labels have been reviewed.
-
-## Verified defenses in the reviewed code
-
-- **Downloaded contents are verified.** `dist/cli.js:183`, `jh()`: checks UTF-8 byte length and SHA-256 (canonical base64) against each manifest entry before writing. `_l()` at `:178` rejects unexpected, duplicated, or missing content hashes. Staging is rechecked by `ir()` before replacing the destination.
-- **Destination defaults and protections.** `Sl()` at `:178` defaults to `.agents/skills`; new named skills are placed under that directory. `ur()`/`Pl()` at `:179` resolve real paths, require locked installations to remain within the project, and reject overlapping installation directories. Explicit `--no-lockfile` opts out of lockfile/project-directory restrictions and allows an outside-project destination.
-- **Manifest paths are validated.** `Th()`/`Ml()` at `:183` require a root `SKILL.md`, reject duplicated normalized paths, backslashes, NUL, empty/dot/dotdot segments, and resolved paths outside the intended root. Fresh staging uses random names and exclusive `wx` file creation; installed files are chmod 0644. This writes files without executing their contents. Case/conflict problems are detected by rechecking the staged snapshot.
-- **Push rejects symlinks and nonregular files.** `ep()`, `Qf()`, `Uk()`, `Bk()` at `:183` use lstat/realpath containment checks, reject symlink directories/files, and open files with `O_NOFOLLOW`. `Kk()` requires valid root skill frontmatter and disables YAML aliases (`maxAliasCount:0`). Concurrent local filesystem mutation was not dynamically tested; checks should not be treated as a race-proof sandbox.
-- **Skill API redirects are rejected.** `Fe()` at `:178` sends BasicAuth only to the configured skills endpoint and sets `redirect:"error"`, plus a request timeout. The separate general API client and health/get-skill requests use fetch's default redirect behavior.
-- **No hidden telemetry or subprocess launch was identified.** Four fetch callsites exist: the configured general API (`:139`), configured skills API (`:178`), configured health endpoint (`:187`), and public GitHub raw `get-skill` download (`:187`). No child_process/shell execution imports were found. `--curl` formats a command for output; it does not run it, and authorization is redacted unless `--show-secrets` is explicitly selected. Bundled Zod has a Function constructor used for generated validation code; no skill-content-to-shell execution path was identified.
-- **Separate get-skill trust caveat.** `get-skill` downloads the mutable public GitHub main-branch Langfuse SKILL.md and prints it; it neither authenticates to Langfuse nor installs it. It has no digest pin or semantic scan. Review that raw instruction artifact before loading it into an agent.
-
-## Static finding adjudication
-
-- 128 TM1 high matches are DELETE operation paths across seven bundled API contracts, not automatic deletion calls. Actual API commands require explicit user command selection.
-- Two PE3 high matches are documented explicit `--env .env` usage, not evidence of credential hunting.
-- YR1 at `dist/cli.js:139` matches generic API cookie parameter serialization adjacent to BasicAuth creation. It does not access browser cookie stores in the reviewed function.
-- RP1 treats a README unpinned `npx @langfuse/cli` command as an MCP-server reference; it is a CLI example. Pinning the exact beta version is still appropriate for reproducibility.
-- E1 is an API documentation URL; AS3 is the public Langfuse skill path used by get-skill. Neither establishes covert exfiltration.
-- Eight SC1 findings concern development dependency version ranges. The installed artifact declares no external runtime dependencies, but includes bundled third-party code. The failed OSV lookup means current vulnerability coverage is incomplete.
-
-## Review coverage and exclusions
-
-Read the executable entrypoint, package manifest, README, all security-relevant skill/API/network/config/file-operation functions in the bundled CLI, and statically enumerated bundled contract operations, import surfaces, URL strings, and fetch callsites. The reviewed artifact has 13 files and 1,181,168 unpacked bytes. Third-party bundled YAML/Zod internals were inspected selectively; they were not audited in full or rebuilt from source. No runtime tests, sandbox adversarial filesystem tests, server-side Langfuse implementation/authorization tests, source-to-tarball build reconciliation, complete dependency SBOM/vulnerability scan, or review of future remotely installed skills occurred. No claim of a comprehensive audit is warranted.
-
-For a later trial, prefer an exact version pin, an explicit verified HTTPS host, a disposable local project, a single reviewed skill at a numeric version, and review of lockfile/content changes before agent loading. The installation decision and any use of credentials are separate authorized actions and were not performed here.
-
-## Verification and next actions
-
-Before any pilot, confirm the exact CLI version, intended HTTPS host, narrowest usable project credentials, reviewed upload inventory, and separate staging directory. Review each downloaded skill before placing it where an agent automatically loads instructions. See the [pre-install confidence checklist](/guides/so-you-found-a-skill-checklist) and [skill security over time](/guides/skill-security-over-time).
-
-Preserve local work before replacement and review every label movement. If a trial fails, stop further bulk operations, inspect any operations that already succeeded, and restore only the affected files from your reviewed checkpoint. A label can be moved back only by an authorized editor; the local lockfile alone does not undo a remote promotion.
-
-**Privacy review:** the complete detailed Markdown was checked for personal identifiers, credentials, account IDs, private endpoints, and identifying paths. No redactions were necessary, so no redacted duplicate was created. The detailed-review subpage shows the unchanged publication copy and offers a separate Markdown download. The settings image was also checked visually; it contains no account or personal identifiers.
-
-- [Read the detailed review](/guides/langfuse-cli-beta-security-review/detailed-review) — original findings and exact bundled-code locations.
-- [Static-scan receipt](/data/security-reviews/langfuse-cli/2026-10-16/cli-static-summary.json) — scope, flags, coverage, and limitations.
-- [Privacy review receipt](/data/security-reviews/langfuse-cli/2026-10-16/privacy-review.json) — source identity and sanitization outcome.
-
-## Primary references
-
-- [Pinned CLI README](https://github.com/langfuse/langfuse-cli/blob/b25734a55a90cdf767d98753279b18b4d1145b94/README.md) — beta commands and configuration.
-- [Pinned npm artifact](https://registry.npmjs.org/@langfuse/cli/-/cli-1.3.0-beta.2.tgz) — the reviewed published package.
-- [Langfuse CLI documentation](https://langfuse.com/docs/api-and-data-platform/features/cli) — authentication and API access.
-- [Skill Management API](https://api.reference.langfuse.com/#tag/unstableskills) — unstable version and file operations.
-- [API key permissions](https://langfuse.com/docs/administration/rbac) — project credential scope.
-- [AI-feature privacy documentation](https://langfuse.com/security/ai-features) — the separate organization data-use control.
-- [OWASP injection guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) — defense context; no scanner proves a skill safe.
+- [Detailed review](/guides/langfuse-cli-beta-security-review/detailed-review), with the original findings and code locations
+- [Static-scan receipt](/data/security-reviews/langfuse-cli/2026-10-16/cli-static-summary.json), with the score, flag counts and coverage
+- [Privacy review receipt](/data/security-reviews/langfuse-cli/2026-10-16/privacy-review.json), which records that the published review needed no redactions and that the screenshot shows no personal or account identifiers
+- [Reviewed npm package](https://registry.npmjs.org/@langfuse/cli/-/cli-1.3.0-beta.2.tgz) (a direct download) and its [README at that commit](https://github.com/langfuse/langfuse-cli/blob/b25734a55a90cdf767d98753279b18b4d1145b94/README.md)
+- [Skill Management overview](https://langfuse.com/docs/skill-management/overview) and [Skills API reference](https://api.reference.langfuse.com/#tag/skills), for current behavior
+- [OWASP injection guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), background for the pattern checks
+- [Pre-install checklist](/guides/so-you-found-a-skill-checklist), for reviewing each skill you download
+- [Skill security over time](/guides/skill-security-over-time), on what to recheck when a skill changes

@@ -21,20 +21,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "Langfuse Skill Management",
       "Langfuse CLI beta",
-      "Local Codex security review",
+      "A newer version has replaced this beta",
+      "Four checks before a trial",
       "Credential handling and host precedence",
       "Skill upload selection",
       "Organization AI data-use opt-out",
       "AI Data Use for Product/Service Improvement",
-      "Immutable versions and mutable labels",
       "langfuse-skills.lock.json",
+      "Why the scanner reported 100/CRITICAL",
       "SkillSpector static coverage",
-      "Scoped pilot and recovery",
+      "Local Codex security review",
     ],
     href: "/guides/langfuse-cli-beta-security-review",
     title: "Langfuse CLI beta: security review",
     summary:
-      "Review the Langfuse CLI beta’s file, credential, and update controls, with scoped findings, scanner limitations, and evidence for a constrained pilot.",
+      "No malicious behavior in the code we read, but a careless setup can publish a stray secret or reach the wrong project. Five findings and four checks to make before a trial.",
   },
   {
     contentTopics: [

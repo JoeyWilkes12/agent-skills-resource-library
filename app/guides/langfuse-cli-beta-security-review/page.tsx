@@ -7,7 +7,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const path = `${basePath}/guides/langfuse-cli-beta-security-review`;
 const guide = parseMarkdownGuide(guideSource);
 const summary =
-  "Review the Langfuse CLI beta’s file, credential, and update controls, with scoped findings, scanner limitations, and evidence for a constrained pilot.";
+  "A dated review of Langfuse CLI 1.3.0-beta.2: five findings on hosts, uploads and lockfiles, why the scanner said CRITICAL, and what has changed since.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -23,6 +23,10 @@ export default function LangfuseCliBetaSecurityReviewPage() {
       guide={guide}
       path={path}
       numbered={false}
+      cover={{
+        src: "/guides/covers/langfuse-cli-beta-security-review.svg",
+        alt: "Paper-cut illustration: a cream box feeds one cable through a mint grommet into a wall socket while a second cable with a coral plug lies unplugged below an empty socket",
+      }}
       trustReceipt={{
         sourceClass: "Primary sources + local code review",
         lastVerified: "October 16, 2026",
