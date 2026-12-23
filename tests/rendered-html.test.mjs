@@ -392,7 +392,7 @@ test("server-renders the downloadable skills.sh security check guide", async () 
 
   const html = await response.text();
   assert.match(html, /Check a skill(?:<!-- -->)?&#x27;s published security audits/);
-  assert.match(html, /One lookup, three audit trails/);
+  assert.match(html, /Open the reports behind the badges/);
   assert.match(html, /Gen Agent Trust Hub/);
   assert.match(html, /Socket/);
   assert.match(html, /Snyk/);
