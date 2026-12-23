@@ -106,7 +106,8 @@ test("server-renders the internal when-not-to-use-a-skill guide", async () => {
   assert.match(html, /Agent-assisted requests/);
   assert.match(html, /Primary documentation is often the safer shortcut/);
   assert.match(html, /<figure class="guide-figure/);
-  assert.match(html, /src="\/guides\/shai-hulud-worm-ai-software-engineering-risks\.jpg"/);
+  const picture = html.search(/<img[^>]+src="\/guides\/shai-hulud-worm-ai-software-engineering-risks\.jpg"/);
+  assert.ok(picture > 0 && picture < html.indexOf('id="six-questions"'), "the worm picture belongs right after the introduction");
   assert.match(html, /alt="Shai-Hulud worm and AI software engineering risks:/);
   assert.match(html, /Skills are not npm packages, but/);
   assert.match(html, /href="https:\/\/content\.govdelivery\.com\/accounts\/USDHSCISA\/bulletins\/3f408db"/);

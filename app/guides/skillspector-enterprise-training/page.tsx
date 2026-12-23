@@ -103,6 +103,14 @@ export default function SkillSpectorEnterpriseTrainingGuide() {
                 <GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo-v2`}>SkillSpector Review v2</GuideResourceLink>
                 .
               </p>
+              <GuideFigure caption="This handout matches the August 2026 edition of this guide, written for SkillSpector 2.9.2. It lists 68 patterns under static analysis. NVIDIA now advertises 71, and both counts include the check that needs a model. An active critical finding now blocks installation at any score.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="One-page handout titled NVIDIA SkillSpector for Enterprise Teams, with six panels on the early gate, the three-stage decision path, static analysis, the semantic stage, the two scan commands, and reading completeness and score, above a decision checklist"
+                  className="spectrum-image"
+                  src={handout}
+                />
+              </GuideFigure>
             </div>
 
             <section className="prose-guide-section" id="early-gate">
@@ -455,16 +463,9 @@ skillspector --version`}</code>
                 together, walk through the decision path, and ask who in your
                 company could accept it.
               </p>
-              <GuideFigure caption="This handout matches the August 2026 edition of this guide, written for SkillSpector 2.9.2. It lists 68 patterns under static analysis. NVIDIA now advertises 71, and both counts include the check that needs a model. An active critical finding now blocks installation at any score.">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  alt="One-page handout titled NVIDIA SkillSpector for Enterprise Teams, with six panels on the early gate, the three-stage decision path, static analysis, the semantic stage, the two scan commands, and reading completeness and score, above a decision checklist"
-                  className="spectrum-image"
-                  src={handout}
-                />
-              </GuideFigure>
               <p>
-                <GuideResourceLink href={handout}>Open the full-size handout</GuideResourceLink>{" "}
+                The one-page handout is at the top of this page.{" "}
+                <GuideResourceLink href={handout}>Open it full size</GuideResourceLink>{" "}
                 to print it or drop it into a slide deck.
               </p>
             </section>

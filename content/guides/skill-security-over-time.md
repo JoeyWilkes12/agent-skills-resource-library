@@ -8,6 +8,8 @@ Reading those files on July 5 would have turned up nothing wrong. Checking the p
 
 Treat an approval as a statement about one set of files, read on one date, for one use. This applies to any skill you didn't write, and most of all to skills that run scripts, download programs or read remote pages.
 
+![A magnifying glass over one pinned card, with a thread running through later versions and back to the first.](/guides/skill-security-over-time.png "A receipt and a saved copy let you return to the version you reviewed.")
+
 ```diagram
 {
   "kind": "flow",
@@ -119,8 +121,6 @@ A "read-only" label doesn't settle it. The MCP specification tells clients to [t
 The [Skillselion directory](https://skillselion.com/) is still useful for finding candidates without the loader. It passes along third-party audit verdicts, runs no scan of its own and says those signals are no safety guarantee. Its [methodology page](https://skillselion.com/research/methodology) adds that installs are cumulative events, that one bundle install counts every skill in it, and that its own "Verified-Safe" and trust-score fields are empty.
 
 ## Test in isolation and keep a way back
-
-![A magnifying glass over one pinned card, with a thread running through later versions and back to the first.](/guides/skill-security-over-time.png "A receipt and a saved copy let you return to the version you reviewed.")
 
 Test a quarantined version in a throwaway project with narrow file access, restricted network access, no valuable credentials and automatic hooks turned off. Record the tools it used, the destinations it contacted and anything you approved along the way. Leave secrets and private content out of these records. A good result doesn't tell you what the agent did to get there.
 

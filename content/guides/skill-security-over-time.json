@@ -181,12 +181,6 @@
       "id": "test-in-isolation-and-keep-a-way-back",
       "blocks": [
         {
-          "type": "figure",
-          "src": "/guides/skill-security-over-time.png",
-          "alt": "A magnifying glass over one pinned card, with a thread running through later versions and back to the first.",
-          "caption": "A receipt and a saved copy let you return to the version you reviewed."
-        },
-        {
           "type": "paragraph",
           "text": "Test a quarantined version in a throwaway project with narrow file access, restricted network access, no valuable credentials and automatic hooks turned off. Record the tools it used, the destinations it contacted and anything you approved along the way. Leave secrets and private content out of these records. A good result doesn't tell you what the agent did to get there."
         },

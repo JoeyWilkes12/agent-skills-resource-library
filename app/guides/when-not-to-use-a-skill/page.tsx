@@ -88,6 +88,17 @@ export default function WhenNotToUseASkill() {
                 don&apos;t know and would touch your data, credentials or cloud
                 accounts.
               </p>
+              <GuideFigure caption="Why third-party code near your data needs care. The first panel shows how the Shai-Hulud worm spreads through npm packages. The second lists controls that hold even when the model is fooled, such as a filesystem sandbox, a network allowlist and short-lived credentials.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="Shai-Hulud worm and AI software engineering risks: a compromised npm package can run install scripts, steal secrets, and propagate to other repositories and packages"
+                  className="spectrum-image"
+                  decoding="async"
+                  height={1280}
+                  src={guideImagePath}
+                  width={905}
+                />
+              </GuideFigure>
             </div>
 
             <section className="prose-guide-section" id="six-questions">
@@ -307,17 +318,6 @@ export default function WhenNotToUseASkill() {
                 <GuideResourceLink href="https://unit42.paloaltonetworks.com/npm-supply-chain-attack/">during pre-install</GuideResourceLink>,
                 so starting an install was enough to trigger it.
               </p>
-              <GuideFigure caption="A memory aid on the wider risks. The first panel shows how the worm spreads. The second lists controls that hold even when the model is fooled, such as a filesystem sandbox, a network allowlist and short-lived credentials.">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  alt="Shai-Hulud worm and AI software engineering risks: a compromised npm package can run install scripts, steal secrets, and propagate to other repositories and packages"
-                  className="spectrum-image"
-                  decoding="async"
-                  height={1280}
-                  src={guideImagePath}
-                  width={905}
-                />
-              </GuideFigure>
             </section>
 
             <section className="prose-guide-section" id="data-and-cloud-access">
