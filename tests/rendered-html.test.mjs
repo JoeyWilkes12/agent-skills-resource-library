@@ -346,9 +346,9 @@ test("server-renders the downloadable SkillSpector Review v2 guide", async () =>
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /SkillSpector Review v2: a layered pre-install gate/);
-  assert.match(html, /The skill now records a chain of evidence/);
-  assert.match(html, /OWASP triage widens the prompt-injection lens/);
+  assert.match(html, /Four checks before an agent installs a skill/);
+  assert.match(html, /Edit these lines before you install it/);
+  assert.match(html, /OWASP has dropped the phrase list this skill quotes/);
   assert.match(html, /Independent semantic audit/);
   assert.match(html, /Semantic adjudication/);
   assert.match(html, /Targeted second opinion/);

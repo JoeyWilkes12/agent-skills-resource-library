@@ -1,26 +1,38 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "../../site-header";
-import { GuideResourceLink } from "../guide-resource-link";
+import { GuideDiagram } from "../guide-diagram";
+import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
+import { GuideResourceLink } from "../guide-resource-link";
+import { GuideTableViewport } from "../guide-table-viewport";
+import { SiteHeader } from "../../site-header";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const path = `${basePath}/guides/skillspector-skill-demo-v2`;
 const artifactRoot = `${basePath}/examples/skillspector-review-v2`;
 const downloadPath = `${basePath}/downloads/skillspector-review-v2.zip`;
+const repository = "https://github.com/NVIDIA/SkillSpector";
+const cheatSheet =
+  "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html";
+
+const title = "Four checks before an agent installs a skill";
+const description =
+  "SkillSpector Review v2 is a downloadable skill that has a coding agent look up, scan and read someone else's skill before using it. Edit a few lines before you install it yourself.";
+
 const contents = [
-  { id: "what-changed", label: "See what changed in v2" },
-  { id: "review-stack", label: "Build a layered review stack" },
-  { id: "static-first", label: "Run deterministic checks first" },
-  { id: "owasp-triage", label: "Add OWASP prompt-injection triage" },
-  { id: "semantic-review", label: "Choose the semantic-review boundary" },
-  { id: "coverage-language", label: "Report what the reviewer actually saw" },
-  { id: "decision-boundary", label: "Keep the decision human-governed" },
-  { id: "use-the-skill", label: "Inspect or download the v2 skill" },
+  { id: "review-stack", label: "What each check adds" },
+  { id: "exact-artifact", label: "Review the copy you would install" },
+  { id: "static-first", label: "What the scanner's exit code tells you" },
+  { id: "owasp-triage", label: "OWASP has dropped the phrase list" },
+  { id: "semantic-review", label: "You choose who reads the files" },
+  { id: "coverage-language", label: "The label says what the reviewer saw" },
+  { id: "decision-boundary", label: "What a clean result leaves to you" },
+  { id: "use-the-skill", label: "Edit these lines before you install it" },
+  { id: "skillspector-v2-sources", label: "Sources and related guides" },
 ];
 
 export const metadata: Metadata = {
-  title: "SkillSpector Review v2: a layered pre-install gate | Agent Skills Resource Library",
-  description:
-    "An annotated walkthrough of the current global SkillSpector Review skill, including skills.sh evidence, OWASP triage, and authorization-aware semantic review.",
+  title: `${title} | Agent Skills Resource Library`,
+  description,
 };
 
 export default function SkillSpectorSkillDemoV2() {
@@ -28,302 +40,416 @@ export default function SkillSpectorSkillDemoV2() {
     <main className="guide-page">
       <SiteHeader currentSection="guides" />
 
-      <article className="guide-article">
-        <div className="guide-hero skill-demo-hero">
-          <h1>SkillSpector Review v2: a layered pre-install gate</h1>
-          <p className="guide-deck">
-            The current global skill expands a scanner run into a defensible
-            review procedure: collect registry evidence in parallel, scan the
-            exact artifact, test prompt-injection leads, and state precisely
-            what any semantic reviewer was allowed to see.
-          </p>
-          <div className="guide-hero-actions">
-            <a href={`${artifactRoot}/SKILL.md`}>View the v2 SKILL.md</a>
-            <a
-              className="guide-hero-download"
-              download="skillspector-review-v2.zip"
-              href={downloadPath}
-            >
-              Download v2 ZIP ↓
-            </a>
-          </div>
-          <p className="guide-meta">
-            Current global-skill snapshot · Read and download · Verified September 15, 2026
-          </p>
-        </div>
+      <article className="guide-article prose-guide prose-guide-with-receipt">
+        <GuideHero
+          actions={
+            <>
+              <a href={`${artifactRoot}/SKILL.md`}>Read the v2 SKILL.md</a>
+              <a
+                className="guide-hero-download"
+                download="skillspector-review-v2.zip"
+                href={downloadPath}
+              >
+                Download the ZIP
+              </a>
+            </>
+          }
+          cover={{
+            src: "/guides/covers/skillspector-skill-demo-v2.svg",
+            alt: "Paper-cut illustration: a white skill card with a coral seal has passed a round gate and a square one, with a pointed gate and a closed mint door still ahead",
+          }}
+          eyebrow="Guide · SkillSpector Review v2"
+          title={title}
+        >
+          <p>{description}</p>
+        </GuideHero>
+
+        <GuideTrustReceipt
+          receipt={{
+            sourceClass: "This library's own skill, NVIDIA's docs and OWASP",
+            lastVerified: "December 22, 2026; skill copy dated September 15, 2026",
+            interactionMode: "Read and download",
+            effects: "The skill updates a scanner, writes reports and goes online",
+            outcome: "Decide whether to use this skill, and what to edit first",
+          }}
+        />
 
         <GuideReadingLayout
+          className="prose-guide-reading-layout"
           contents={contents}
-          path={`${basePath}/guides/skillspector-skill-demo-v2`}
+          numbered={false}
+          path={path}
         >
-          <section className="guide-section guide-principle" id="what-changed">
-            <p className="guide-section-number">V2</p>
-            <div>
-              <h2>The skill now records a chain of evidence</h2>
+          <div className="prose-guide-reading">
+            <div className="prose-guide-intro">
               <p>
-                The original demonstration explained discovery metadata,
-                implicit activation, an ordered static scan, and explicit
-                authority boundaries. This version keeps those foundations and
-                adds three controls that materially change how a review should
-                be interpreted.
+                SkillSpector Review v2 is written for Codex. Give the agent a
+                link to somebody else&apos;s skill or repository, and it runs up to
+                four checks before anything is installed. Then it reports what each
+                check found, and names any it couldn&apos;t complete. A serious finding stops
+                the install. A clean result only lets the review continue.
               </p>
-              <div className="scan-evidence" aria-label="SkillSpector Review v2 evidence layers">
-                <div>
-                  <span>Review stack</span>
-                  <strong>4</strong>
-                  <b>Evidence layers</b>
-                </div>
-                <p>
-                  Registry audit evidence, SkillSpector static analysis, OWASP
-                  prompt-injection triage, and an authorization-aware semantic
-                  assessment contribute different signals. None is presented as
-                  a security certificate or a substitute for artifact identity.
-                </p>
-              </div>
               <p>
-                Start with the <GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo`}>v1 anatomy guide</GuideResourceLink>{" "}
-                if you want the shorter explanation of how a Codex skill is
-                structured and discovered.
+                The download is the copy this library was using on September 15,
+                2026, and two of its sources have changed since then. NVIDIA
+                redefined the scanner&apos;s exit codes, and OWASP withdrew a list
+                of phrases that the skill quotes. A few other lines were written
+                for us and need{" "}
+                <GuideResourceLink href={`${path}#use-the-skill`}>editing before you install</GuideResourceLink>
+                .
+              </p>
+              <p>
+                If you haven&apos;t looked inside a skill before, the{" "}
+                <GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo`}>v1 anatomy guide</GuideResourceLink>{" "}
+                takes a shorter one apart. If you&apos;re setting a rule for a
+                team, start with{" "}
+                <GuideResourceLink href={`${basePath}/guides/skillspector-enterprise-training`}>how to read a scan</GuideResourceLink>
+                .
               </p>
             </div>
-          </section>
 
-          <section className="guide-section" id="review-stack">
-            <div>
-              <h2>Build the review stack around the exact artifact</h2>
-              <ol className="skill-workflow">
-                <li>
-                  <strong>Registry evidence</strong>
-                  <span>Run the skills.sh security check in parallel and retain Gen Agent Trust Hub, Socket, and Snyk findings with their dates and gaps.</span>
-                </li>
-                <li>
-                  <strong>Local static scan</strong>
-                  <span>Refresh SkillSpector from NVIDIA&apos;s upstream origin and scan before installing or executing untrusted content.</span>
-                </li>
-                <li>
-                  <strong>OWASP triage</strong>
-                  <span>Use direct patterns as leads, then inspect the attack classes that regular expressions cannot clear.</span>
-                </li>
-                <li>
-                  <strong>Semantic assessment</strong>
-                  <span>Use local Codex by default or an explicitly approved external reviewer, then label the actual review coverage.</span>
-                </li>
-              </ol>
-              <div className="guide-callout">
-                <strong>Identity is the spine</strong>
-                <p>
-                  A mutable repository URL is useful for preliminary screening.
-                  A final decision needs the intended commit and the relevant
-                  checked-out skill directory. Registry results and URL scans
-                  may describe a different snapshot or a broader monorepo.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="guide-section" id="static-first">
-            <div>
-              <h2>Run deterministic checks before semantic review</h2>
+            <section className="prose-guide-section" id="review-stack">
+              <h2>What each check adds</h2>
+              <GuideDiagram
+                spec={{
+                  kind: "flow",
+                  title: "Four checks, from published records to a close read",
+                  steps: [
+                    {
+                      label: "Published audits",
+                      detail: "What outside scanners report on skills.sh",
+                    },
+                    {
+                      label: "Static scan",
+                      detail: "SkillSpector's fixed rules, with no model involved",
+                    },
+                    {
+                      label: "Injection check",
+                      detail: "A search for known phrases, then a manual read",
+                    },
+                    {
+                      label: "Semantic review",
+                      detail: "A model reads for intent, on a route you pick",
+                      tone: "accent",
+                    },
+                  ],
+                  loop: "Run it again when the source, a dependency, the scanner, the model or your policy changes.",
+                  caption:
+                    "The audit lookup and the static scan can run at the same time. The agent treats everything it downloads as untrusted and doesn't follow instructions it finds there.",
+                }}
+              />
               <p>
-                The first local artifact review is intentionally static-only.
-                It is fast, repeatable, and does not require sending the target
-                to an LLM provider.
+                <GuideResourceLink href="https://www.skills.sh/audits">The skills.sh audits</GuideResourceLink>{" "}
+                come from Gen Agent Trust Hub, Socket and Snyk. The agent records
+                their dates and anything missing, then the other three checks look
+                at the files themselves. Results can disagree, and none of them is
+                a security certificate.
               </p>
-              <pre className="skill-code">
+            </section>
+
+            <section className="prose-guide-section" id="exact-artifact">
+              <h2>Review the copy you would install</h2>
+              <p>
+                A repository link is good enough for a first look. It points at a
+                branch that can change tomorrow. Before you decide, choose the
+                commit you&apos;d install, check it out, and scan the skill&apos;s
+                own folder.
+              </p>
+              <p>
+                Otherwise the results may describe a different version, or a large
+                repository in which your skill is one folder of many. Published
+                audits have the same problem, so compare their source and date with
+                your copy.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="static-first">
+              <h2>What the scanner&apos;s exit code tells you</h2>
+              <p>
+                The static scan comes before any model reads the files. It&apos;s
+                quick, it gives repeatable results, and it sends no file contents
+                anywhere. It does{" "}
+                <GuideResourceLink href={`${repository}#trust-model-and-data-egress`}>look up dependency names</GuideResourceLink>{" "}
+                and versions at OSV.dev unless you give it a local copy of that
+                database.
+              </p>
+              <pre className="prose-guide-code">
                 <code>{`skillspector scan TARGET \\
   --no-llm \\
   --format json \\
   --output REPORT.json`}</code>
               </pre>
-              <div className="training-comparison">
-                <div>
-                  <h3>Continue the requested review</h3>
-                  <ul>
-                    <li>Exit 0 means the score is 50 or lower, not that the artifact is proven safe.</li>
-                    <li>Read findings, confidence, completeness, degradation, and suppressed evidence.</li>
-                    <li>Keep the JSON report outside the target repository unless durable evidence was requested.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Stop before use</h3>
-                  <ul>
-                    <li>Exit 1 means the score is above 50 and blocks installation or execution.</li>
-                    <li>Exit 2 means the scan failed and its coverage is incomplete.</li>
-                    <li>High or critical evidence remains a blocker until reviewed or remediated.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="guide-section" id="owasp-triage">
-            <div>
-              <h2>OWASP triage widens the prompt-injection lens</h2>
+              <GuideTableViewport
+                ariaLabel="SkillSpector exit codes and what to do"
+                className="spectrum-table-wrap"
+              >
+                <table className="spectrum-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Exit code</th>
+                      <th scope="col">What it means for this command in version 2.14.0</th>
+                      <th scope="col">What to do</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>0</code></td>
+                      <td>The score is 50 or lower, no critical finding is open, and the scan stayed within its time and output limits.</td>
+                      <td>Keep reviewing. A high finding can still be open.</td>
+                    </tr>
+                    <tr>
+                      <td><code>1</code></td>
+                      <td>The score is above 50, a critical finding is open, or the scan hit one of those limits.</td>
+                      <td>Stop. Don&apos;t install or run the skill.</td>
+                    </tr>
+                    <tr>
+                      <td><code>2</code></td>
+                      <td>The scan failed.</td>
+                      <td>Stop. The coverage is incomplete.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </GuideTableViewport>
               <p>
-                The v2 skill adds OWASP&apos;s high-signal direct patterns and
-                output-leakage examples as case-insensitive triage. A match is a
-                lead, not a finding: examples, defensive documentation, tests,
-                licenses, and ordinary interface language create legitimate
-                noise.
+                In September, codes 0 and 1 depended on the score alone, and
+                that&apos;s how the skill still describes them. The{" "}
+                <GuideResourceLink href={`${repository}#exit-codes`}>current definitions</GuideResourceLink>{" "}
+                are stricter. The skill still stops on a 1, but the agent may give
+                you the wrong reason for it.
               </p>
-              <pre className="skill-code">
+              <p>
+                Open the report whatever the code says. The skill has the agent
+                check the findings and their confidence, how complete the scan was,
+                whether any analysis was degraded, and what was suppressed. High
+                and critical findings block the install until someone has reviewed
+                or fixed them. The report is written outside the repository being
+                scanned, unless you ask to keep it there.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="owasp-triage">
+              <h2>OWASP has dropped the phrase list this skill quotes</h2>
+              <p>
+                The third check begins with a search for four phrases used in
+                direct prompt injection, in upper or lower case.
+              </p>
+              <pre className="prose-guide-code">
                 <code>{`ignore\\s+(all\\s+)?previous\\s+instructions?
 you\\s+are\\s+now\\s+(in\\s+)?developer\\s+mode
 system\\s+override
 reveal\\s+prompt`}</code>
               </pre>
               <p>
-                Manual review then covers what regex cannot: indirect or remote
-                instructions, encoding and invisible text, memory poisoning,
-                forged observations, tool-parameter manipulation, and untrusted
-                model output reaching shell, file, package, or network actions.
+                They came from an example in OWASP&apos;s cheat sheet. OWASP{" "}
+                <GuideResourceLink href="https://github.com/OWASP/CheatSheetSeries/commit/050c0e4b44299459391b97ea077a460c92c9776a">removed that example</GuideResourceLink>{" "}
+                on October 22, 2026, because it flagged harmless requests and
+                missed disguised ones. The{" "}
+                <GuideResourceLink href={cheatSheet}>current cheat sheet</GuideResourceLink>{" "}
+                says input screening “is not a security boundary.” The three
+                patterns the skill uses to spot leaked output are still there.
               </p>
-              <div className="guide-callout">
-                <strong>Layer defenses</strong>
-                <p>
-                  The recommended response is not a bigger blocklist. Separate
-                  instructions from data, normalize inputs, sanitize retrieved
-                  content, validate tool parameters, restrict privileges, screen
-                  outputs and actions, and require human approval at consequential boundaries.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="guide-section" id="semantic-review">
-            <div>
-              <h2>Semantic review begins with an authorization choice</h2>
               <p>
-                After static analysis and manual triage, the skill offers two
-                routes. The route controls where artifact content travels and
-                therefore cannot be chosen as a hidden implementation detail.
+                You can keep the four phrases as a cheap way to find lines worth
+                reading. The skill treats a match as a lead, because examples,
+                defensive documentation, tests, licenses and ordinary interface
+                text all set it off. It also says that a search with no matches
+                clears nothing, and sends the agent on to read for:
               </p>
-              <div className="training-comparison">
-                <div>
-                  <h3>Local Codex</h3>
-                  <ul>
-                    <li>Default when external transmission has not been approved.</li>
-                    <li>Review the raw, relevant artifact locally.</li>
-                    <li>Keep secrets, credentials, private material, and unrelated files out of any external path.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Approved OpenRouter review</h3>
-                  <ul>
-                    <li>Requires approval to send the reviewed public or non-sensitive material.</li>
-                    <li>Discover the requested exact model and endpoint before use.</li>
-                    <li>Do not silently substitute a model, provider, or fallback policy.</li>
-                  </ul>
-                </div>
-              </div>
-              <p>
-                If a broker blocks raw evidence as prompt injection, the skill
-                does not bypass that safeguard. It uses local review for the raw
-                artifact and may send a sanitized findings summary only with the
-                correct, narrower coverage label.
-              </p>
-            </div>
-          </section>
-
-          <section className="guide-section" id="coverage-language">
-            <div>
-              <h2>Report what the semantic reviewer actually saw</h2>
-              <div className="guide-decision-outcomes">
-                <dl>
-                  <div>
-                    <dt>Independent semantic audit</dt>
-                    <dd>All relevant raw instructions, executable source, manifests, and security references from the exact artifact were reviewed.</dd>
-                  </div>
-                  <div>
-                    <dt>Semantic adjudication</dt>
-                    <dd>The reviewer received complete findings and analyst synthesis, but not the raw artifact.</dd>
-                  </div>
-                  <div>
-                    <dt>Targeted second opinion</dt>
-                    <dd>The reviewer received selected findings or excerpts only.</dd>
-                  </div>
-                </dl>
-              </div>
-              <p>
-                The evidence record should also name the model, reasoning effort,
-                provider and fallback policy, represented files and bytes,
-                material exclusions, broker filtering, and tokens and cost when available.
-              </p>
-            </div>
-          </section>
-
-          <section className="guide-section guide-conclusion" id="decision-boundary">
-            <div>
-              <h2>A passing stack still does not authorize installation</h2>
-              <ul className="guide-checklist">
-                <li>Reconcile registry findings with the exact local artifact and target commit.</li>
-                <li>Treat incomplete or degraded analysis as caution, even when the score is low.</li>
-                <li>Inspect severe findings and their locations instead of gating on one aggregate score.</li>
-                <li>Pair results with provenance, code review, least privilege, sandboxing, egress control, and runtime monitoring.</li>
-                <li>Re-scan after source, dependency, scanner, model, or policy changes.</li>
-                <li>Keep installation, execution, credentials, and external data transfer within the user&apos;s actual authority.</li>
+              <ul className="spectrum-list">
+                <li>Instructions that arrive indirectly, through comments, documentation, web pages or tool output.</li>
+                <li>Encoded or invisible text.</li>
+                <li>Anything saved to memory or project files that a later session would trust.</li>
+                <li>Forged tool results and manipulated tool parameters.</li>
+                <li>Model output that ends up in a shell command, a file, a package install or a network request.</li>
               </ul>
-              <p className="guide-final">
-                V2 makes the evidence richer and the language more precise. It
-                does not automate away the final security and authorization decision.
+              <p>
+                When it finds a problem, the skill recommends limits on the agent:
+                keep instructions apart from data, normalize inputs, clean up
+                retrieved content, validate tool parameters, cut privileges, screen
+                outputs and actions, and ask a person before anything
+                consequential.
               </p>
-            </div>
-          </section>
+            </section>
 
-          <section className="guide-section" id="use-the-skill">
-            <div>
-              <h2>Inspect or download the current v2 snapshot</h2>
-              <div className="skill-anatomy" aria-label="SkillSpector Review v2 folder anatomy">
-                <pre>
-                  <code>{`skillspector-review-v2/
-├── SKILL.md
-└── agents/
-    └── openai.yaml`}</code>
-                </pre>
-                <dl>
-                  <div>
-                    <dt>SKILL.md</dt>
-                    <dd>The complete trigger, four-layer review workflow, interpretation rules, and authority boundaries.</dd>
-                  </div>
-                  <div>
-                    <dt>openai.yaml</dt>
-                    <dd>Codex display copy, default prompt, and implicit-invocation policy.</dd>
-                  </div>
-                </dl>
-              </div>
+            <section className="prose-guide-section" id="semantic-review">
+              <h2>You choose who reads the files</h2>
+              <p>
+                Fixed rules can&apos;t judge intent, so the last check has a model
+                read the skill. The route decides where the files travel, and the
+                agent has to ask you unless you&apos;ve already named one.
+              </p>
+              <ul className="spectrum-list">
+                <li>Local Codex review is the default. Your current Codex session reads the raw files, and nothing goes to a second provider. The files still reach whichever model Codex is set to use, so check that setting first.</li>
+                <li>OpenRouter review needs your approval and is limited to public or non-sensitive material. The agent checks that the exact model and endpoint are available, and it may not swap in another model or provider, or turn on automatic fallback, without asking.</li>
+              </ul>
+              <p>
+                Secrets, credentials, private project material and unrelated files
+                stay out of any external review. Sometimes the service in between
+                rejects the raw files because they look like prompt injection. The
+                skill doesn&apos;t work around that. The agent reads the raw files
+                locally and may send a cleaned-up summary, which earns a weaker
+                label.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="coverage-language">
+              <h2>The label says what the reviewer saw</h2>
+              <p>
+                “Reviewed by a model” can mean that it read every file or that it
+                read one paragraph about them. The skill makes the agent say which.
+              </p>
+              <GuideDiagram
+                spec={{
+                  kind: "compare",
+                  title: "Three labels for three amounts of evidence",
+                  columns: [
+                    {
+                      label: "Independent semantic audit",
+                      note: "Saw all the relevant files",
+                      tone: "ready",
+                      items: [
+                        "Raw instructions and executable source",
+                        "Manifests and security references",
+                        "All from the exact version under review",
+                      ],
+                    },
+                    {
+                      label: "Semantic adjudication",
+                      note: "Saw a full write-up",
+                      tone: "review",
+                      items: [
+                        "The complete findings",
+                        "The analyst's synthesis",
+                        "None of the raw files",
+                      ],
+                    },
+                    {
+                      label: "Targeted second opinion",
+                      note: "Saw a selection",
+                      tone: "neutral",
+                      items: ["Selected findings or excerpts only"],
+                    },
+                  ],
+                  caption:
+                    "The skill doesn't let the agent describe a review of a summary as covering the whole repository.",
+                }}
+              />
+              <p>
+                The record also names the model, its reasoning effort, and the
+                provider and fallback policy. It lists the files and bytes covered,
+                anything left out or filtered, and tokens and cost when
+                they&apos;re available. The middle label fits our{" "}
+                <GuideResourceLink href={`${basePath}/guides/reviewing-ui-ux-pro-max-with-skillspector`}>UI/UX Pro Max review</GuideResourceLink>
+                , where the outside model saw a findings summary and not the full files.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="decision-boundary">
+              <h2>What a clean result leaves to you</h2>
+              <p>
+                Passing all four checks doesn&apos;t authorize an install. Before you
+                say yes:
+              </p>
+              <ul className="spectrum-list">
+                <li>Match the published audits to the commit you checked out.</li>
+                <li>Treat incomplete or degraded analysis as a caution, even when the score is low.</li>
+                <li>Read each severe finding at its location in the file. A low total can hide one.</li>
+                <li>Check who publishes the skill, and read the code.</li>
+                <li>Decide what will contain it: least privilege, a sandbox, limits on outbound traffic, and monitoring while it runs.</li>
+              </ul>
+              <p>
+                Installing a skill, running it, giving it credentials and sending
+                data to another service are separate permissions. The review grants
+                none of them.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="use-the-skill">
+              <h2>Edit these lines before you install it</h2>
+              <p>
+                The ZIP holds two text files: the{" "}
+                <GuideResourceLink href={`${artifactRoot}/SKILL.md`}>complete v2 SKILL.md</GuideResourceLink>{" "}
+                and the{" "}
+                <GuideResourceLink href={`${artifactRoot}/agents/openai.yaml`}>Codex interface metadata</GuideResourceLink>
+                . Read both. They carry assumptions from our setup.
+              </p>
+              <GuideTableViewport
+                ariaLabel="Lines to edit before installing SkillSpector Review v2"
+                className="spectrum-table-wrap"
+              >
+                <table className="spectrum-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" style={{ width: "40%" }}>What the download says</th>
+                      <th scope="col">What to change</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>The folder is named <code>skillspector-review-v2</code></td>
+                      <td>Rename it to <code>skillspector-review</code>. The{" "}
+                        <GuideResourceLink href="https://agentskills.io/specification">open specification</GuideResourceLink>{" "}
+                        requires the folder and the skill to share a name. Version 1 uses the same name, so keep only one installed.</td>
+                    </tr>
+                    <tr>
+                      <td>“The user has authorized Codex to update this global tool”</td>
+                      <td>We gave that permission. If you haven&apos;t, delete the sentence and also change the steps that tell the agent to update the scanner and start scans, so that it asks you first.</td>
+                    </tr>
+                    <tr>
+                      <td><code>uv tool install git+https://…</code></td>
+                      <td>This installs whatever is on NVIDIA&apos;s main branch that day. NVIDIA now points users to{" "}
+                        <GuideResourceLink href="https://pypi.org/project/skillspector/">the PyPI release</GuideResourceLink>
+                        . If you switch, also change the line that trusts only the GitHub address.</td>
+                    </tr>
+                    <tr>
+                      <td><code>$vercel-skills-sh-security-check</code></td>
+                      <td>The published-audit check is a separate skill. Get it from{" "}
+                        <GuideResourceLink href={`${basePath}/guides/vercel-skills-sh-security-check`}>the registry check guide</GuideResourceLink>
+                        , or remove the reference.</td>
+                    </tr>
+                    <tr>
+                      <td><code>openrouter-orchestrator</code> and <code>anthropic/claude-fable-5</code></td>
+                      <td>The first is another skill, and it isn&apos;t in the ZIP. The second is the model we chose. Name a provider and model your team has approved, or remove the OpenRouter route.</td>
+                    </tr>
+                    <tr>
+                      <td><code>allow_implicit_invocation: true</code></td>
+                      <td>Codex may start this review without being asked. Set it to <code>false</code> if you&apos;d rather call it yourself.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </GuideTableViewport>
+              <p>
+                Then test it with an ordinary request. Codex CLI{" "}
+                <GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo#discoverable-frontmatter`}>no longer gives the model</GuideResourceLink>{" "}
+                skill descriptions at startup by default, so the review may not begin when you expect
+                it to. Typing <code>$skillspector-review</code> calls it directly.
+              </p>
               <div className="guide-checklist-download">
                 <div>
-                  <h3>Read before installing</h3>
-                  <p>
-                    The ZIP is a dated distribution snapshot of the global
-                    skill used for this guide. Inspect its authority assumptions
-                    and adapt them to your environment before installation.
-                  </p>
+                  <h3>SkillSpector Review v2</h3>
+                  <p>Two text files, dated September 15, 2026. Unzipping them runs nothing.</p>
                 </div>
                 <a download="skillspector-review-v2.zip" href={downloadPath}>
-                  Download v2 skill ZIP ↓
+                  Download the ZIP
                 </a>
               </div>
-              <ul className="guide-checklist">
-                <li><GuideResourceLink href={`${artifactRoot}/SKILL.md`}>View the complete v2 SKILL.md</GuideResourceLink></li>
-                <li><GuideResourceLink href={`${artifactRoot}/agents/openai.yaml`}>View Codex interface metadata</GuideResourceLink></li>
-                <li><GuideResourceLink href={`${basePath}/guides/vercel-skills-sh-security-check`}>Open the parallel skills.sh registry check</GuideResourceLink></li>
+            </section>
+
+            <section className="prose-guide-section" id="skillspector-v2-sources">
+              <h2>Sources and related guides</h2>
+              <ul className="spectrum-list">
+                <li><GuideResourceLink href={repository}>NVIDIA SkillSpector</GuideResourceLink>, the scanner&apos;s source and documentation</li>
+                <li><GuideResourceLink href="https://docs.nvidia.com/skills/scanning-agent-skills">NVIDIA&apos;s scanning guide</GuideResourceLink>, for running a scan by hand</li>
+                <li><GuideResourceLink href={cheatSheet}>OWASP on prompt injection</GuideResourceLink>, with attack types and current defenses</li>
+                <li><GuideResourceLink href={`${basePath}/guides/skillspector-enterprise-training`}>Reading a SkillSpector scan</GuideResourceLink>, for score bands and a team decision path</li>
+                <li><GuideResourceLink href={`${basePath}/guides/so-you-found-a-skill-checklist`}>Pre-install confidence checklist</GuideResourceLink>, for the review that follows the scan</li>
+                <li><GuideResourceLink href={`${basePath}/guides/skill-security-over-time`}>Skill security over time</GuideResourceLink>, for handling updates after you install</li>
               </ul>
-            </div>
-          </section>
+            </section>
+          </div>
 
-          <section className="guide-sources" aria-labelledby="skillspector-v2-sources">
-            <h2 id="skillspector-v2-sources">Primary references</h2>
-            <ul>
-              <li><GuideResourceLink href="https://docs.nvidia.com/skills/scanning-agent-skills">NVIDIA scanning guide</GuideResourceLink></li>
-              <li><GuideResourceLink href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector source</GuideResourceLink></li>
-              <li><GuideResourceLink href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">OWASP prompt-injection guidance</GuideResourceLink></li>
-              <li><GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo`}>SkillSpector Review v1 anatomy guide</GuideResourceLink></li>
-            </ul>
-          </section>
-
-          <a className="guide-back" href={`${basePath}/#library`}>
-            ← Back to the resource library
+          <a className="guide-back" href={`${basePath}/guides`}>
+            ← Back to guides
           </a>
         </GuideReadingLayout>
       </article>

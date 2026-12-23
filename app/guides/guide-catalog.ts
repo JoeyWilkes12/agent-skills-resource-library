@@ -376,23 +376,24 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "SkillSpector Review v2",
-      "Layered pre-install security gate",
+      "What each check adds",
       "skills.sh registry evidence",
       "Gen Agent Trust Hub Socket and Snyk",
-      "Exact artifact and immutable commit",
-      "Static analysis before semantic review",
+      "Review the copy you would install",
+      "Scanner exit codes",
       "OWASP prompt-injection triage",
+      "OWASP has dropped the phrase list",
       "Local Codex semantic review",
       "OpenRouter authorization boundary",
       "Independent semantic audit",
       "Semantic adjudication",
       "Targeted second opinion",
-      "Security evidence coverage",
+      "Edit these lines before you install it",
     ],
     href: "/guides/skillspector-skill-demo-v2",
-    title: "SkillSpector Review v2: a layered pre-install gate",
+    title: "Four checks before an agent installs a skill",
     summary:
-      "A walkthrough of the current global skill: registry evidence, exact-artifact static analysis, OWASP triage, and authorization-aware semantic review.",
+      "A downloadable skill that has a coding agent look up, scan and read someone else's skill before installing it, plus the lines to edit before you use it.",
   },
   {
     contentTopics: [
