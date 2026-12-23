@@ -149,20 +149,22 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "The central idea",
       "The seven levers of agentic performance",
-      "Purpose, intelligence, and guidance",
-      "Grounding, action, and execution",
+      "Start from the failure you can see",
+      "What a skill adds, and where it can fail",
+      "SkillsBench results by model and harness",
+      "Purpose, intelligence and guidance",
+      "Grounding, action and execution",
       "Assurance and observability",
-      "The trust boundary",
-      "Eval-driven optimization loop",
-      "Measuring the contribution of a Skill",
-      "Harness, runtime, and environment",
+      "Settle the trust questions first",
+      "Improve one lever at a time",
+      "Measure what the skill itself adds",
+      "Harness, runtime and environment",
     ],
     href: "/guides/skills-in-the-agentic-performance-system",
     title: "Skills in the agentic performance system",
     summary:
-      "A seven-lever framework for seeing Skills alongside models, data, tools, harnesses, software, evaluation, and trust.",
+      "The same skills raised one agent's pass rate by 26 points and another's by 4. When results disappoint, the skill file is one of seven places to look.",
   },
   {
     contentTopics: [
