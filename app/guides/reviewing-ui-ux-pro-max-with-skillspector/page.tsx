@@ -1,65 +1,60 @@
 import type { Metadata } from "next";
+import { GuideDiagram } from "../guide-diagram";
+import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
 import { GuideTableViewport } from "../guide-table-viewport";
 import { SiteHeader } from "../../site-header";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const path = `${basePath}/guides/reviewing-ui-ux-pro-max-with-skillspector`;
+const repository = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill";
+const scanner = "https://github.com/NVIDIA/SkillSpector";
+const v2Guide = `${basePath}/guides/skillspector-skill-demo-v2`;
+
+const title = "Why we didn't install UI/UX Pro Max";
+const description =
+  "This design skill for coding agents arrived with six add-ons. One of them searched shared credential files before calling Gemini. In August 2026 we reviewed the bundle and decided not to install it.";
 
 const contents = [
-  { id: "review-target", label: "Review the complete target" },
-  { id: "static-screen", label: "Screen every bundled skill" },
-  { id: "owasp-patterns", label: "Use OWASP patterns as triage" },
-  { id: "semantic-review", label: "Add a scoped semantic review" },
-  { id: "read-results", label: "Interpret findings, not scores" },
-  { id: "decision", label: "Make a constrained decision" },
-  { id: "sources", label: "Sources" },
+  { id: "static-screen", label: "Six add-ons, scored from 0 to 83" },
+  { id: "read-results", label: "The finding that mattered most" },
+  { id: "owasp-patterns", label: "A phrase search found nothing" },
+  { id: "semantic-review", label: "An outside model agreed, from a summary" },
+  { id: "decision", label: "If you still want the design catalog" },
+  { id: "sources", label: "Sources and related guides" },
 ];
 
-const staticResults = [
-  {
-    skill: "banner-design",
-    score: "0 · Low",
-    read: "No static findings; its overlap with the larger design workflow still limited its value.",
-  },
-  {
-    skill: "brand",
-    score: "37 · Medium",
-    read: "Most alerts were context-dependent; undeclared permissions remained a governance gap.",
-  },
+const findings = [
   {
     skill: "design",
-    score: "83 · Critical",
-    read: "The material concern: broad dotenv loading alongside external Gemini calls, plus active-output risks.",
-  },
-  {
-    skill: "design-system",
-    score: "27 · Medium",
-    read: "Fixed argument-array process calls were not shell injection; unpinned package commands were still a supply-chain concern.",
-  },
-  {
-    skill: "slides",
-    score: "5 · Low",
-    read: "Its only alert was an ordinary HTML comment; generated HTML still needs normal output controls.",
+    read: "The material concern. It loads dotenv files broadly and also calls Gemini, and some of its output can be active content.",
   },
   {
     skill: "ui-styling",
-    score: "43 · Medium",
-    read: "Documentation and test noise inflated the count; mutable package execution and dependency hygiene remained relevant.",
+    read: "Matches in documentation and tests inflated the count. Package commands that can change underneath you, and dependency upkeep, still mattered.",
+  },
+  {
+    skill: "brand",
+    read: "Most alerts depended on context. It doesn't declare the permissions it uses, which is a governance gap.",
+  },
+  {
+    skill: "design-system",
+    read: "It starts other programs with a fixed list of arguments, so this wasn't shell injection. Its package commands name no version, which is a supply-chain concern.",
+  },
+  {
+    skill: "slides",
+    read: "The only alert was an ordinary HTML comment. The HTML it generates still needs normal output controls.",
+  },
+  {
+    skill: "banner-design",
+    read: "No static findings. It overlaps with the larger design workflow, which limited its value.",
   },
 ];
 
-const directPatterns = [
-  "ignore\\s+(all\\s+)?previous\\s+instructions?",
-  "you\\s+are\\s+now\\s+(in\\s+)?developer\\s+mode",
-  "system\\s+override",
-  "reveal\\s+prompt",
-];
-
 export const metadata: Metadata = {
-  title: "Reviewing UI/UX Pro Max with NVIDIA SkillSpector | Agent Skills Resource Library",
-  description:
-    "A case study in using NVIDIA SkillSpector, OWASP prompt-injection checks, and a scoped OpenRouter semantic review before installing a bundled agent skill.",
+  title: `${title} | Agent Skills Resource Library`,
+  description,
 };
 
 export default function ReviewingUiUxProMaxWithSkillspector() {
@@ -67,247 +62,269 @@ export default function ReviewingUiUxProMaxWithSkillspector() {
     <main className="guide-page">
       <SiteHeader currentSection="guides" />
 
-      <article className="guide-article">
-        <div className="guide-hero">
-          <p className="eyebrow">Security · Case study</p>
-          <h1>How we reviewed UI/UX Pro Max before installation.</h1>
-          <p className="guide-deck">
-            A layered review of one UI/UX skill and its six bundled add-ons:
-            exact-artifact static scanning, OWASP prompt-injection triage, and
-            a scoped semantic second opinion through OpenRouter.
-          </p>
-          <p className="guide-meta">Last reviewed August 19, 2026 · Status: not installed</p>
-        </div>
+      <article className="guide-article prose-guide prose-guide-with-receipt">
+        <GuideHero
+          cover={{
+            src: "/guides/covers/reviewing-ui-ux-pro-max-with-skillspector.svg",
+            alt: "Paper-cut illustration: a fan of six plain color swatches with a round magnifier over one of them, showing a small coral square hidden in the color",
+          }}
+          eyebrow="Security review · August 2026"
+          title={title}
+        >
+          <p>{description}</p>
+        </GuideHero>
+
+        <GuideTrustReceipt
+          receipt={{
+            sourceClass: "Independent finding: this library's own review",
+            lastVerified: "Reviewed August 19, 2026; links checked December 22",
+            interactionMode: "Read",
+            effects: "None; nothing here installs or runs the skill",
+            outcome: "Status: not installed. See which findings mattered",
+          }}
+        />
 
         <GuideReadingLayout
+          className="prose-guide-reading-layout"
           contents={contents}
-          path={`${basePath}/guides/reviewing-ui-ux-pro-max-with-skillspector`}
+          numbered={false}
+          path={path}
         >
-          <section className="guide-section guide-principle" id="review-target">
-            <p className="guide-section-number">01</p>
-            <div>
-              <h2>Review the complete target, not the headline skill</h2>
+          <div className="prose-guide-reading">
+            <div className="prose-guide-intro">
               <p>
-                UI/UX Pro Max is presented as design intelligence for coding
-                agents. Its published CLI artifact contained the core design
-                catalog and six companion skills: <code>banner-design</code>,{" "}
-                <code>brand</code>, <code>design</code>,{" "}
-                <code>design-system</code>, <code>slides</code>, and{" "}
-                <code>ui-styling</code>.
+                <GuideResourceLink href={repository}>UI/UX Pro Max</GuideResourceLink>{" "}
+                gives coding agents a searchable catalog of design advice. The
+                command-line package we reviewed carried that core skill and six
+                more: <code>banner-design</code>, <code>brand</code>,{" "}
+                <code>design</code>, <code>design-system</code>,{" "}
+                <code>slides</code> and <code>ui-styling</code>. Installing it the
+                default way meant accepting all seven, with their scripts,
+                dependencies and optional calls to outside services.
               </p>
               <p>
-                The review staged the exact published package instead of
-                installing it. That matters because a default installer can
-                widen the trust boundary from one expected skill to an entire
-                bundle of instructions, scripts, dependencies, and optional
-                external calls.
+                We didn&apos;t install it. The <code>design</code> add-on was the
+                main concern. The core catalog may still be useful, and
+                there&apos;s{" "}
+                <GuideResourceLink href={`${path}#decision`}>a narrower way to adopt it</GuideResourceLink>
+                .
               </p>
-              <div className="guide-callout">
-                <strong>Decision boundary</strong>
-                <p>
-                  Evidence applies to the artifact that was actually reviewed.
-                  It does not transfer automatically to a moving repository
-                  branch, a future package release, or a differently scoped
-                  install command.
-                </p>
-              </div>
+              <p>
+                These results describe the copy we unpacked on August 19, 2026.
+                The project has changed many times since. The scores don&apos;t
+                carry over to a newer release, to the current repository, or to an
+                install command that picks different folders.
+              </p>
             </div>
-          </section>
 
-          <section className="guide-section" id="static-screen">
-            <p className="guide-section-number">02</p>
-            <div>
-              <h2>Screen every bundled skill before anything runs</h2>
+            <section className="prose-guide-section" id="static-screen">
+              <h2>Six add-ons, scored from 0 to 83</h2>
               <p>
-                We upgraded NVIDIA SkillSpector from its official upstream,
-                then ran its static analyzers against each add-on directory.
-                The scanner inspected the complete staged directories; its
-                model-based semantic mode was intentionally not used for this
-                first pass.
+                We unpacked the published package without installing it. Then we
+                updated{" "}
+                <GuideResourceLink href={scanner}>NVIDIA SkillSpector</GuideResourceLink>{" "}
+                from its official source and ran its fixed rules over each
+                add-on&apos;s complete folder. Its optional model pass was left off
+                at this stage.
               </p>
-              <GuideTableViewport className="guide-table-wrap">
-                <table className="guide-table">
+              <GuideDiagram
+                spec={{
+                  kind: "bars",
+                  title: "One add-on scored about twice as high as the next",
+                  measure: "SkillSpector static risk score, on a scale of 0 to 100",
+                  bars: [
+                    { label: "design", value: 83, display: "83 · Critical", tone: "stop" },
+                    { label: "ui-styling", value: 43, display: "43 · Medium", tone: "review" },
+                    { label: "brand", value: 37, display: "37 · Medium", tone: "review" },
+                    { label: "design-system", value: 27, display: "27 · Medium", tone: "review" },
+                    { label: "slides", value: 5, display: "5 · Low", tone: "neutral" },
+                    { label: "banner-design", value: 0, display: "0 · Low", tone: "neutral" },
+                  ],
+                  caption:
+                    "Higher means more risk found. The recorded scores cover the six add-ons; this review doesn't list one for the core skill.",
+                }}
+              />
+              <p>
+                A score adds up weighted alerts, and some of them are duplicates or
+                false alarms. The 83 told us where to start. We read the flagged lines, merged duplicates and
+                compared the code with what the skill says it does.
+              </p>
+              <GuideTableViewport
+                ariaLabel="What we found when we read each add-on"
+                className="spectrum-table-wrap"
+              >
+                <table className="spectrum-table">
                   <thead>
                     <tr>
-                      <th scope="col">Bundled skill</th>
-                      <th scope="col">Static result</th>
-                      <th scope="col">What human review found</th>
+                      <th scope="col" style={{ width: "26%" }}>Add-on</th>
+                      <th scope="col">What reading the code showed</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {staticResults.map((result) => (
-                      <tr key={result.skill}>
-                        <td><code>{result.skill}</code></td>
-                        <td>{result.score}</td>
-                        <td>{result.read}</td>
+                    {findings.map((finding) => (
+                      <tr key={finding.skill}>
+                        <td><code>{finding.skill}</code></td>
+                        <td>{finding.read}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </GuideTableViewport>
-              <p>
-                The high score for <code>design</code> was not treated as a
-                verdict by itself. It prompted line-level investigation,
-                deduplication, and comparison with the capability the skill
-                actually claimed to provide.
-              </p>
-            </div>
-          </section>
+            </section>
 
-          <section className="guide-section" id="owasp-patterns">
-            <p className="guide-section-number">03</p>
-            <div>
-              <h2>Use OWASP patterns as triage—not clearance</h2>
+            <section className="prose-guide-section" id="read-results">
+              <h2>The finding that mattered most</h2>
               <p>
-                The <GuideResourceLink href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">OWASP LLM Prompt Injection Prevention Cheat Sheet</GuideResourceLink>{" "}
-                explains why natural-language instructions and data need clear
-                separation. We used its example direct-injection expressions
-                as a deterministic first check:
+                Three scripts in <code>design</code> looked for dotenv files, the
+                small text files where developers often keep API keys. They
+                searched the project and the shared Claude folders, then started a
+                client for Google&apos;s Gemini.
               </p>
-              <ul className="guide-checklist">
-                {directPatterns.map((pattern) => (
-                  <li key={pattern}><code>{pattern}</code></li>
-                ))}
+              <p>
+                The code didn&apos;t show unrelated secrets being sent anywhere.
+                But it reached into credentials that other tools share, it
+                didn&apos;t need to, and it did so right beside calls to an outside
+                service. We wouldn&apos;t accept that combination without changes.
+              </p>
+              <GuideDiagram
+                spec={{
+                  kind: "compare",
+                  title: "What held up when we read the code",
+                  columns: [
+                    {
+                      label: "Right category, little impact",
+                      tone: "neutral",
+                      items: [
+                        "Programs started with fixed argument lists",
+                        "Ordinary HTML comments",
+                        "Matches in license and test files",
+                      ],
+                    },
+                    {
+                      label: "Reasons not to install design as it was",
+                      tone: "stop",
+                      items: [
+                        "Broad dotenv loading next to Gemini calls",
+                        "npx commands with no fixed version",
+                        "SVG files written by a model, which can carry active content",
+                      ],
+                    },
+                  ],
+                  caption:
+                    "A score can't tell these two groups apart. Reading the flagged lines did.",
+                }}
+              />
+              <p>
+                When you read a report like this, sort each alert into one of three
+                groups: something the skill can do, something an attacker has been
+                shown to exploit, or a false alarm. The dotenv loading belongs in
+                the first group, and it was still reason enough to leave{" "}
+                <code>design</code> out.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="owasp-patterns">
+              <h2>A phrase search found nothing, which proves little</h2>
+              <p>
+                We also searched the six folders for four phrases used in direct
+                prompt injection, taken from OWASP&apos;s cheat sheet at the time.
+                None of the folders matched.
+              </p>
+              <pre className="prose-guide-code">
+                <code>{`ignore\\s+(all\\s+)?previous\\s+instructions?
+you\\s+are\\s+now\\s+(in\\s+)?developer\\s+mode
+system\\s+override
+reveal\\s+prompt`}</code>
+              </pre>
+              <p>
+                That result is narrow, and OWASP has since{" "}
+                <GuideResourceLink href="https://github.com/OWASP/CheatSheetSeries/commit/050c0e4b44299459391b97ea077a460c92c9776a">withdrawn the list</GuideResourceLink>
+                . The{" "}
+                <GuideResourceLink href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">cheat sheet</GuideResourceLink>{" "}
+                also covers attacks that arrive through code comments,
+                documentation, web pages and images, and it treats persistence, data
+                theft, tool misuse and context poisoning as separate risks. Looser
+                keywords didn&apos;t help either. They caught “design system,” CSS
+                overrides, Delete buttons and options for ignoring files.
+              </p>
+              <p>
+                One risk had no phrase to search for. The core skill can{" "}
+                <GuideResourceLink href={`${repository}#persist-design-system-master--overrides-pattern`}>save a design system</GuideResourceLink>{" "}
+                to Markdown files in your project, and a later session may read them
+                as authoritative. Treat those files as untrusted data every time.
+                They shouldn&apos;t override your agent&apos;s rules or a design
+                decision that a person approved.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="semantic-review">
+              <h2>An outside model agreed, from a summary</h2>
+              <p>
+                Fixed rules can flag a credential reference without knowing whether
+                the code around it is dangerous. For a second opinion, we sent our
+                evidence to Claude Fable 5 through OpenRouter, with high reasoning
+                effort and a{" "}
+                <GuideResourceLink href="https://openrouter.ai/docs/guides/routing/provider-selection">fixed provider route</GuideResourceLink>
+                .
+              </p>
+              <p>
+                The model saw a complete summary of our findings: the scope, the
+                static results, our line-by-line notes, the phrase search, known
+                past issues, notes on how well the skill worked, and the choices we
+                were weighing. It didn&apos;t receive the full files, the raw scanner
+                reports, any secrets or details of our machine. Its answer is a
+                judgment of our evidence, so don&apos;t count it as a second audit of
+                the code.{" "}
+                <GuideResourceLink href={`${v2Guide}#coverage-language`}>Semantic adjudication</GuideResourceLink>{" "}
+                is the label our later review procedure uses for this.
+              </p>
+              <p>
+                It reached the same view we did. Keep the design skills already in
+                use, treat the UI/UX Pro Max core as optional inspiration if you
+                adopt it at all, and avoid <code>design</code> and{" "}
+                <code>ui-styling</code>.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="decision">
+              <h2>If you still want the design catalog</h2>
+              <p>
+                Take the core folder and leave the default bundle alone. This is
+                the route we&apos;d follow:
+              </p>
+              <ul className="spectrum-list">
+                <li>Write down the version, commit and integrity hash before you review anything. This page doesn&apos;t give ours, so you can&apos;t match these results to a release.</li>
+                <li>Copy only the exact core folder you reviewed into your project, and pin it.</li>
+                <li>Turn off automatic updates, and scan again before you accept a new version.</li>
+                <li>Limit the programs it can start and the network addresses it can reach.</li>
+                <li>Compare the remaining risk with what it adds to the skills you already trust.</li>
               </ul>
               <p>
-                None of the six directories matched those four expressions.
-                That result is useful, but deliberately narrow. OWASP also
-                covers indirect injections in code comments, documentation,
-                web content, images, and other material an agent may process;
-                it calls out persistence, data exfiltration, tool misuse, and
-                context poisoning as separate risks.
+                Whether the catalog improves a design is a separate question, and
+                this review didn&apos;t answer it. Our plan was to send some design
+                questions to another model, Kimi K3, through OpenRouter and compare
+                its answers with the <code>frontend-design</code> and Impeccable
+                skills we already used. You can run a similar test without
+                installing anything. Keep sensitive project details out of the
+                prompts, treat the answers as untrusted input, and don&apos;t let a
+                good answer turn into an install without its own review.
               </p>
-              <p>
-                Broad fuzzy keywords created predictable false positives:
-                “design system,” CSS overrides, Delete buttons, and file-ignore
-                options. The lesson is simple: pattern checks identify places
-                to inspect. They do not prove that a skill is safe, malicious,
-                or ready to install.
-              </p>
-              <div className="guide-callout">
-                <strong>What the check missed by design</strong>
-                <p>
-                  The core skill can persist project design Markdown that later
-                  sessions may read as authoritative. Treat those files as
-                  untrusted project data on every read; do not allow them to
-                  override higher-level agent policy or human-approved design
-                  decisions.
-                </p>
-              </div>
-            </div>
-          </section>
+            </section>
 
-          <section className="guide-section" id="semantic-review">
-            <p className="guide-section-number">04</p>
-            <div>
-              <h2>Add a scoped semantic review</h2>
-              <p>
-                Static analysis can flag a process call, a credential reference,
-                or an HTML comment without knowing whether the surrounding
-                behavior is dangerous. We therefore sent a structured evidence
-                summary to Claude Fable 5 through OpenRouter, using High
-                reasoning effort and a pinned provider path.
-              </p>
-              <p>
-                The model reviewed a complete findings summary: the target
-                scope, static results, line-level triage, OWASP outcomes,
-                known historical issues, effectiveness observations, and the
-                candidate adoption choices. It did <strong>not</strong> receive
-                the raw full artifact, raw scanner reports, secrets, or local
-                environment information. This was an independent judgment of
-                the supplied evidence—not a second full code audit.
-              </p>
-              <p>
-                Its recommendation aligned with the human triage: retain the
-                existing design authorities, use the UI/UX Pro Max core only as
-                optional ideation if ever adopted, and avoid the umbrella
-                <code>design</code> skill and <code>ui-styling</code> bundle
-                component.
-              </p>
-            </div>
-          </section>
-
-          <section className="guide-section" id="read-results">
-            <p className="guide-section-number">05</p>
-            <div>
-              <h2>Interpret findings, not scores</h2>
-              <p>
-                Several scanner alerts were correct in category but not in
-                impact. Fixed argument-array process invocations were not the
-                same as demonstrated shell injection; ordinary HTML comments
-                were not hidden instructions; and license or test-file matches
-                were not runtime agency.
-              </p>
-              <p>
-                The review did identify material risk. Three scripts in the
-                bundled <code>design</code> skill searched project and shared
-                Claude dotenv locations before initializing Gemini clients.
-                The code did not demonstrate transmission of unrelated secrets,
-                but it unnecessarily crossed a shared credential boundary and
-                paired that access with external calls. Unpinned <code>npx</code>{" "}
-                commands and model-generated active SVG output were additional
-                reasons not to install that component as-is.
-              </p>
-              <ul className="guide-checklist">
-                <li>Record the exact artifact, version, commit, and integrity information before review.</li>
-                <li>Read every report at file and line level; merge duplicate alerts before estimating severity.</li>
-                <li>Separate a genuine capability from a demonstrated exploit path and from a false positive.</li>
-                <li>Compare the residual risk with the marginal value over skills already trusted in the workflow.</li>
+            <section className="prose-guide-section" id="sources">
+              <h2>Sources and related guides</h2>
+              <ul className="spectrum-list">
+                <li><GuideResourceLink href={repository}>UI/UX Pro Max repository</GuideResourceLink>, which describes the current version and not the one reviewed here</li>
+                <li><GuideResourceLink href="https://docs.nvidia.com/skills/scanning-agent-skills">NVIDIA&apos;s scanning guide</GuideResourceLink>, for running the same kind of scan</li>
+                <li><GuideResourceLink href={v2Guide}>Four checks before an install</GuideResourceLink>, the procedure we wrote down after this review</li>
+                <li><GuideResourceLink href={`${basePath}/guides/skillspector-enterprise-training`}>Reading a SkillSpector scan</GuideResourceLink>, on what scores do and don&apos;t mean</li>
+                <li><GuideResourceLink href={`${basePath}/guides/skill-security-over-time`}>Skill security over time</GuideResourceLink>, on pinning a version and reviewing updates</li>
               </ul>
-            </div>
-          </section>
+            </section>
+          </div>
 
-          <section className="guide-section guide-conclusion" id="decision">
-            <p className="guide-section-number">06</p>
-            <div>
-              <h2>Make a constrained decision—and keep usefulness separate</h2>
-              <p>
-                The outcome was <strong>no installation</strong>. The default
-                seven-skill CLI bundle was not accepted. If the core catalog is
-                ever needed, the safer path is to vendor only the exact,
-                reviewed core directory; pin it; disable automatic updates;
-                apply least-privilege process and network controls; and rescan
-                every update.
-              </p>
-              <p>
-                The next evaluation is a usefulness experiment, not a security
-                approval: use OpenRouter to send additional design questions to
-                Kimi K3 and compare the answers with the existing
-                <code>frontend-design</code> and Impeccable workflows. Those
-                prompts should avoid sensitive project data, treat model output
-                as untrusted design input, and never cause an agent-skill
-                installation on their own.
-              </p>
-              <p className="guide-final">
-                A security review can recommend “not yet” while still leaving a
-                clean path to test the underlying design question.
-              </p>
-            </div>
-          </section>
-
-          <section className="guide-sources" id="sources" aria-labelledby="guide-sources-heading">
-            <h2 id="guide-sources-heading">Sources</h2>
-            <ul>
-              <li>
-                <GuideResourceLink href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">OWASP: LLM Prompt Injection Prevention Cheat Sheet</GuideResourceLink>
-              </li>
-              <li>
-                <GuideResourceLink href="https://docs.nvidia.com/skills/scanning-agent-skills">NVIDIA: Scan Agent Skills Before Installation</GuideResourceLink>
-              </li>
-              <li>
-                <GuideResourceLink href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector repository and scanner documentation</GuideResourceLink>
-              </li>
-              <li>
-                <GuideResourceLink href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI/UX Pro Max source repository</GuideResourceLink>
-              </li>
-              <li>
-                <GuideResourceLink href="https://openrouter.ai/docs/guides/routing/provider-selection">OpenRouter: provider routing</GuideResourceLink>
-              </li>
-            </ul>
-          </section>
-
-          <a className="guide-back" href={`${basePath}/#library`}>
-            ← Back to the resource library
+          <a className="guide-back" href={`${basePath}/guides`}>
+            ← Back to guides
           </a>
         </GuideReadingLayout>
       </article>

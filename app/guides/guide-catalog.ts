@@ -290,18 +290,20 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Review the complete target",
-      "Screen every bundled skill",
+      "UI/UX Pro Max",
+      "NVIDIA SkillSpector",
+      "Six add-ons, scored from 0 to 83",
+      "Shared credential files",
+      "Gemini",
       "OWASP prompt-injection patterns",
       "Scoped semantic review",
-      "Interpret findings, not scores",
-      "Constrained installation decision",
-      "Static analysis",
+      "An outside model agreed, from a summary",
+      "If you still want the design catalog",
     ],
     href: "/guides/reviewing-ui-ux-pro-max-with-skillspector",
-    title: "Reviewing UI/UX Pro Max with NVIDIA SkillSpector",
+    title: "Why we didn't install UI/UX Pro Max",
     summary:
-      "A case study in reviewing a skill bundle with static analysis, OWASP prompt-injection triage, and a scoped semantic second opinion before installation.",
+      "Why a seven-skill design bundle wasn't installed in August 2026: what six static scans flagged, what held up on a closer read, and a narrower way to use it.",
   },
   {
     contentTopics: [
