@@ -105,7 +105,7 @@ test("server-renders the internal when-not-to-use-a-skill guide", async () => {
   assert.match(html, /When not to use a skill/);
   assert.match(html, /Agent-assisted requests/);
   assert.match(html, /Primary documentation is often the safer shortcut/);
-  assert.match(html, /class="spectrum-visual"/);
+  assert.match(html, /<figure class="guide-figure/);
   assert.match(html, /src="\/guides\/shai-hulud-worm-ai-software-engineering-risks\.jpg"/);
   assert.match(html, /alt="Shai-Hulud worm and AI software engineering risks:/);
   assert.match(html, /Skills are not npm packages, but/);

@@ -242,18 +242,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Start with the trust boundary",
-      "Data movement and cloud API access",
+      "Six questions before you add a skill",
       "Primary documentation",
-      "Least privilege and approved endpoints",
-      "A quick decision test",
-      "Scan, then still make a judgment",
+      "Hooks and permission rules",
+      "CLAUDE.md and AGENTS.md",
+      "Most skills in one test changed nothing measurable",
+      "What to check in a third-party skill",
+      "Shai-Hulud worm",
+      "Data movement and cloud API access",
       "Internal governed workflows",
+      "Scan, then still make a judgment",
     ],
     href: "/guides/when-not-to-use-a-skill",
     title: "When not to use a skill",
     summary:
-      "A decision guide for choosing primary documentation or a governed internal workflow instead of a third-party agent skill.",
+      "Skills suit procedures you repeat. Six questions that point you to official documentation, a hook, a project rule or an internal workflow instead.",
   },
   {
     contentTopics: [
