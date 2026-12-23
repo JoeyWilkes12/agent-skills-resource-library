@@ -200,22 +200,23 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "Use AI as an editor",
-      "A practical editing loop",
-      "Authenticity and voice",
-      "Patterns worth watching",
+      "Ask for marks before you ask for edits",
+      "Patterns worth a second look",
       "Four skills, reviewed",
+      "Avoid AI Writing",
       "Humanizer by blader",
       "Humanizer Skill by Aboudjem",
+      "Ghostwriter",
       "NVIDIA SkillSpector",
-      "Static SkillSpector evidence",
+      "Registry audits",
       "Prompt injection and profile loading",
-      "Test safely before installation",
+      "AI detector false positives",
       "A reusable editor brief",
     ],
     href: "/guides/writing-without-the-ai-sheen",
     title: "Writing without the AI sheen",
     summary:
-      "A practical authenticity-first editing workflow, with static safety evidence for four community writing skills.",
+      "An editing brief that keeps your own voice, plus scan results, registry audits and open questions for four community writing skills. None was cleared for installation.",
   },
   {
     contentTopics: [
