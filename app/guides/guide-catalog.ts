@@ -50,18 +50,30 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Skillselion", "MCP skill loading", "Unverified skills", "Prompt injection",
-      "Skill security lifecycle", "Impeccable", "skills.sh audits",
-      "Gen Agent Trust Hub", "Socket warning", "Snyk", "Commit pinning",
-      "Most-used commit", "Dependencies and remote references", "Rollback",
+      "Skill security lifecycle",
+      "Commit pinning",
+      "What a pinned commit doesn't hold still",
+      "Write a receipt for each approved version",
+      "Decide again before an update goes live",
+      "Skillselion",
+      "MCP skill loading",
+      "Unverified skills",
+      "Prompt injection",
+      "Impeccable",
+      "skills.sh audits",
+      "Gen Agent Trust Hub",
+      "Socket and Snyk verdicts",
+      "Rollback",
+      "Skills CLI version pinning",
     ],
     href: "/guides/skill-security-over-time",
     image: {
       alt: "Pinned skill dossiers connected by a branching thread and rollback path",
       src: "/guides/skill-security-over-time.png",
     },
-    title: "Skill security over time",
-    summary: "Assess MCP-loaded skills, match audits to exact versions, and keep a practical record of updates, permissions, testing, and rollback.",
+    title: "A skill review covers one version on one day",
+    summary:
+      "Files, downloads and web pages can all change after you approve a skill. How to pin what you reviewed, record what you checked and decide again when something moves.",
   },
   {
     contentTopics: [
