@@ -459,16 +459,18 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "Ponytail minimal-code guidance",
       "54% code reduction claim",
-      "What JetBrains tested",
-      "Results and limits",
-      "Over-building",
-      "Preserve the guardrails",
-      "Defensible pilot",
+      "The questions it asks before writing code",
+      "Install the plugin",
+      "What the 80 pairs showed",
+      "Larger builds lost more code",
+      "Upstash December rerun",
+      "What neither test can tell you",
+      "Try it where your agents over-build",
     ],
     href: "/guides/jetbrains-ponytail-code-benchmark",
-    title: "JetBrains tests Ponytail: measured minimal code",
+    title: "Ponytail saves most when an agent would over-build",
     summary:
-      "A reading guide to JetBrains' Ponytail benchmark, where minimal-code guidance cut emitted code and cost most on over-built tasks.",
+      "JetBrains measured 15% less code and a 10% lower bill across 80 paired tasks. A December rerun saved far more on open-ended requests and nothing on small, precise ones.",
   },
   {
     contentTopics: [
