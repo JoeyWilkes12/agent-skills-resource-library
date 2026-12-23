@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "../../site-header";
 import { GuideDiagram } from "../guide-diagram";
+import { GuideFigure } from "../guide-figure";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
@@ -753,6 +754,14 @@ export default function MattPocockSkillsSkillSpectorReview() {
                 <GuideResourceLink href={laterChangesUrl}>23 newer commits</GuideResourceLink>, which deleted{" "}
                 <code>setup-pre-commit</code> and renamed <code>chief-of-staff</code> to <code>ea</code>.
               </p>
+              <GuideFigure caption="This picture sums up our first review, from September 1, 2026, which covered 37 skills. Its counts, scores and starting list have changed since. The text on this page describes the December review of all 40.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="Summary of the September 1, 2026 review titled Matt Pocock Skills for AI Agents, showing the 37-skill map, the supported workflow, six recommended starting skills, a key to the recommendations, security notes, the scan scores and three steps for adopting the skills"
+                  className="spectrum-image"
+                  src={socialImage}
+                />
+              </GuideFigure>
             </div>
 
             <section className="prose-guide-section" id="recommendation">

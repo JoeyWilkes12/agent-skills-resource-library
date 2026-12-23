@@ -409,7 +409,8 @@ test("server-renders the Matt Pocock skill-by-skill security review", async () =
 
   const html = await response.text();
   assert.match(html, /Matt Pocock’s 40 skills: start with nine/);
-  assert.match(html, /guides\/matt-pocock-skills-skillspector-review\.jpg/);
+  const picture = html.search(/<img[^>]+src="\/guides\/matt-pocock-skills-skillspector-review\.jpg"/);
+  assert.ok(picture > 0 && picture < html.indexOf('id="recommendation"'), "the review picture belongs right after the introduction");
   assert.match(html, /href="https:\/\/github\.com\/mattpocock\/skills"/);
   assert.match(html, /We scanned each of the 40 skill folders/);
   assert.match(html, /All 40 skills, reviewed one by one/);
