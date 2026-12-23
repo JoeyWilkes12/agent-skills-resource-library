@@ -290,20 +290,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "An early gate, not a safety certificate",
-      "Three-stage decision path",
-      "Preliminary static scan",
-      "Additional LLM semantic assessment",
-      "Exact artifact in two passes",
-      "Completeness before the score",
-      "Score as triage",
-      "Enterprise decision",
-      "Presentation and training sources",
+      "NVIDIA SkillSpector",
+      "What each pass can see",
+      "Static scan and semantic review",
+      "Decide where a skill's contents may go",
+      "Scan the exact version you would install",
+      "Read coverage before the score",
+      "Why a low score can hide a high finding",
+      "A decision path your team can adopt",
+      "Run a short training session",
+      "Training handout",
     ],
     href: "/guides/skillspector-enterprise-training",
-    title: "NVIDIA SkillSpector enterprise training guide",
+    title: "How a team should read a SkillSpector scan",
     summary:
-      "A practical guide to screening an agent skill before installation and turning scanner output into a defensible human decision.",
+      "NVIDIA's scanner can answer SAFE while a high-severity finding is still open. A decision path your team can agree on in advance, plus a one-page training handout.",
   },
   {
     contentTopics: [
