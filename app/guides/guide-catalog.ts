@@ -260,19 +260,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Treat the candidate as untrusted",
-      "Check sources in order",
+      "Four questions before the full list",
+      "Use the checklist",
+      "Where to find each answer",
       "Provenance and complete contents",
       "Permissions and dependencies",
       "Security and reliability gates",
+      "What a clean scan leaves open",
       "Will it update automatically",
-      "Evidence-backed decision",
-      "Confidence gates",
+      "Evidence record",
+      "Rollback plan",
     ],
     href: "/guides/so-you-found-a-skill-checklist",
     title: "So you found a skill: pre-install confidence checklist",
     summary:
-      "A source-backed checklist for reviewing a skill's provenance, behavior, dependencies, permissions, reliability, and update path before installation.",
+      "Thirty-two checks to make before you install someone else's skill, starting with four safety questions. Includes a Markdown download.",
   },
   {
     contentTopics: [

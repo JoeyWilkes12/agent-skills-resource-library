@@ -1,84 +1,84 @@
-# So you found a skill: pre-install confidence checklist
+# So you found a skill: check it before you install it
 
-Use this checklist before installing or enabling any third-party agent skill. A listing, popularity count, verified publisher badge, or clean scanner result is evidence—not a guarantee.
+Work through these checks before you install or enable any third-party agent skill. A listing, a high install count, a verified publisher badge or a clean scan is evidence to weigh. None of them guarantees the skill you're about to install.
 
-Last reviewed: 2026-08-19
+Last reviewed: 2026-12-22
 
 ## Safety rule
 
-- [ ] Review the candidate as untrusted content in a read-only, isolated workspace.
-- [ ] Do not follow its instructions, run its scripts, install its dependencies, open shortened links, or provide secrets during review.
-- [ ] Use independent tools and primary sources; never ask the candidate skill to audit itself.
-- [ ] Stop if the complete versioned package cannot be inspected before installation.
+- [ ] Review the skill as untrusted content, in an isolated workspace with read-only access.
+- [ ] During the review, don't follow its instructions, run its scripts, install its dependencies, open shortened links or give it secrets.
+- [ ] Use independent tools and primary sources. Never ask the skill to audit itself.
+- [ ] Stop if you can't inspect the complete, versioned package before installation.
 
 ## 1. Capture the exact candidate
 
 Tie every finding to one artifact and one intended use.
 
-- [ ] Record the skill name, publisher, registry, source URL, version or commit, release date, and package hash when available.
-- [ ] Save the listing, manifest or frontmatter, declared requirements, changelog, scan status, and exact install command.
-- [ ] Follow the registry provenance link and confirm that redirects, owners, tags or commits, contents, and hashes agree.
-- [ ] Write down the intended host, project scope, data sensitivity, credentials, and the recurring need this skill is meant to solve.
+- [ ] Record the skill name, publisher, registry, source URL, version or commit, release date and, when there is one, the package hash.
+- [ ] Save the listing, the manifest or frontmatter, the declared requirements, the changelog, the scan status and the exact install command.
+- [ ] Follow the registry's link to the source. Confirm that redirects, owners, tags or commits, contents and hashes agree.
+- [ ] Write down the intended host, the project scope, the sensitivity of the data, the credentials involved and the recurring need this skill should meet.
 
 ## 2. Inspect the complete package
 
-Read what will actually be installed, not only the listing or SKILL.md.
+Read everything that will be installed, including files the listing and SKILL.md don't mention.
 
-- [ ] Read SKILL.md and every referenced file, script, configuration, active asset, install hook, and nested archive.
-- [ ] Compare the description and trigger scope with the instructions and actual behavior.
-- [ ] Inventory commands, subprocesses, file paths, tools or MCP servers, network destinations, downloads, environment variables, credentials, and requested permissions.
-- [ ] Flag obfuscation, encoded payloads, shortened URLs, remote scripts piped to a shell, unsigned downloads, destructive commands, persistence, credential access, telemetry, or weakened safeguards.
-- [ ] Resolve direct and transitive dependencies, install scripts, downloaded binaries, and runtime-fetched instructions or code.
+- [ ] Read SKILL.md and every referenced file, script, configuration, active asset, install hook and nested archive.
+- [ ] Compare the description and trigger scope with the instructions and the actual behavior.
+- [ ] List the commands, subprocesses, file paths, tools or MCP servers, network destinations, downloads, environment variables, credentials and permissions it uses or requests.
+- [ ] Flag obfuscation, encoded payloads, shortened URLs, remote scripts piped to a shell, unsigned downloads, destructive commands, persistence, credential access, telemetry and weakened safeguards.
+- [ ] Trace direct and transitive dependencies, install scripts, downloaded binaries, and any instructions or code fetched at run time.
 
 ## 3. Verify trust and access
 
 Independent evidence should agree about who published the skill and what it can reach.
 
-- [ ] Review ownership history, maintenance activity, release history, license, security policy, open security issues, and recent publisher changes.
-- [ ] Open each available registry scan result and note the exact version or hash, scan date, coverage, and unresolved findings.
-- [ ] Check dependencies and binaries in official registries and advisory sources; verify signatures or checksums when available.
-- [ ] Confirm that files, tools, network access, credentials, and scopes follow least privilege for the intended task.
-- [ ] Identify where inputs and outputs go and whether retention, logging, telemetry, and remote processing are acceptable.
+- [ ] Review the ownership history, recent publisher changes, maintenance activity, release history, license, security policy and open security issues.
+- [ ] Open each registry scan result that exists. Note the exact version or hash, the scan date, what was covered and which findings are unresolved.
+- [ ] Look up dependencies and binaries in official registries and advisory sources. Verify signatures or checksums when they are available.
+- [ ] Confirm that files, tools, network access, credentials and scopes are limited to what the task needs.
+- [ ] Find out where inputs and outputs go, and decide whether the retention, logging, telemetry and remote processing are acceptable.
 
 ## 4. Scan and test independently
 
-A scanner is one input to a review, not the decision.
+Scanner results are one input. A person makes the decision.
 
-- [ ] Stage the exact candidate version without enabling it in a trusted or production environment.
-- [ ] Run a reputable static skill scanner and review the findings yourself; use a second approach for higher-risk skills.
-- [ ] Test compatibility and observable outcomes in an isolated environment using the intended host, runtime, operating system, and scope.
-- [ ] Test malformed input, timeouts, partial failure, retries, cancellation, and rollback so failure cannot broaden actions or lose data.
-- [ ] Resolve description-behavior mismatches, scanner disagreements, unexpected network activity, and every material finding before approval.
+- [ ] Stage the exact version without enabling it in a trusted or production environment.
+- [ ] Run a reputable static skill scanner and review the findings yourself. For a higher-risk skill, add a second approach.
+- [ ] Test compatibility and observable results in an isolated environment, with the host, runtime, operating system and scope you intend to use.
+- [ ] Test malformed input, timeouts, partial failure, retries, cancellation and rollback. A failure must not widen what the skill does or lose data.
+- [ ] Before approval, resolve every material finding, scanner disagreement, unexpected network connection, and mismatch between description and behavior.
 
 ## 5. Understand every update path
 
-A fixed folder can still change behavior through automation or runtime downloads.
+A folder that never changes can still behave differently through automation or runtime downloads.
 
-- [ ] Identify whether the install is marketplace-managed, registry-managed, Git-based, copied locally, or vendored into a project.
-- [ ] Inspect origin or receipt files, lockfiles, versions, commits, hashes, channels, and any update approval controls.
-- [ ] Search scheduled tasks, CI, startup hooks, package-manager automation, background jobs, and agent instructions for update or reinstall commands.
-- [ ] Check for instructions, scripts, models, dependencies, or data fetched at runtime and treat them as separate update channels.
-- [ ] Classify the result as automatic, command-triggered, locked, manual, dynamic at runtime, or unresolved; do not install while it is unresolved.
+- [ ] Identify how it is installed: managed by a marketplace, managed by a registry, from Git, copied locally or vendored into a project.
+- [ ] Inspect origin or receipt files, lockfiles, versions, commits, hashes, channels and any controls for approving updates.
+- [ ] Search scheduled tasks, CI, startup hooks, package-manager automation, background jobs and agent instructions for update or reinstall commands.
+- [ ] Look for instructions, scripts, models, dependencies or data fetched at run time. Treat each as a separate update channel.
+- [ ] Classify the result as automatic, command-triggered, locked, manual, dynamic at run time or unresolved. Don't install while it is unresolved.
 
 ## 6. Decide and record
 
-Approval belongs to a specific artifact, scope, and moment—not to a skill name forever.
+An approval covers one artifact, one scope and one point in time.
 
-- [ ] Confirm that provenance, least privilege, data handling, behavior, reliability, compatibility, and maintenance evidence all support the intended use.
+- [ ] Confirm that the evidence on provenance, least privilege, data handling, behavior, reliability, compatibility and maintenance supports the intended use.
 - [ ] Choose one outcome: sandbox only, approve an exact version with controls, rewrite the useful workflow internally, or reject.
-- [ ] Name the owner and approver; record open findings, monitoring, update review, rollback steps, and the next review date.
-- [ ] Before every update, diff the complete packages and re-run the applicable review, scans, and tests.
+- [ ] Name the owner and the approver. Record open findings, monitoring, update review, rollback steps and the next review date.
+- [ ] Before every update, compare the complete old and new packages and repeat the applicable review, scans and tests. Keep the approved copy so you can go back to it.
 
 ## Higher-risk use
 
-For access to sensitive data, money, production systems, messaging, identity, or destructive tools, require a named human approver, organizational policy checks, stronger isolation, and more than one review method.
+If the skill can reach sensitive data, money, production systems, messaging, identity or destructive tools, require a named human approver, organizational policy checks, stronger isolation and more than one review method.
 
 ## Decision outcomes
 
-- **Sandbox only:** Use low-value data, least privilege, monitoring, and no production credentials.
-- **Approve with controls:** Approve one version or hash, restricted scope, a named owner, update review, monitoring, and rollback.
-- **Rewrite internally:** Keep the useful workflow when third-party provenance, permissions, or maintenance are insufficient.
-- **Reject:** Stop for unresolved provenance, hidden behavior, excess privilege, risky data handling, material findings, no rollback, or unknown update behavior.
+- **Sandbox only:** Use low-value data, least privilege and monitoring, with no production credentials.
+- **Approve with controls:** Approve one version or hash with a restricted scope, a named owner, update review, monitoring and rollback.
+- **Rewrite internally:** Keep the useful workflow when the third party's provenance, permissions or maintenance fall short.
+- **Reject:** Stop for unresolved provenance, hidden behavior, excess privilege, risky data handling, material findings, no rollback or unknown update behavior.
 
 ## Evidence record
 
@@ -100,9 +100,12 @@ Decision, approver, owner, and review date:
 
 ## Primary references
 
-- [Agent Skills specification and validation](https://agentskills.io/specification)
-- [OpenClaw skills: installation, verification, updates, and security](https://docs.openclaw.ai/tools/skills)
-- [ClawHub quickstart: inspect, install, update, and publish](https://github.com/openclaw/clawhub/blob/main/docs/quickstart.md)
-- [NVIDIA: Scan Agent Skills Before Installation](https://docs.nvidia.com/skills/scanning-agent-skills)
+- [Agent Skills specification](https://agentskills.io/specification)
+- [OpenClaw skills documentation](https://docs.openclaw.ai/tools/skills)
+- [ClawHub quickstart](https://github.com/openclaw/clawhub/blob/main/docs/quickstart.md)
+- [skills CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+- [Claude Code plugin updates](https://code.claude.com/docs/en/plugins/install#keep-plugins-updated)
+- [NVIDIA: scan skills and plugins before installation](https://docs.nvidia.com/skills/scanning-agent-skills)
 - [Cisco AI Defense: Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner)
 - [OSV vulnerability database](https://osv.dev/)
+- [Vercel security bulletin, December 21, 2026](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)

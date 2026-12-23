@@ -473,7 +473,7 @@ test("server-renders the pre-install confidence checklist", async () => {
   assert.match(html, /32(?:<!-- -->)? checks/);
   assert.match(html, /Capture the exact candidate/);
   assert.match(html, /Copy the evidence record/);
-  assert.match(html, /Last reviewed (?:<!-- -->)?August 19, 2026/);
+  assert.match(html, /Last reviewed(?:<!-- -->)? (?:<!-- -->)?December 22, 2026/);
 });
 
 test("server-renders the independent Microsoft SkillOpt snapshot", async () => {
