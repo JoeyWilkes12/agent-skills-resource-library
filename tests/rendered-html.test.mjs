@@ -408,13 +408,13 @@ test("server-renders the Matt Pocock skill-by-skill security review", async () =
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Matt Pocock’s Skills for Real Engineers: all 40 reviewed/);
+  assert.match(html, /Matt Pocock’s 40 skills: start with nine/);
   assert.match(html, /guides\/matt-pocock-skills-skillspector-review\.jpg/);
   assert.match(html, /href="https:\/\/github\.com\/mattpocock\/skills"/);
-  assert.match(html, /<strong>40<\/strong><span>directory scans<\/span>/);
-  assert.match(html, /All 20 engineering skills, individually reviewed/);
-  assert.match(html, /What changed between the two pins/);
-  assert.match(html, /September concerns, rechecked at the new pin/);
+  assert.match(html, /We scanned each of the 40 skill folders/);
+  assert.match(html, /All 40 skills, reviewed one by one/);
+  assert.match(html, /What changed between September and December/);
+  assert.match(html, /Eleven September concerns, rechecked/);
   assert.match(html, /href="\/evidence\/matt-pocock-skills-review-2026-12-07\.json"/);
   assert.match(html, /git-guardrails-claude-code/);
   assert.match(html, /Matt Pocock versus Obra Superpowers/);
