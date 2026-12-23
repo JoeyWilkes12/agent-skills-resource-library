@@ -411,18 +411,22 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "Headroom context compression",
-      "RTK comparison",
-      "Completed-task cost",
+      "What shrinks, and by how much",
+      "What whole coding tasks cost",
+      "Token mode and cache mode",
+      "Prompt cache costs",
+      "Codex cost results",
       "Independent benchmarks",
+      "Official and community Headroom skills",
       "SkillSpector static review",
+      "Headroom vulnerabilities",
       "skills.sh security audits",
-      "Prompt injection",
-      "Cache-aware pricing",
+      "Run a trial that measures the bill",
     ],
     href: "/guides/headroom-context-compression-evidence",
-    title: "Headroom: effectiveness and security evidence",
+    title: "Headroom cuts tokens, but doesn't reliably cut the bill",
     summary:
-      "Compare Headroom's token claims with third-party coding-agent tests, a scoped SkillSpector review, and the separate skills.sh community-skill audits.",
+      "Older versions raised Claude Code's cost by 44% and 48% in two benchmarks. Small tests of today's default show no dependable saving. Also covers our September 2026 security scan.",
   },
   {
     contentTopics: [
