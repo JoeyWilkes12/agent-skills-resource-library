@@ -485,16 +485,18 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "About this verbatim edition",
       "Publisher-hosted original PDF",
+      "Three routes through the PDF",
       "Planning and design",
       "Testing and iteration",
       "Distribution and sharing",
       "Patterns and troubleshooting",
+      "What to check against current docs",
       "Source attribution",
     ],
     href: "/guides/anthropics-complete-guide-for-building-skills-for-claude",
     title: "Anthropic’s Complete Guide For Building Skills For Claude [VERBATIM]",
     summary:
-      "Anthropic’s original 33-page guide, presented through the publisher-hosted PDF with clear source attribution and no editorial rewriting.",
+      "Anthropic’s own 33-page PDF on planning, writing, testing and sharing skills, unedited, with page links to the part you need.",
   },
 ];
 
