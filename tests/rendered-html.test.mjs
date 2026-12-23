@@ -74,10 +74,10 @@ test("renders rating methodology as a guide with the complete assessment ledger"
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<h1>Resource library rating methodology<\/h1>/);
+  assert.match(html, /<h1>How this library rates resources<\/h1>/);
   assert.match(html, /class="guide-trust-receipt"/);
   assert.match(html, /October 10, 2026/);
-  assert.match(html, /Understand the five rating criteria/);
+  assert.match(html, /The rating is an editorial judgment/);
   assert.match(html, /href="\/data\/resource-ratings\.json"/);
   assert.doesNotMatch(html, /href="resource-ratings\.json"/);
   for (const id of [

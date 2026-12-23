@@ -38,15 +38,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Rating criteria", "Five equally weighted criteria", "Relevance",
-      "Actionability", "Source traceability", "Verification support",
-      "Boundaries and limitations", "Per-resource assessment ledger",
-      "Editorial usefulness", "Reassess a rating",
+      "Rating methodology",
+      "What the number means",
+      "Five equally weighted criteria",
+      "Relevance",
+      "Actionability",
+      "Source traceability",
+      "Verification support",
+      "Boundaries and limitations",
+      "Per-resource assessment ledger",
+      "How to interpret and change a rating",
     ],
     href: "/guides/resource-ratings",
-    title: "Resource library rating methodology",
+    title: "How this library rates resources",
     summary:
-      "Understand the five usefulness criteria, inspect the evidence behind every resource's score, and learn how ratings are reassessed.",
+      "How each resource earns its score out of five, the evidence behind all 71 ratings, and how a rating gets changed.",
   },
   {
     contentTopics: [
