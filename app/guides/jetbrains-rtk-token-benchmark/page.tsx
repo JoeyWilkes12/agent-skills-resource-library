@@ -23,6 +23,18 @@ export default function JetBrainsRtkTokenBenchmarkPage() {
       eyebrow="Guide · JetBrains benchmark"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/jetbrains-rtk-token-benchmark.svg",
+        alt: "Paper-cut illustration: a wide sheet of text passes by untouched while a thin strip goes through a small green gate, and the receipt beside it grows longer",
+      }}
+      trustReceipt={{
+        sourceClass: "JetBrains benchmark, rtk's reply and six other tests",
+        lastVerified: "December 24, 2026",
+        interactionMode: "Read and plan",
+        effects: "Reading only; the pilot steps run paid model calls on your account",
+        outcome: "Judge whether a compression tool can lower your bill",
+      }}
     />
   );
 }

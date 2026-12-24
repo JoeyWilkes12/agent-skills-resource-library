@@ -1864,6 +1864,7 @@ footer p:first-child {
 
 .guide-hero-actions a {
   display: inline-flex;
+  gap: 0.35em;
   min-height: 44px;
   align-items: center;
   padding: 10px 16px;
@@ -2173,6 +2174,7 @@ footer p:first-child {
 }
 
 .guide-checklist-preview-header h2 {
+  color: var(--ink);
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.6rem, 5vw, 4.6rem);
@@ -2552,6 +2554,21 @@ footer p:first-child {
   padding-left: 21px;
 }
 
+.spectrum-list {
+  list-style: disc;
+}
+
+.spectrum-ordered-list {
+  padding-left: 28px;
+  list-style: decimal;
+}
+
+.spectrum-list > li::marker {
+  color: var(--mint-dark);
+  font-variant-numeric: tabular-nums;
+  font-weight: 760;
+}
+
 .spectrum-list a {
   color: var(--ink);
   font-weight: 760;
@@ -2776,6 +2793,448 @@ footer p:first-child {
   }
 }
 
+/* Guide hero cover art: the illustration shares the hero's navy, so it reads as one panel. */
+.guide-hero-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .prose-guide-hero.guide-hero-with-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    max-width: 1120px;
+  }
+
+  .guide-hero-with-cover h1 {
+    font-size: clamp(2.9rem, 4.6vw, 4.5rem);
+  }
+}
+
+@media (max-width: 899px) {
+  .guide-hero-with-cover {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+
+  .guide-hero-cover {
+    width: min(68%, 260px);
+  }
+}
+
+/* Guide figures and diagrams. Tones always accompany text; color never carries meaning alone. */
+.guide-figure {
+  --figure-surface: var(--white);
+  --figure-text: var(--ink);
+  --figure-muted: #3f4e5c;
+  --figure-neutral: var(--paper);
+  --figure-accent: var(--ink);
+  --figure-on-accent: var(--white);
+  --figure-ready: #dcf3e8;
+  --figure-review: #fbeecf;
+  --figure-stop: #ffe3dd;
+  --mark-neutral: #7d8c9b;
+  --mark-accent: var(--ink);
+  --mark-ready: var(--mint-dark);
+  --mark-review: #a36f12;
+  --mark-stop: #cf412c;
+  container-type: inline-size;
+  margin: 36px 0;
+}
+
+:root[data-theme="dark"] .spectrum-list > li::marker {
+  color: var(--theme-mint-text);
+}
+
+:root[data-theme="dark"] .guide-figure {
+  --figure-surface: var(--theme-surface);
+  --figure-text: var(--theme-text);
+  --figure-muted: var(--theme-muted);
+  --figure-neutral: var(--theme-surface-soft);
+  --figure-accent: #dfeaf0;
+  --figure-on-accent: var(--ink);
+  --figure-ready: #17483f;
+  --figure-review: #4a3a16;
+  --figure-stop: #55281f;
+  --mark-neutral: #8fa1b0;
+  --mark-accent: #dfeaf0;
+  --mark-ready: var(--theme-mint-text);
+  --mark-review: #f2cb71;
+  --mark-stop: #ff9a85;
+}
+
+.guide-figure > .spectrum-image {
+  border: 1px solid var(--line);
+}
+
+.guide-figure figcaption {
+  margin-top: 14px;
+  color: var(--figure-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.guide-figure-source {
+  display: block;
+  margin-top: 4px;
+}
+
+.guide-diagram-surface {
+  padding: clamp(18px, 4cqi, 30px);
+  color: var(--figure-text);
+  background: var(--figure-surface);
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.guide-diagram-surface p,
+.guide-diagram-surface ol,
+.guide-diagram-surface ul {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  list-style: none;
+}
+
+.guide-diagram-surface b {
+  font-weight: 760;
+}
+
+.guide-diagram-surface .guide-diagram-title {
+  max-width: 34em;
+  margin-bottom: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.24rem;
+  line-height: 1.25;
+}
+
+.guide-diagram-node {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 16px;
+  color: var(--figure-text);
+  background: var(--figure-neutral);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.guide-diagram-node.is-accent {
+  color: var(--figure-on-accent);
+  background: var(--figure-accent);
+}
+
+.guide-diagram-node.is-ready { background: var(--figure-ready); border-color: var(--mark-ready); }
+.guide-diagram-node.is-review { background: var(--figure-review); border-color: var(--mark-review); }
+.guide-diagram-node.is-stop { background: var(--figure-stop); border-color: var(--mark-stop); }
+
+.guide-diagram-stat {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.guide-diagram-arrow {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  color: var(--figure-muted);
+}
+
+.guide-diagram-surface .guide-diagram-flow {
+  display: grid;
+  gap: 6px;
+}
+
+.guide-diagram-flow > li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.guide-diagram-flow .guide-diagram-node {
+  width: 100%;
+}
+
+.guide-diagram-flow .guide-diagram-arrow {
+  transform: rotate(90deg);
+}
+
+@container (min-width: 620px) {
+  .guide-diagram-flow:not([data-count="5"], [data-count="6"]) {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .guide-diagram-flow:not([data-count="5"], [data-count="6"]) > li {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .guide-diagram-flow:not([data-count="5"], [data-count="6"]) .guide-diagram-node {
+    align-self: stretch;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .guide-diagram-flow:not([data-count="5"], [data-count="6"]) .guide-diagram-arrow {
+    transform: none;
+  }
+
+  .guide-diagram-flow[data-count="5"] .guide-diagram-node,
+  .guide-diagram-flow[data-count="6"] .guide-diagram-node {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 4px 24px;
+  }
+
+  .guide-diagram-flow[data-count="5"] .guide-diagram-stat,
+  .guide-diagram-flow[data-count="6"] .guide-diagram-stat {
+    grid-column: 1 / -1;
+  }
+}
+
+.guide-diagram-surface .guide-diagram-loop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  color: var(--figure-muted);
+  border-top: 1px dashed var(--line);
+}
+
+.guide-diagram-loop svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.guide-diagram-surface .guide-diagram-decision {
+  display: grid;
+}
+
+.guide-diagram-decision > li {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+
+.guide-diagram-branch {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--figure-muted);
+}
+
+.guide-diagram-branch b {
+  color: var(--figure-text);
+}
+
+.guide-diagram-continue {
+  color: var(--figure-muted);
+  font-size: 0.84rem;
+}
+
+.guide-diagram-continue::after {
+  content: " ↓" / "";
+}
+
+.guide-diagram-decision > .guide-diagram-otherwise {
+  padding-bottom: 0;
+}
+
+.guide-diagram-otherwise .guide-diagram-node {
+  font-weight: 760;
+}
+
+@container (min-width: 560px) {
+  .guide-diagram-decision > li:not(.guide-diagram-otherwise) {
+    grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr);
+    gap: 6px 14px;
+    align-items: center;
+  }
+
+  .guide-diagram-continue {
+    grid-column: 1;
+  }
+}
+
+.guide-diagram-compare {
+  display: grid;
+  gap: 14px;
+}
+
+.guide-diagram-column {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 3px solid var(--mark-neutral);
+}
+
+.guide-diagram-column.is-accent { border-top-color: var(--mark-accent); }
+.guide-diagram-column.is-ready { border-top-color: var(--mark-ready); }
+.guide-diagram-column.is-review { border-top-color: var(--mark-review); }
+.guide-diagram-column.is-stop { border-top-color: var(--mark-stop); }
+
+.guide-diagram-column > b {
+  font-size: 1.04rem;
+}
+
+.guide-diagram-column > span {
+  color: var(--figure-muted);
+}
+
+.guide-diagram-column li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-diagram-column li:last-child {
+  border-bottom: 0;
+}
+
+@container (min-width: 520px) {
+  .guide-diagram-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 28px;
+  }
+}
+
+@container (min-width: 660px) {
+  .guide-diagram-compare[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-diagram-layers ol {
+  display: grid;
+  gap: 4px;
+}
+
+.guide-diagram-surface .guide-diagram-axis {
+  margin: 0;
+  padding: 2px 0 8px;
+  color: var(--figure-muted);
+  font-size: 0.84rem;
+}
+
+.guide-diagram-surface ol + .guide-diagram-axis {
+  padding: 8px 0 0;
+}
+
+@container (min-width: 520px) {
+  .guide-diagram-layers .guide-diagram-node {
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: 4px 24px;
+  }
+}
+
+.guide-diagram-surface .guide-diagram-measure {
+  margin-bottom: 14px;
+  color: var(--figure-muted);
+}
+
+.guide-diagram-bars ul {
+  display: grid;
+  gap: 14px;
+}
+
+.guide-diagram-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.guide-diagram-track {
+  position: relative;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 14px;
+}
+
+.guide-diagram-track::before {
+  position: absolute;
+  inset: -4px auto -4px var(--zero);
+  width: 1px;
+  background: var(--figure-muted);
+  content: "";
+}
+
+.guide-diagram-track > span {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  background: var(--mark-neutral);
+}
+
+.guide-diagram-track > .is-accent, .guide-diagram-share .is-accent { background: var(--mark-accent); }
+.guide-diagram-track > .is-ready, .guide-diagram-share .is-ready { background: var(--mark-ready); }
+.guide-diagram-track > .is-review, .guide-diagram-share .is-review { background: var(--mark-review); }
+.guide-diagram-track > .is-stop, .guide-diagram-share .is-stop { background: var(--mark-stop); }
+
+.guide-diagram-bars b,
+.guide-diagram-share b {
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 560px) {
+  .guide-diagram-bars li {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 8.5rem;
+    align-items: center;
+  }
+
+  .guide-diagram-track {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.guide-diagram-share-bar {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+}
+
+.guide-diagram-share-bar > span,
+.guide-diagram-key {
+  background: var(--mark-neutral);
+}
+
+.guide-diagram-share-bar > span {
+  flex-basis: 0;
+  min-width: 3px;
+}
+
+.guide-diagram-share ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.guide-diagram-share li {
+  display: grid;
+  grid-template-columns: 12px minmax(3.6rem, auto) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.guide-diagram-key {
+  width: 12px;
+  height: 12px;
+}
+
 .prose-guide-reading {
   width: min(100%, 72ch);
   margin-inline: auto;
@@ -2787,6 +3246,13 @@ footer p:first-child {
 .prose-guide-intro {
   padding-bottom: 20px;
   font-size: 1.15rem;
+}
+
+/* Below this width the contents panel sits directly above the introduction. */
+@media (max-width: 1179px) {
+  .prose-guide-intro {
+    padding-top: 36px;
+  }
 }
 
 .prose-guide-section {
@@ -2826,9 +3292,6 @@ footer p:first-child {
 }
 
 .guide-resource-link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.22em;
   color: var(--link-evidence);
   font-weight: 720;
   text-decoration-line: underline;
@@ -2838,10 +3301,17 @@ footer p:first-child {
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
+/* Keeps the arrow on the same line as the last word when a link wraps. */
+.guide-resource-link-end {
+  white-space: nowrap;
+}
+
 .guide-resource-link-icon {
+  display: inline-block;
   width: 0.86em;
   height: 0.86em;
-  flex: 0 0 auto;
+  margin-left: 0.22em;
+  vertical-align: baseline;
   transition: transform 160ms ease;
 }
 
@@ -2872,6 +3342,24 @@ footer p:first-child {
   line-height: 1.55;
 }
 
+:root[data-theme="dark"] .guide-checklist-preview-header h2 {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .prose-guide-section blockquote,
+:root[data-theme="dark"] .prose-guide-intro blockquote {
+  color: var(--theme-text);
+  background: var(--theme-surface-soft);
+}
+
+.prose-guide-section .guide-callout p {
+  margin: 0 0 14px;
+}
+
+.prose-guide-section .guide-callout p:last-child {
+  margin-bottom: 0;
+}
+
 .prose-guide-section .spectrum-list,
 .prose-guide-intro .spectrum-list {
   gap: 10px;
@@ -2890,6 +3378,12 @@ footer p:first-child {
   background: rgba(174, 231, 206, 0.55);
   font-size: 0.9em;
   overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] .prose-guide-section :not(pre) > code,
+:root[data-theme="dark"] .prose-guide-intro :not(pre) > code {
+  color: var(--theme-text);
+  background: var(--theme-surface-soft);
 }
 
 .prose-guide-section .prose-guide-code,

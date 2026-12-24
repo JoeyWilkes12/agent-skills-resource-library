@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
+import { GuideDiagram } from "./guide-diagram";
+import { parseDiagram, type GuideDiagramSpec } from "./guide-diagram-spec";
+import { GuideFigure } from "./guide-figure";
 import { GuideResourceLink } from "./guide-resource-link";
 import { GuideTableViewport } from "./guide-table-viewport";
 
 type GuideBlock =
   | { type: "blockquote"; text: string }
   | { type: "code"; language?: string; text: string }
+  | { type: "diagram"; spec: GuideDiagramSpec }
   | { type: "heading"; id: string; level: 3; text: string }
-  | { type: "image"; alt: string; source: string }
+  | { type: "image"; alt: string; caption?: string; source: string }
   | { type: "list"; items: string[] }
   | { type: "ordered-list"; items: string[]; start: number }
   | { type: "paragraph"; text: string }
@@ -46,11 +50,14 @@ function isTableDivider(line: string) {
   return /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?$/.test(line);
 }
 
+/** Matches a standalone image with an optional quoted caption. */
+const IMAGE_LINE = /^!\[([^\]]*)\]\(([^()"]+?)(?:\s+"([^"]+)")?\)$/;
+
 function isBlockStart(line: string, nextLine?: string) {
   return (
     /^#{1,3}\s+/.test(line) ||
     /^```/.test(line) ||
-    /^!\[[^\]]*\]\([^)]+\)$/.test(line) ||
+    IMAGE_LINE.test(line) ||
     /^-\s+/.test(line) ||
     /^\d+\.\s+/.test(line) ||
     /^>\s?/.test(line) ||
@@ -104,7 +111,7 @@ export function parseMarkdownGuide(source: string): MarkdownGuide {
       continue;
     }
 
-    const codeFenceMatch = line.match(/^```([\w-]*)$/);
+    const codeFenceMatch = line.match(/^```\s*([\w-]*)$/);
     if (codeFenceMatch) {
       const codeLines: string[] = [];
       while (index + 1 < lines.length) {
@@ -115,6 +122,10 @@ export function parseMarkdownGuide(source: string): MarkdownGuide {
         index += 1;
         codeLines.push(lines[index]);
       }
+      if (codeFenceMatch[1] === "diagram") {
+        activeBlocks.push({ type: "diagram", spec: parseDiagram(codeLines.join("\n")) });
+        continue;
+      }
       activeBlocks.push({
         type: "code",
         language: codeFenceMatch[1] || undefined,
@@ -123,11 +134,12 @@ export function parseMarkdownGuide(source: string): MarkdownGuide {
       continue;
     }
 
-    const imageMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    const imageMatch = line.match(IMAGE_LINE);
     if (imageMatch) {
       activeBlocks.push({
         type: "image",
         alt: imageMatch[1],
+        caption: imageMatch[3],
         source: imageMatch[2],
       });
       continue;
@@ -276,8 +288,12 @@ export function GuideBlocks({
       );
     }
 
+    if (block.type === "diagram") {
+      return <GuideDiagram key={`diagram-${index}`} spec={block.spec} />;
+    }
+
     if (block.type === "image") {
-      return (
+      const image = (
         // The guide image is a Markdown-authored static asset, served without an image optimizer.
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -287,6 +303,9 @@ export function GuideBlocks({
           src={publicAssetUrl(block.source, basePath)}
         />
       );
+      return block.caption ? (
+        <GuideFigure caption={block.caption} key={`${block.source}-${index}`}>{image}</GuideFigure>
+      ) : image;
     }
 
     if (block.type === "list") {
