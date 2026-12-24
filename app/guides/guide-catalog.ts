@@ -445,14 +445,17 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "60–90% token claim",
       "Token counter and agent bill",
       "What the paired runs measured",
+      "What rtk's makers say",
+      "Six other tests repeated their runs",
+      "Newer versions can reach more than the shell",
       "Why the tool's own counter disagreed",
       "Test a compression tool before you roll it out",
       "What this test doesn't cover",
     ],
     href: "/guides/jetbrains-rtk-token-benchmark",
-    title: "rtk compresses output, but the bill doesn't shrink",
+    title: "rtk compresses output, but rarely lowers the bill",
     summary:
-      "JetBrains ran a token-saving hook on 86 coding tasks. It reported 96 million tokens saved while the cost of the work went up.",
+      "JetBrains ran a token-saving hook on 86 agent tasks. It reported 96 million tokens saved while the cost went up. Includes rtk's reply and six other tests.",
   },
   {
     contentTopics: [
