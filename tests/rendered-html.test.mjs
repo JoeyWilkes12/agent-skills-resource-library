@@ -105,8 +105,9 @@ test("server-renders the internal when-not-to-use-a-skill guide", async () => {
   assert.match(html, /When not to use a skill/);
   assert.match(html, /Agent-assisted requests/);
   assert.match(html, /Primary documentation is often the safer shortcut/);
-  assert.match(html, /class="spectrum-visual"/);
-  assert.match(html, /src="\/guides\/shai-hulud-worm-ai-software-engineering-risks\.jpg"/);
+  assert.match(html, /<figure class="guide-figure/);
+  const picture = html.search(/<img[^>]+src="\/guides\/shai-hulud-worm-ai-software-engineering-risks\.jpg"/);
+  assert.ok(picture > 0 && picture < html.indexOf('id="six-questions"'), "the worm picture belongs right after the introduction");
   assert.match(html, /alt="Shai-Hulud worm and AI software engineering risks:/);
   assert.match(html, /Skills are not npm packages, but/);
   assert.match(html, /href="https:\/\/content\.govdelivery\.com\/accounts\/USDHSCISA\/bulletins\/3f408db"/);
@@ -346,9 +347,9 @@ test("server-renders the downloadable SkillSpector Review v2 guide", async () =>
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /SkillSpector Review v2: a layered pre-install gate/);
-  assert.match(html, /The skill now records a chain of evidence/);
-  assert.match(html, /OWASP triage widens the prompt-injection lens/);
+  assert.match(html, /Four checks before an agent installs a skill/);
+  assert.match(html, /Edit these lines before you install it/);
+  assert.match(html, /OWASP has dropped the phrase list this skill quotes/);
   assert.match(html, /Independent semantic audit/);
   assert.match(html, /Semantic adjudication/);
   assert.match(html, /Targeted second opinion/);
@@ -392,7 +393,7 @@ test("server-renders the downloadable skills.sh security check guide", async () 
 
   const html = await response.text();
   assert.match(html, /Check a skill(?:<!-- -->)?&#x27;s published security audits/);
-  assert.match(html, /One lookup, three audit trails/);
+  assert.match(html, /Open the reports behind the badges/);
   assert.match(html, /Gen Agent Trust Hub/);
   assert.match(html, /Socket/);
   assert.match(html, /Snyk/);
@@ -473,7 +474,7 @@ test("server-renders the pre-install confidence checklist", async () => {
   assert.match(html, /32(?:<!-- -->)? checks/);
   assert.match(html, /Capture the exact candidate/);
   assert.match(html, /Copy the evidence record/);
-  assert.match(html, /Last reviewed (?:<!-- -->)?August 19, 2026/);
+  assert.match(html, /Last reviewed(?:<!-- -->)? (?:<!-- -->)?December 22, 2026/);
 });
 
 test("server-renders the independent Microsoft SkillOpt snapshot", async () => {
