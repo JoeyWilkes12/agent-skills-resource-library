@@ -16,6 +16,8 @@ MCP, the Model Context Protocol, connects an agent to outside tools and data. Th
 | [MCP, version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) | The messages an agent and a server use to share tools, data and prompts | Consent and access controls. The specification says the protocol can't enforce its own security principles |
 | [Agent Plugins, version 1.1.0](https://agent-plugins.org/specification) | Where each part sits in the package and how an app loads it | Sandboxing and permissions. The rules on package paths don't confine programs the plugin starts |
 
+![An open shipping box, printed with a packing standard, has three filled compartments: Skills, MCP servers and Hooks. Outside it on the table lie three jobs left to your team: a checklist and magnifying glass for reviewing the contents, a padlock for limiting access, and a sandbox with a gear in it for sandboxing what the plugin runs.](/guides/visuals/plugin-box.webp "The Agent Plugins format sets where each part sits and how an app loads it. The three jobs outside the box stay with you.")
+
 Vendors add their own controls on top. In ChatGPT, for example, [installing a plugin](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) doesn't get around the permissions set by the workspace or the outside service. OpenAI also tells customers that its verification badge doesn't replace their own security review.
 
 ## A plugin's safety hook may not run
