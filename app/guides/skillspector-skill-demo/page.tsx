@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideDiagram } from "../guide-diagram";
+import { GuideFigure } from "../guide-figure";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
@@ -123,6 +124,18 @@ export default function SkillSpectorSkillDemo() {
                 <code>scripts/</code>, <code>references/</code> or{" "}
                 <code>assets/</code>.
               </p>
+              <GuideFigure caption="A fuller skill than this one. Only SKILL.md is required, and the three folders are optional.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="An exploded view of one skill folder. The top block of SKILL.md, the name and description, floats highest and is always loaded; the instructions from the same file sit below it and load when the skill is picked; the scripts, references and assets folders lie closed in the skill folder until a step needs them."
+                  className="spectrum-image"
+                  decoding="async"
+                  height={994}
+                  loading="lazy"
+                  src={`${basePath}/guides/visuals/skill-anatomy.webp`}
+                  width={1478}
+                />
+              </GuideFigure>
               <p>
                 The tree shows the folder as Codex expects it once installed. In
                 the copy published on this site, <code>openai.yaml</code> sits
