@@ -345,6 +345,49 @@ export default function MicrosoftSkillOptThirdPartySnapshot() {
                 it records zero model calls, a missing transcript, a malformed score
                 or a timeout.
               </p>
+              <h3>Two later papers, and what they mean for a pilot</h3>
+              <p>
+                These came out after the August review, so its verdict doesn&apos;t
+                draw on them. Neither is by SkillOpt&apos;s authors.
+              </p>
+              <p>
+                <GuideResourceLink href="https://arxiv.org/abs/2612.08318">A December paper from PwC</GuideResourceLink>{" "}
+                gave each optimizer a skill with a wrong rule added on purpose, then
+                scored the repaired skills on 30 held-out tests (two items on each of
+                three tasks, five times over),
+                with GPT-5.5 as the agent. SkillOpt&apos;s skills passed 25, using a
+                shortened setup of one training pass. (Its full recipe, tried on one
+                task, came out the same and took 24.5 minutes a run, not 5.7.) Three more elaborate optimizers passed 16
+                each, and PromptChain, a single-pass rewriter, passed 28. The same
+                agent with no skill passed 29. The authors say strong models can already do most of these tasks,
+                so the result may not hold where a skill is needed. They tested{" "}
+                <GuideResourceLink href="https://github.com/microsoft/SkillOpt/commit/8a4c96a23639eee6ce19de7579ac9006b6dd4a2a">a commit from August 2</GuideResourceLink>,
+                which is newer than release 0.2.0.
+              </p>
+              <p>
+                <GuideResourceLink href="https://arxiv.org/abs/2609.12742">A September paper from JetBrains Research</GuideResourceLink>{" "}
+                ran Claude Code on tasks built from merged pull requests in three
+                Kotlin repositories, starting from an empty skill. SkillOpt raised
+                the average score on held-out tasks by 0.1 percentage points over
+                that start, because a loss on one repository canceled gains on the
+                other two. Another optimizer, GEPA, gained 4.9 points. The authors
+                couldn&apos;t separate either gain from the agent&apos;s normal
+                variation between runs. The three SkillOpt runs cost $264, $401 and
+                $485 in API fees.
+              </p>
+              <p>
+                Before you commit to a pilot, run the agent on your tasks without a
+                skill. If it already passes nearly all of them, SkillOpt has little
+                accuracy to add, so choose work the agent often gets wrong. It may
+                still save time. On two open issues the September authors tried
+                separately, the agent finished in under half the time with
+                SkillOpt&apos;s document, though two issues can&apos;t settle that. Plan the size
+                of the test set too. With 20 to 26 held-out tasks per repository, the
+                September study could have confirmed a gain only if the new skill won
+                four of every five tasks where the two versions differed. Report each
+                repository or task type separately, because an average can hide a
+                loss.
+              </p>
             </section>
 
             <section className="prose-guide-section" id="run-cost">
@@ -488,6 +531,7 @@ export default function MicrosoftSkillOptThirdPartySnapshot() {
                 and documentation and ran a preliminary local static security check.
                 It did not install SkillOpt or reproduce a benchmark. The sources were
                 reopened on December 22, 2026, to update the issue and release status.
+                The two later papers were added on December 24, 2026.
               </p>
               <ul className="spectrum-list">
                 <li>
