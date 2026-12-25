@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import checklist from "../../../content/guides/so-you-found-a-skill-checklist.json";
 import { GuideDiagram } from "../guide-diagram";
+import { GuideFigure } from "../guide-figure";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
@@ -220,6 +221,19 @@ export default function SkillConfidenceChecklist() {
               otherwise: { outcome: `Do the ${checklistItemCount} checks`, tone: "ready" },
             }}
           />
+          <GuideFigure caption="Seven things to look for inside the package. The full checklist below covers each one in detail.">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt="A cardboard parcel with its front corner cut away sits on a round inspection table. Seven numbered tags point to matching publisher cards, a row of files, a script beside a steel hook, a ring of keys, a cable to a globe, a dashed parcel still to arrive, and an update dial."
+              className="spectrum-image"
+              decoding="async"
+              height={1518}
+              loading="lazy"
+              src={`${basePath}/guides/visuals/package-inspection.webp`}
+              style={{ marginInline: "auto", maxWidth: 620 }}
+              width={1228}
+            />
+          </GuideFigure>
         </section>
 
         <section className="prose-guide-section" id="runs-by-itself">
