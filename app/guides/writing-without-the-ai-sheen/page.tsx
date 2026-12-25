@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideDiagram } from "../guide-diagram";
+import { GuideFigure } from "../guide-figure";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
@@ -310,6 +311,19 @@ export default function WritingWithoutTheAiSheenGuide() {
                   </tbody>
                 </table>
               </GuideTableViewport>
+
+              <GuideFigure caption="Three made-up sentences with the kind of notes a review should give. The writer decides what to change.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="A typed page with three sentences underlined by hand in coral and three matching notes in the margin: give a fact, say the second part by itself, and cut the added question. Nothing on the page has been changed, and a clipped strip beside it holds three empty tick boxes, because you decide which marks to accept."
+                  className="spectrum-image"
+                  decoding="async"
+                  height={989}
+                  loading="lazy"
+                  src={`${basePath}/guides/visuals/marked-up-page.webp`}
+                  width={1509}
+                />
+              </GuideFigure>
 
               <h3 id="detector-scores">Don&apos;t edit for a detector score</h3>
               <p>
