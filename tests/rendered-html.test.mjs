@@ -481,7 +481,7 @@ test("server-renders the independent Microsoft SkillOpt snapshot", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /SkillOpt: a developer snapshot/);
+  assert.match(html, /Microsoft SkillOpt: worth a pilot, if you can score the work/);
   assert.match(html, /Pilot-capable, not ready for unattended self-evolution/);
   assert.match(html, /526\.7M/);
   assert.match(html, /independent Resource Library assessment/i);
