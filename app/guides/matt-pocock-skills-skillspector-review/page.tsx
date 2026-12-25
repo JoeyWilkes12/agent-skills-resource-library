@@ -807,6 +807,19 @@ export default function MattPocockSkillsSkillSpectorReview() {
                 agent’s host will supply permissions, isolation, input checks, secret handling and final
                 approval. Three months of upstream work improved many details and left that assumption in place.
               </p>
+              <GuideFigure caption="The whole recommendation on one page, as of December 7, 2026.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="Forty slabs on a shelf form five stacks: 9 Start here, 13 Use with controls, 5 Harden first, 9 Beta and 4 Frozen. A green tray under the first stack names nine skills to start with, and a list below gives three warnings."
+                  className="spectrum-image"
+                  decoding="async"
+                  height={1526}
+                  loading="lazy"
+                  src={`${basePath}/guides/visuals/matt-pocock-40.webp`}
+                  style={{ marginInline: "auto", maxWidth: 620 }}
+                  width={1228}
+                />
+              </GuideFigure>
             </section>
 
             <section className="prose-guide-section" id="main-workflow">
