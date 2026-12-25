@@ -15,6 +15,8 @@ const pinnedSource = `${repositoryUrl}/blob/${commit}`;
 const auditRoot = `${basePath}/data/security-reviews/obra-superpowers/${commit}`;
 const threadUrl = "https://chatgpt.com/share/6a4eb190-86ac-83e8-a559-42ded97f6828";
 const olsonUrl = "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/";
+const massiUrl = "https://frictional.work/posts/superpowers-on-claude-code";
+const krupaUrl = "https://bartlomiejkrupa.dev/articles/does-superpowers-beat-no-plugin/";
 const mapAlt =
   "A four-panel map of the 14 Obra Superpowers skills grouped into Testing, Debugging, Collaboration, and Meta";
 
@@ -23,6 +25,7 @@ const deck =
   "A static scan rated three of Obra's 14 skills high or critical. Read line by line, the alerts leave a short list of things to settle before you install.";
 
 const contents = [
+  { id: "when-to-use", label: "When to turn it on or off" },
   { id: "read-the-findings", label: "What the flagged lines say" },
   { id: "before-you-install", label: "Settle these points before you install" },
   { id: "per-skill-results", label: "Results for all 14 skills" },
@@ -31,6 +34,24 @@ const contents = [
   { id: "limits", label: "What the scan can't show" },
   { id: "sources", label: "Sources and audit files" },
 ];
+
+const whenToUse = [
+  [
+    "The request already says everything that matters, such as a bug with a clear report",
+    "Leave it off, and ask for a regression test",
+    "In Claude Code, Fable 5.2 solved 31 of the 42 issues with or without it. At list prices, the average run cost $19.89 with it and $8.49 without. In Codex, GPT-6.2 Sol solved 54.8% with it and 65.5% without. In Krupa's test, every bug fix was right either way, but Sonnet 5.5 added a regression test in 8 of 8 runs with it and 4 of 8 without.",
+  ],
+  [
+    "You haven't decided how it should work, or there's more than one reasonable way to build it",
+    "Turn it on, and answer its questions",
+    "This is Massi's advice, from using it. In Krupa's test it asked questions before building in 8 of 8 runs, but nobody measured whether the result was better.",
+  ],
+  [
+    "You're running a smaller model",
+    "No clear answer",
+    "GPT-6 Luna solved 27.4% without it and 34.5% with it, but the 95% interval for that change includes zero.",
+  ],
+] as const;
 
 const flaggedLines = [
   ["brainstorming", "Hidden Instructions, HIGH", "<!-- BRANDING -->", "A placeholder. The local server swaps it for the project's logo and version."],
@@ -142,7 +163,10 @@ export default function ObraSuperpowersSkillSpectorReview() {
                 GitHub) for taking a coding agent from a rough idea to a
                 reviewed branch. It installs as a plugin in Claude Code, Codex
                 and other coding agents, and the skills load themselves when a
-                task matches. The version reviewed here had 14 of them.
+                task matches. The version reviewed here had 14 of them. In two
+                small tests it didn&apos;t help strong models with issues that
+                were already fully specified, so start with{" "}
+                <GuideResourceLink href={`${path}#when-to-use`}>when to use it</GuideResourceLink>.
               </p>
               <p>
                 On August 28, 2026 this library ran{" "}
@@ -189,6 +213,59 @@ export default function ObraSuperpowersSkillSpectorReview() {
                 </div>
               </GuideFigure>
             </div>
+
+            <section className="prose-guide-section" id="when-to-use">
+              <h2>When to turn it on or off</h2>
+              <p>
+                Randal Olson{" "}
+                <GuideResourceLink href={olsonUrl}>tested Superpowers in Codex</GuideResourceLink>{" "}
+                on 42 coding issues, with and without the plugin&apos;s workflow.
+                Gianni Massi{" "}
+                <GuideResourceLink href={massiUrl}>repeated the test in Claude Code</GuideResourceLink>.
+                Every issue arrived with its requirements written down, and
+                nobody was there to answer questions or approve a design.
+                Bartłomiej Krupa{" "}
+                <GuideResourceLink href={krupaUrl}>tried 12 small tasks</GuideResourceLink>{" "}
+                in Claude Code, eight times each way, with version 6.4.2. The
+                plugin raised the cost of each by a third on average.
+              </p>
+              <GuideTableViewport ariaLabel="When to use Superpowers" className="guide-table-wrap">
+                <table className="guide-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Your task</th>
+                      <th scope="col">Superpowers</th>
+                      <th scope="col">What supports it</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {whenToUse.map(([task, advice, support]) => (
+                      <tr key={task}>
+                        <td>{task}</td>
+                        <td><strong>{advice}</strong></td>
+                        <td>{support}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </GuideTableViewport>
+              <p>
+                If you turn it on, read the design before the agent writes any
+                code. Massi looked at the three issues his agent solved only
+                without the plugin. In each one, a choice in the written design
+                departed from what the issue asked for. The agent&apos;s own
+                tests followed the design, so they passed.
+              </p>
+              <p>
+                The skills start by themselves, so leaving Superpowers off means
+                disabling the plugin. In Claude Code you do that in the{" "}
+                <GuideResourceLink href="https://code.claude.com/docs/en/discover-plugins#manage-installed-plugins">installed plugins panel</GuideResourceLink>.
+                These are small tests, and Massi ran each issue only once per
+                setup, so use the table as a starting point. There&apos;s more on{" "}
+                <GuideResourceLink href={`${path}#effectiveness`}>how they were run</GuideResourceLink>{" "}
+                further down.
+              </p>
+            </section>
 
             <section className="prose-guide-section" id="read-the-findings">
               <h2>What the flagged lines say</h2>
@@ -383,11 +460,9 @@ export default function ObraSuperpowersSkillSpectorReview() {
             <section className="prose-guide-section" id="effectiveness">
               <h2>In one test, it lowered a strong model&apos;s solve rate</h2>
               <p>
-                Randal Olson, an applied AI engineer at OpenAI,{" "}
-                <GuideResourceLink href={olsonUrl}>tested Superpowers in Codex</GuideResourceLink>{" "}
-                in December 2026. He ran 42 coding issues with and without the
-                workflow on three models. Without it, GPT-6.2 Sol solved the
-                most, then GPT-6.1 Terra, then GPT-6 Luna.
+                Randal Olson, an applied AI engineer at OpenAI, ran the 42 issues on
+                three models in December 2026. Without the workflow, GPT-6.2 Sol
+                solved the most, then GPT-6.1 Terra, then GPT-6 Luna.
               </p>
               <GuideDiagram
                 spec={{
@@ -409,16 +484,17 @@ export default function ObraSuperpowersSkillSpectorReview() {
                 Superpowers and $0.75 without. The test used version 7.0.2 with
                 its approval steps taken out so that it could run unattended,
                 which removes the back-and-forth with a person that{" "}
-                <code>brainstorming</code> is built around.
+                <code>brainstorming</code> is built around. Massi points out that
+                it also removed{" "}
+                <GuideResourceLink href={`${repositoryUrl}/blob/v7.0.2/skills/brainstorming/SKILL.md`}>a shortcut for clear tasks</GuideResourceLink>,
+                so even a simple issue got a written design and a plan.
               </p>
               <p>
-                Olson didn&apos;t test a Claude model. Gianni Massi then{" "}
-                <GuideResourceLink href="https://frictional.work/posts/superpowers-on-claude-code">repeated the test in Claude Code</GuideResourceLink>{" "}
-                with Fable 5.2, running each of the 42 issues once per setup.
-                It solved 31 with the plugin and 31 without. The average run
-                went from 24.6 to 53.3 minutes and from $8.49 to $19.89 at list
-                prices. One run per issue is a small sample, and the result is
-                compatible with anything from 13 points worse to 11 better.
+                Olson didn&apos;t test a Claude model, so Massi ran the same
+                issues with Fable 5.2, once per setup. Of the 31 it solved each
+                way, 28 were the same issues. The average run went from 24.6 to
+                53.3 minutes. With one run per issue, the result is compatible
+                with anything from 13 points worse to 11 better.
               </p>
               <p>
                 The project&apos;s own{" "}

@@ -201,6 +201,7 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "Use AI as an editor",
       "Ask for marks before you ask for edits",
+      "Check the order of the argument",
       "Patterns worth a second look",
       "Four skills, reviewed",
       "Avoid AI Writing",
@@ -208,6 +209,7 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "Humanizer Skill by Aboudjem",
       "Ghostwriter",
       "NVIDIA SkillSpector",
+      "What the September review recorded",
       "Registry audits",
       "Prompt injection and profile loading",
       "AI detector false positives",
@@ -309,6 +311,7 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "Obra Superpowers",
+      "When to turn it on or off",
       "What the flagged lines say",
       "Settle these points before you install",
       "Results for all 14 skills",

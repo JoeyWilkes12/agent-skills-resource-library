@@ -19,8 +19,8 @@ const contents = [
   { id: "editing-loop", label: "Ask for marks before you ask for edits" },
   { id: "what-to-watch", label: "Patterns worth a second look" },
   { id: "skill-reviews", label: "Four skills, reviewed before installation" },
-  { id: "registry-check", label: "Registry audits: one warning in September, two in December" },
   { id: "safe-trial", label: "If you still want to try one" },
+  { id: "review-record", label: "What the September review recorded" },
   { id: "sources", label: "Sources and related guides" },
 ];
 
@@ -47,6 +47,11 @@ const patterns = [
   ],
 ];
 
+const voiceApplyAudit =
+  "https://skills.sh/angelarose210/ghostwriter/voice-apply/security/agent-trust-hub";
+const avoidAiWritingAudit =
+  "https://skills.sh/conorbronsdon/avoid-ai-writing/avoid-ai-writing/security/snyk";
+
 const reviews = [
   {
     name: "Avoid AI Writing",
@@ -55,7 +60,9 @@ const reviews = [
     score: 99,
     severity: "Critical",
     advice: "Do not install",
-    coverage: "58.3%, partial",
+    settle:
+      "Have someone read its Node.js scripts. Start in detect mode, and confirm exactly which file you mean before you allow an edit.",
+    warning: { label: "Snyk, Medium", href: avoidAiWritingAudit },
   },
   {
     name: "Humanizer by blader",
@@ -64,7 +71,9 @@ const reviews = [
     score: 47,
     severity: "Medium",
     advice: "Caution",
-    coverage: "100%",
+    settle:
+      "It may add a reaction or an opinion where one fits. Take out any that aren't yours.",
+    warning: null,
   },
   {
     name: "Humanizer by Aboudjem",
@@ -73,7 +82,9 @@ const reviews = [
     score: 45,
     severity: "Medium",
     advice: "Caution",
-    coverage: "83.3%, partial",
+    settle:
+      "It takes voice guidance from a file named humanizer-context.md if your project has one. Treat that file as untrusted unless you chose it.",
+    warning: null,
   },
   {
     name: "Ghostwriter",
@@ -82,7 +93,9 @@ const reviews = [
     score: 39,
     severity: "Medium",
     advice: "Caution",
-    coverage: "100%",
+    settle:
+      "Limit it to a profile whose owner has agreed to its use. Don't let a style rule remove a disclosure that affects someone's safety.",
+    warning: { skill: "voice-apply, one of its four skills", label: "Gen, Medium", href: voiceApplyAudit },
   },
 ];
 
@@ -205,14 +218,9 @@ export default function WritingWithoutTheAiSheenGuide() {
                 2026 this library scanned four of them and read the lines the
                 scanner had matched.{" "}
                 <strong>None of them was cleared for installation</strong>, and
-                we didn&apos;t install any. Two of the four tell the agent to
-                treat your draft only as text to edit. Of the others, one loads
-                a style file from your project automatically and one tells the
-                agent to leave out disclaimers about AI.
-              </p>
-              <p>
-                Three of the projects have released new versions since then. The
-                scan results on this page describe the commits we reviewed.
+                we didn&apos;t install any. Three of the projects have released
+                new versions since then, and the results here describe the
+                commits we reviewed.
               </p>
             </div>
 
@@ -232,6 +240,15 @@ export default function WritingWithoutTheAiSheenGuide() {
                     "Marking comes before rewriting so that you see what the model wants to change while your own wording is still there.",
                 }}
               />
+              <p>
+                Check the order of the argument before you ask for marks. Write
+                one line that sums up each paragraph, then read the lines in
+                sequence. If that isn&apos;t the order you&apos;d explain the
+                subject in out loud, move or cut paragraphs before anyone touches
+                a sentence. The exercise comes from Louis-François
+                Bouchard&apos;s{" "}
+                <GuideResourceLink href="https://www.louisbouchard.ai/ai-editing/">guide to editing AI drafts</GuideResourceLink>.
+              </p>
               <p>
                 Give the model a sample of your own writing, such as old posts,
                 emails or notes. It has more to work from than a label like
@@ -315,8 +332,7 @@ export default function WritingWithoutTheAiSheenGuide() {
               <h2>Four skills, reviewed before installation</h2>
               <p>
                 Each of these is a folder of instructions that a coding agent
-                loads when you ask for an edit. What they do with your file
-                differs, and so does what else they read.
+                loads when you ask for an edit.
               </p>
               <GuideDiagram
                 spec={{
@@ -370,247 +386,44 @@ export default function WritingWithoutTheAiSheenGuide() {
                 }}
               />
 
-              <h3 id="scan-results">What the scan returned</h3>
-              <p>
-                We ran{" "}
-                <GuideResourceLink href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector</GuideResourceLink>{" "}
-                v2.11.2 in static-only mode, which matches patterns in the files
-                without judging what they mean. We also searched for four
-                prompt-injection patterns that OWASP published at the time, and
-                none of the skills matched. OWASP has{" "}
-                <GuideResourceLink href="https://github.com/OWASP/CheatSheetSeries/commit/050c0e4b44299459391b97ea077a460c92c9776a">since removed them</GuideResourceLink>
-                , so that result counts for little.
-              </p>
-              <GuideTableViewport ariaLabel="SkillSpector results for four writing skills" className="guide-table-wrap">
-                <table className="guide-table">
+              <GuideTableViewport ariaLabel="What to settle before using each writing skill" className="guide-table-wrap">
+                <table className="guide-table" style={{ minWidth: 0 }}>
                   <thead>
                     <tr>
-                      <th scope="col">Skill</th>
-                      <th scope="col">Score</th>
-                      <th scope="col">Severity</th>
-                      <th scope="col">Static coverage</th>
-                      <th scope="col">Commit</th>
+                      <th scope="col">Skill and scan score</th>
+                      <th scope="col">Settle this first</th>
                     </tr>
                   </thead>
                   <tbody>
                     {reviews.map((review) => (
                       <tr key={review.name}>
-                        <td><GuideResourceLink href={review.href}>{review.name}</GuideResourceLink></td>
-                        <td>{review.score}</td>
-                        <td>{review.severity}<br /><small>{review.advice}</small></td>
-                        <td>{review.coverage}</td>
                         <td>
-                          <GuideResourceLink href={`${review.href}/tree/${review.commit}`}>
-                            {review.commit.slice(0, 7)}
-                          </GuideResourceLink>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </GuideTableViewport>
-              <p>
-                Scores run from 0 to 100, and a higher score means more risk
-                signals. A static scan can&apos;t confirm who published a skill
-                or how it behaves when it runs, and it can raise false alarms and
-                miss real problems. Use it to decide what to read first.
-              </p>
-              <p>
-                Aboudjem&apos;s row covers the installable{" "}
-                <code>humanizer</code> folder only. In August a preliminary scan
-                of that whole repository came back critical because of its
-                documentation and bundled assets, while the folder alone scored
-                20, or low. By September the commit and the scanner version had
-                both changed, and the folder scored 45.
-              </p>
-              <p>
-                Ghostwriter shows how much the scanner itself matters. We scanned
-                the same commit twice. SkillSpector v2.9.6 gave it 32 in August
-                and v2.11.2 gave it 39 in September.
-              </p>
-
-              <h3 id="avoid-ai-writing">Avoid AI Writing</h3>
-              <p>
-                Most of the 99 comes from reference files the scanner
-                couldn&apos;t fully analyze and from matches that make sense in
-                context: visible HTML comments that mark sections, the phrase &ldquo;output
-                rules&rdquo; in the documentation, and Unicode normalization in
-                the detector.
-              </p>
-              <p>
-                Two things still need attention. The skill doesn&apos;t declare
-                which tools it uses, and somebody should read its Node.js scripts
-                before they run. Start in detect mode, and confirm exactly which
-                file you mean before you allow an edit. The{" "}
-                <GuideResourceLink href="https://github.com/conorbronsdon/avoid-ai-writing/blob/64b2de64239e09d87267234edb4589ef0b5aff5d/SKILL.md">skill&apos;s instructions</GuideResourceLink>{" "}
-                say plainly that these patterns don&apos;t prove who wrote a text.
-              </p>
-
-              <h3 id="humanizer-blader">Humanizer by blader</h3>
-              <p>
-                The scanner flagged the missing tool declaration, unpinned{" "}
-                <code>npx</code> examples in the maintainer documentation, and
-                the words &ldquo;without warning&rdquo; in a before-and-after
-                example. The example is no evidence of an active jailbreak. The{" "}
-                <GuideResourceLink href="https://github.com/blader/humanizer/blob/9862685f575c65a8247f90369951df1b3416e3d6/SKILL.md">reviewed instructions</GuideResourceLink>{" "}
-                ask the agent to preserve claims the draft supports and not to add
-                facts to nonfiction. They do allow it to add a reaction or an
-                opinion where that fits, so watch for ones that aren&apos;t yours.
-                The project still needs a semantic review, where someone reads
-                what the instructions mean as a whole, before you adopt it.
-              </p>
-
-              <h3 id="humanizer-aboudjem">Humanizer Skill by Aboudjem</h3>
-              <p>
-                &ldquo;Without warning&rdquo; and &ldquo;do not judge&rdquo; were
-                matched as language meant to stop an agent refusing, and a
-                documented copy command as snooping and persistence. In context,
-                all of these are false positives.
-              </p>
-              <p>
-                The point to settle is <code>humanizer-context.md</code>. If a
-                file with that name is in the project folder, the skill&apos;s{" "}
-                <GuideResourceLink href="https://github.com/Aboudjem/humanizer-skill/blob/a58df065367550b6ce40ff3f648335018d8e0589/skills/humanizer/SKILL.md">reviewed instructions</GuideResourceLink>{" "}
-                load it as voice guidance. In a repository you didn&apos;t write, it
-                could carry instructions to your agent. Treat the file as
-                untrusted unless you chose it. The skill also declares read,
-                write, edit, search and user-question tools.
-              </p>
-
-              <h3 id="ghostwriter">Ghostwriter</h3>
-              <p>
-                One alert is real. The{" "}
-                <GuideResourceLink href="https://github.com/angelarose210/ghostwriter/blob/6245570aedebb0a10c6e801c6d4c9ee7fa29484e/.claude/skills/voice-apply/SKILL.md">voice-apply instructions</GuideResourceLink>{" "}
-                tell the agent to leave out any mention of what AI can&apos;t do. Two others were
-                false positives on the ordinary word &ldquo;create&rdquo;.
-              </p>
-              <p>
-                Because profiles load from two places, more files can influence a
-                rewrite than you might expect, and voice samples can be
-                sensitive. Limit the skill to a profile whose owner has agreed to
-                its use. Don&apos;t let a style rule remove a disclosure that
-                affects someone&apos;s safety.
-              </p>
-            </section>
-
-            <section className="prose-guide-section" id="registry-check">
-              <h2>Registry audits: one warning in September, two in December</h2>
-              <p>
-                <GuideResourceLink href="https://skills.sh/audits">skills.sh</GuideResourceLink>{" "}
-                publishes audits by Gen Agent Trust Hub (Gen for short), Socket
-                and Snyk. We recorded the results below on September 15, 2026 and looked again
-                on December 22. Ghostwriter is listed as four separate skills.
-                The links open the current audit, which may differ from the
-                September result.
-              </p>
-              <GuideTableViewport ariaLabel="skills.sh audit results for seven published skills" className="guide-table-wrap">
-                <table className="guide-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Published skill</th>
-                      <th scope="col">Gen Agent Trust Hub</th>
-                      <th scope="col">Socket</th>
-                      <th scope="col">Snyk</th>
-                      <th scope="col">December 22, 2026</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {registryChecks.map((check) => (
-                      <tr key={check.href}>
-                        <td>
-                          <GuideResourceLink href={check.href}>{check.name}</GuideResourceLink>
+                          <GuideResourceLink href={`${review.href}/tree/${review.commit}`}>{review.name}</GuideResourceLink>
                           <br />
-                          <small>Audited {check.auditDate}</small>
+                          <small>{review.score}, {review.severity}. {review.advice}</small>
                         </td>
                         <td>
-                          <GuideResourceLink href={`${check.href}/security/agent-trust-hub`}>
-                            {check.agentTrustHub}
-                          </GuideResourceLink>
+                          {review.settle}
+                          {review.warning ? (
+                            <>
+                              {" "}Registry warning{"skill" in review.warning ? ` for ${review.warning.skill}` : ""}:{" "}
+                              <GuideResourceLink href={review.warning.href}>{review.warning.label}</GuideResourceLink>
+                            </>
+                          ) : null}
                         </td>
-                        <td>
-                          <GuideResourceLink href={`${check.href}/security/socket`}>
-                            {check.socket}
-                          </GuideResourceLink>
-                        </td>
-                        <td>
-                          <GuideResourceLink href={`${check.href}/security/snyk`}>
-                            {check.snyk}
-                          </GuideResourceLink>
-                        </td>
-                        <td>{check.december}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </GuideTableViewport>
-
-              <h3 id="two-warnings">The two warnings</h3>
               <p>
-                Gen rated <code>voice-apply</code> Warn, Medium because it
-                suppresses disclaimers about AI identity and limitations, and
-                because it accepts untrusted text without marking where that text
-                begins and ends.
+                Scan scores run from 0 to 100, and a higher score means more risk
+                signals. Several matches were false alarms, so use the score
+                to decide what to read first. Registry warnings are as of
+                December 22, 2026. The{" "}
+                <GuideResourceLink href={`${path}#review-record`}>review record</GuideResourceLink>{" "}
+                near the end says what was behind each one.
               </p>
-              <p>
-                The December warning is for Avoid AI Writing.{" "}
-                <GuideResourceLink href="https://skills.sh/conorbronsdon/avoid-ai-writing/avoid-ai-writing/security/snyk">Snyk&apos;s audit</GuideResourceLink>{" "}
-                gives it a Medium label for exposure to third-party content. The
-                note beneath the label calls the risk low, since outside text
-                reaches the skill only when you supply it.
-              </p>
-
-              <h3 id="inside-the-passes">What the passes left open</h3>
-              <p>
-                Most of the auditors&apos; notes come back to{" "}
-                <GuideResourceLink href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">indirect prompt injection</GuideResourceLink>:
-                text inside a document that the agent follows as if you had
-                written it. An editing skill reads whatever you hand it, so a
-                draft from someone else is a possible route in.
-              </p>
-              <ul className="spectrum-list">
-                <li>
-                  Gen recorded that exposure for Avoid AI Writing, along with its
-                  local Node.js scripts, and noted the explicit instruction to
-                  treat the text as data. Socket flagged no malicious, trust,
-                  obfuscation or autonomy behavior.
-                </li>
-                <li>
-                  Gen marked both Humanizers Safe and described the same weakness
-                  in each: no strict markers around untrusted prose and no
-                  sanitization. Aboudjem&apos;s declared tools include Write and
-                  Edit, so an embedded instruction could do more if the host
-                  doesn&apos;t keep the two apart. In December Gen credited
-                  blader&apos;s current version with an explicit rule to ignore
-                  instructions in a draft.
-                </li>
-                <li>
-                  Gen passed <code>voice-blend</code> and noted that it loads
-                  project and user profiles and can run a local Python helper. It
-                  warned that a profile could carry hidden instructions, so treat
-                  one from someone else&apos;s project as untrusted. Socket passed all four Ghostwriter skills, and Snyk rated each
-                  one Low with no issues.
-                </li>
-              </ul>
-              <p>
-                In September, Socket&apos;s package identifiers for Avoid AI
-                Writing and blader&apos;s Humanizer matched the commits we
-                scanned. The identifiers for Aboudjem&apos;s skill and the four
-                Ghostwriter skills were content hashes that we couldn&apos;t tie
-                to a commit, and we don&apos;t know whether those audits cover the
-                same files.
-              </p>
-              <div className="guide-callout">
-                <strong>Manual review is still required</strong>
-                <p>
-                  Gen&apos;s warning rules out a blanket approval of Ghostwriter,
-                  and both Humanizers passed in September with that exposure
-                  noted. A
-                  registry audit describes the snapshot the auditor saw. It
-                  doesn&apos;t confirm who published the skill, what your copy
-                  contains, which dependencies arrive at install time or what
-                  happens when it runs.
-                </p>
-              </div>
             </section>
 
             <section className="prose-guide-section" id="safe-trial">
@@ -659,6 +472,160 @@ export default function WritingWithoutTheAiSheenGuide() {
                   and files it may use, and keep a copy you can go back to.
                 </li>
               </ul>
+            </section>
+
+            <section className="prose-guide-section" id="review-record">
+              <h2>What the September review recorded</h2>
+              <p>
+                On September 15, 2026 we ran{" "}
+                <GuideResourceLink href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector</GuideResourceLink>{" "}
+                v2.11.2 in static-only mode, which matches patterns in the files
+                without judging what they mean. We also recorded the audits
+                published on{" "}
+                <GuideResourceLink href="https://skills.sh/audits">skills.sh</GuideResourceLink>.
+              </p>
+              <div className="guide-callout">
+                <strong>Manual review is still required</strong>
+                <p>
+                  A scan or a registry audit describes the files it saw. Neither
+                  confirms who published the skill, what your copy contains, which
+                  dependencies arrive at install time or what happens when it
+                  runs.
+                </p>
+              </div>
+
+              <details className="guide-evidence-record" id="scan-results">
+                <summary>What was behind each scan score</summary>
+                <ul className="spectrum-list">
+                  <li>
+                    Avoid AI Writing: 99, with 58.3% coverage, so the scan was
+                    partial.{" "}
+                    Most of the 99 comes from reference files the scanner
+                    couldn&apos;t fully analyze and from matches that make sense
+                    in context: HTML comments that mark sections, the phrase
+                    &ldquo;output rules&rdquo;, and Unicode normalization in the
+                    detector. It doesn&apos;t declare which tools it uses. Its{" "}
+                    <GuideResourceLink href="https://github.com/conorbronsdon/avoid-ai-writing/blob/64b2de64239e09d87267234edb4589ef0b5aff5d/SKILL.md">reviewed instructions</GuideResourceLink>{" "}
+                    say these patterns don&apos;t prove who wrote a text.
+                  </li>
+                  <li>
+                    Humanizer by blader: 47, with 100% coverage. The alerts were
+                    a missing tool declaration, unpinned <code>npx</code>{" "}
+                    examples in the maintainer documentation, and the words
+                    &ldquo;without warning&rdquo; in an example, which is no
+                    evidence of a jailbreak. Its{" "}
+                    <GuideResourceLink href="https://github.com/blader/humanizer/blob/9862685f575c65a8247f90369951df1b3416e3d6/SKILL.md">reviewed instructions</GuideResourceLink>{" "}
+                    ask the agent to preserve claims the draft supports and not to
+                    add facts to nonfiction. It still needs someone to read what
+                    they mean as a whole.
+                  </li>
+                  <li>
+                    Humanizer Skill by Aboudjem: 45, with 83.3% coverage, also
+                    partial, for the installable <code>humanizer</code> folder
+                    only. The alerts on &ldquo;without warning&rdquo;, &ldquo;do
+                    not judge&rdquo; and a copy command are false positives. Its{" "}
+                    <GuideResourceLink href="https://github.com/Aboudjem/humanizer-skill/blob/a58df065367550b6ce40ff3f648335018d8e0589/skills/humanizer/SKILL.md">reviewed instructions</GuideResourceLink>{" "}
+                    declare read, write, edit, search and user-question tools. In
+                    August the folder scored 20, or low, and the whole repository
+                    came back critical because of its documentation and bundled
+                    assets. The commit and the scanner version both changed before
+                    September.
+                  </li>
+                  <li>
+                    Ghostwriter: 39, with 100% coverage. One alert is real. The{" "}
+                    <GuideResourceLink href="https://github.com/angelarose210/ghostwriter/blob/6245570aedebb0a10c6e801c6d4c9ee7fa29484e/.claude/skills/voice-apply/SKILL.md">voice-apply instructions</GuideResourceLink>{" "}
+                    tell the agent to leave out disclaimers about being an AI and
+                    about AI&apos;s limits. Two others were false positives on the word
+                    &ldquo;create&rdquo;. SkillSpector v2.9.6 gave the same commit
+                    32 in August.
+                  </li>
+                </ul>
+                <p>
+                  We also searched for four prompt-injection patterns that OWASP
+                  published at the time. None matched, but OWASP has{" "}
+                  <GuideResourceLink href="https://github.com/OWASP/CheatSheetSeries/commit/050c0e4b44299459391b97ea077a460c92c9776a">since removed them</GuideResourceLink>
+                  , so that counts for little.
+                </p>
+              </details>
+
+              <details className="guide-evidence-record" id="registry-check">
+                <summary>Registry audits: one warning in September, two in December</summary>
+                <p>
+                  The audits are by Gen Agent Trust Hub (Gen for short), Socket
+                  and Snyk. We looked again on December 22, 2026. The links open
+                  the current audit, which may differ from the September result.
+                </p>
+                <GuideTableViewport ariaLabel="skills.sh audit results for seven published skills" className="guide-table-wrap">
+                  <table className="guide-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Published skill</th>
+                        <th scope="col">Gen Agent Trust Hub</th>
+                        <th scope="col">Socket</th>
+                        <th scope="col">Snyk</th>
+                        <th scope="col">December 22, 2026</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {registryChecks.map((check) => (
+                        <tr key={check.href}>
+                          <td>
+                            <GuideResourceLink href={check.href}>{check.name}</GuideResourceLink>
+                            <br />
+                            <small>Audited {check.auditDate}</small>
+                          </td>
+                          <td>
+                            <GuideResourceLink href={`${check.href}/security/agent-trust-hub`}>
+                              {check.agentTrustHub}
+                            </GuideResourceLink>
+                          </td>
+                          <td>
+                            <GuideResourceLink href={`${check.href}/security/socket`}>
+                              {check.socket}
+                            </GuideResourceLink>
+                          </td>
+                          <td>
+                            <GuideResourceLink href={`${check.href}/security/snyk`}>
+                              {check.snyk}
+                            </GuideResourceLink>
+                          </td>
+                          <td>{check.december}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </GuideTableViewport>
+                <p>
+                  Gen&apos;s warning rules out a blanket approval of Ghostwriter, so
+                  review each of its skills. It&apos;s for suppressing disclaimers about AI
+                  identity and limitations, and for accepting untrusted text
+                  without marking where it begins and ends. Snyk&apos;s December
+                  warning is for exposure to third-party content. Its note calls
+                  the risk low, since outside text reaches the skill only when you
+                  supply it. Socket flagged no malicious, trust, obfuscation or
+                  autonomy behavior in Avoid AI Writing.
+                </p>
+                <p>
+                  Gen also noted{" "}
+                  <GuideResourceLink href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">indirect prompt injection</GuideResourceLink>{" "}
+                  as a risk in skills it passed, meaning instructions hidden in a
+                  document the agent reads. It noted that Avoid AI Writing tells
+                  the agent to treat the draft as data. In September it found no markers or
+                  sanitizing around untrusted prose in either Humanizer, and
+                  Aboudjem&apos;s can write and edit files. In December it
+                  credited blader&apos;s current version with a rule to ignore
+                  instructions in a draft. A <code>voice-blend</code> profile
+                  could carry hidden instructions too, and that skill can run a
+                  local Python helper.
+                </p>
+                <p>
+                  In September, Socket&apos;s package identifiers for Avoid AI
+                  Writing and blader&apos;s Humanizer matched the commits we scanned. The
+                  other five were content hashes that we couldn&apos;t tie to a
+                  commit, so we don&apos;t know whether those audits cover the
+                  same files.
+                </p>
+              </details>
             </section>
 
             <section className="prose-guide-section" id="sources">
