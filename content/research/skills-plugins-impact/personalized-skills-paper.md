@@ -31,6 +31,8 @@ Writing a personalized skill took two passes. Fixed pattern-matching rules pulle
 
 During a replay the agent saw only the developer's original first message. The simulated developer held a summary of everything the real one had asked for, and either requested the most important missing piece or ended the session.
 
+![Lab apparatus: 206 recorded sessions from 13 developers split into a tray of 164 used to write skills and a tray of 42 held-back tasks. The held-back tasks run through four identical glass channels that differ only in the cartridge fitted (no skill, own skill, another developer's skill, or a pooled skill), and one LLM scorer reads all four out of 100.](/guides/visuals/replay-study.webp "The four versions differ only in the skill supplied. A language model played the developer during each replay.")
+
 ## Results in the August and October versions
 
 The paper changed a good deal between [version 2](https://arxiv.org/abs/2608.10319v2) (August 15) and [version 3](https://arxiv.org/abs/2608.10319v3) (October 28). In August, GPT-5.5 did every job, including the scoring. In October's main comparison GPT-5.6 Sol-low writes the skills and does the coding, and Claude Opus 5.5 Max scores the result.
