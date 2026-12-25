@@ -291,6 +291,9 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "UI/UX Pro Max",
+      "What it's good for, and when to use something else",
+      "Anthropic frontend-design",
+      "Impeccable",
       "NVIDIA SkillSpector",
       "Six add-ons, scored from 0 to 83",
       "Shared credential files",

@@ -17,6 +17,7 @@ const description =
   "This design skill for coding agents arrived with six add-ons. One of them searched shared credential files before calling Gemini. In August 2026 we reviewed the bundle and decided not to install it.";
 
 const contents = [
+  { id: "when-to-use", label: "What it's good for, and when to use something else" },
   { id: "static-screen", label: "Six add-ons, scored from 0 to 83" },
   { id: "read-results", label: "The finding that mattered most" },
   { id: "owasp-patterns", label: "A phrase search found nothing" },
@@ -116,6 +117,108 @@ export default function ReviewingUiUxProMaxWithSkillspector() {
                 install command that picks different folders.
               </p>
             </div>
+
+            <section className="prose-guide-section" id="when-to-use">
+              <h2>What it&apos;s good for, and when to use something else</h2>
+              <p>
+                Our review was about safety, and we didn&apos;t test the designs
+                it produces. This section comes from the documentation of three
+                skills and from the project&apos;s issue tracker, read on
+                December 24, 2026.
+              </p>
+              <p>
+                The core skill lets an agent search design data stored on your
+                machine. The{" "}
+                <GuideResourceLink href={`${repository}#features`}>current README</GuideResourceLink>{" "}
+                lists 80 searchable styles, 194 color palettes matched to product
+                types, 74 font pairings, 25 chart types and guidance for 22
+                technology stacks. It suits someone who needs options: a palette
+                for an unfamiliar industry, the right chart, or conventions for a
+                framework they haven&apos;t used.
+              </p>
+              <p>
+                It has been weaker at making the pieces agree.{" "}
+                <GuideResourceLink href={`${repository}/issues/428`}>Issue 428</GuideResourceLink>{" "}
+                showed a search for a dark design returning a dark style, a light
+                palette and a warning against dark mode. That was fixed in July
+                2026. Later reports described{" "}
+                <GuideResourceLink href={`${repository}/issues/613`}>a landing page for a dashboard</GuideResourceLink>{" "}
+                and{" "}
+                <GuideResourceLink href={`${repository}/issues/638`}>a dark theme for light mode</GuideResourceLink>.
+                Both were fixed on December 4, but the npm package was{" "}
+                <GuideResourceLink href={`${repository}/issues/457`}>last published in August</GuideResourceLink>.
+              </p>
+              <p>
+                Two people also posted before-and-after screenshots of pages
+                that got worse (issues{" "}
+                <GuideResourceLink href={`${repository}/issues/263`}>263</GuideResourceLink>{" "}
+                and{" "}
+                <GuideResourceLink href={`${repository}/issues/446`}>446</GuideResourceLink>
+                ), and those are still open. Treat its results as suggestions,
+                and check that the style, the colors and the warnings agree
+                before you build on them.
+              </p>
+              <GuideTableViewport
+                ariaLabel="Which design skill suits which job"
+                className="spectrum-table-wrap"
+              >
+                <table className="spectrum-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" style={{ width: "21%" }}>Your job</th>
+                      <th scope="col" style={{ width: "23%" }}>Skill to consider</th>
+                      <th scope="col">Why, from its documentation</th>
+                      <th scope="col">What this library checked</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>One new page or component</td>
+                      <td><GuideResourceLink href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Anthropic&apos;s frontend-design</GuideResourceLink><br /><small>We have no published scan</small></td>
+                      <td>It&apos;s one file of instructions. The agent plans colors, type and layout, checks the plan against your brief, then builds.</td>
+                      <td>We already used it before the August review, and read its current instructions for this page.</td>
+                    </tr>
+                    <tr>
+                      <td>A product you keep changing</td>
+                      <td><GuideResourceLink href="https://github.com/pbakaus/impeccable">Impeccable</GuideResourceLink><br /><small>We didn&apos;t approve the version we scanned</small></td>
+                      <td>Its README says it&apos;s strongest on interfaces that already exist. It saves product and design decisions to files, and has commands for critique and audit.</td>
+                      <td>We already used Impeccable before the August review. Version 4.5.2 scored 100, critical, in a partial scan in October 2026. The <GuideResourceLink href={`${basePath}/guides/skill-security-over-time`}>October review</GuideResourceLink> says what is unresolved.</td>
+                    </tr>
+                    <tr>
+                      <td>Choosing a style, a chart or a framework&apos;s conventions</td>
+                      <td>UI/UX Pro Max, core folder only<br /><small>We didn&apos;t install the default bundle</small></td>
+                      <td>It&apos;s the searchable catalog described above. Pick one direction from the results before you build.</td>
+                      <td>The six add-ons, scanned in August 2026. This page lists no score for the core.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </GuideTableViewport>
+              <p>
+                The table isn&apos;t a ranking. In{" "}
+                <GuideResourceLink href="https://www.rams.ai/guides/claude-design-skills">a small December test</GuideResourceLink>{" "}
+                by Rams, which makes a design reviewer, six marketing pages made
+                with UI/UX Pro Max averaged 95 out of 100. Impeccable averaged
+                88.5, frontend-design 88.2 and no skill 87.2. Most of the gap came
+                from one low-scoring page in each of the other sets. The score
+                covers code and accessibility, not looks, and no scripts could
+                run, so UI/UX Pro Max&apos;s catalog wasn&apos;t used.
+              </p>
+              <p>
+                Use one of them for direction at a time.{" "}
+                <GuideResourceLink href="https://claudeskills.info/blog/frontend-design-vs-impeccable-vs-ui-ux-pro-max/">Claude Skills Hub&apos;s comparison</GuideResourceLink>,
+                from July 2026, sorts the three in a similar way and advises
+                against running them together, because their advice overlaps.
+              </p>
+              <p>
+                We still recommend against the default bundle. On December 24
+                the three <code>design</code> scripts in the project&apos;s main
+                branch still loaded every key they found in dotenv files in the
+                shared Claude folders, and a{" "}
+                <GuideResourceLink href={`${repository}/pull/511`}>proposed fix</GuideResourceLink>{" "}
+                hadn&apos;t been merged. If the catalog suits your job,{" "}
+                <GuideResourceLink href={`${path}#decision`}>take only the core folder</GuideResourceLink>.
+              </p>
+            </section>
 
             <section className="prose-guide-section" id="static-screen">
               <h2>Six add-ons, scored from 0 to 83</h2>
