@@ -58,6 +58,8 @@ Two skills in inclusionAI's Ling cookbook go further. One rebuilds the picture a
 
 Nothing in that output is a text box or a button. You can move a layer or replace it, but changing a word on it means making a new image.
 
+![A flat poster of a potted plant is pulled apart into four floating sheets, front to back: text, artwork, containers and background. Beside them the poster is rebuilt from working parts, with a keyboard typing the words again because the text layer is still only pixels.](/guides/visuals/layers-to-editable.webp "The rebuilt version is new work. You type the text again and redraw the cards and frames.")
+
 ## Where you can run a layer model
 
 These were the options on December 22, 2026. We checked each route's page and code, and didn't generate anything.
