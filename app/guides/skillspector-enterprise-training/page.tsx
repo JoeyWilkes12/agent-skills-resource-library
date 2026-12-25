@@ -570,6 +570,19 @@ skillspector --version`}</code>
                 <GuideResourceLink href={handout}>Open it full size</GuideResourceLink>{" "}
                 to print it or drop it into a slide deck.
               </p>
+              <GuideFigure caption="A one-page summary for SkillSpector 2.14.0. The handout at the top of the page covers 2.9.2.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="A blueprint pairs a checklist, a model reading files and a team with their review roles. Four score bands highlight critical in coral above a warning to check coverage even if the result says SAFE."
+                  className="spectrum-image"
+                  decoding="async"
+                  height={1143}
+                  loading="lazy"
+                  src={`${basePath}/guides/visuals/scan-handout.webp`}
+                  style={{ marginInline: "auto", maxWidth: 620 }}
+                  width={1020}
+                />
+              </GuideFigure>
             </section>
 
             <section className="prose-guide-section" id="presentation-and-training-sources">
