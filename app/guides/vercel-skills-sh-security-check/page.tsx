@@ -75,7 +75,7 @@ export default function VercelSkillsShSecurityCheckGuide() {
         <GuideTrustReceipt
           receipt={{
             sourceClass: "skills.sh, its audit partners and JFrog research",
-            lastVerified: "December 22, 2026; download dated September 15",
+            lastVerified: "December 22, 2026; download updated December 23",
             interactionMode: "Read, then run a lookup",
             effects: "Our helper requests public pages from skills.sh and installs nothing",
             outcome: "Decide what a set of verdicts lets you do next",
@@ -447,22 +447,25 @@ python3 scripts/check_skills_sh_security.py \\
                 the skill tells the agent to search for an exact match on
                 publisher, repository and skill.
               </p>
-              <p>Two things to know before you run it:</p>
+              <p>Two things to know about the result:</p>
               <ul className="spectrum-list">
                 <li>
-                  Use Python 3.11 or newer. skills.sh now redirects to its{" "}
-                  <code>www</code> address with a type of redirect that{" "}
-                  <GuideResourceLink href="https://docs.python.org/3/library/urllib.request.html">older Python versions</GuideResourceLink>{" "}
-                  don&apos;t follow. On December 22 the helper fetched every
-                  report with Python 3.12, and returned 308 errors with Python
-                  3.9.
+                  An empty <code>finding_count</code> doesn&apos;t mean zero. Gen
+                  never gives a number, and Socket gives one only when it has
+                  alerts. Read the <code>text</code> field for the findings.
                 </li>
                 <li>
-                  Ignore <code>finding_count</code>. It came back empty for all
-                  three providers, including a Snyk report with three issues. The
-                  findings are in the <code>text</code> field.
+                  If <code>listing_found</code> is <code>false</code>, skills.sh
+                  has no such skill. Nobody has audited it there, so treat its
+                  safety as unknown.
                 </li>
               </ul>
+              <p>
+                The helper needs Python 3.9 or newer. If you downloaded it before
+                December 23, 2026, get it again. skills.sh has since changed its
+                address and the wording of its reports. The older copy fails on
+                Python 3.10 and earlier, and misses Snyk&apos;s issue counts.
+              </p>
               <p>The download holds three files:</p>
               <ul className="spectrum-list">
                 <li>
@@ -483,7 +486,7 @@ python3 scripts/check_skills_sh_security.py \\
                 <div>
                   <h3>skills.sh Security Check</h3>
                   <p>
-                    Dated September 15, 2026. Read the files before you add them
+                    Updated December 23, 2026. Read the files before you add them
                     to an agent.
                   </p>
                 </div>
