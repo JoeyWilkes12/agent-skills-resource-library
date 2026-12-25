@@ -45,6 +45,8 @@ P2 marks a configuration, disclosure or reproducibility caveat to deal with befo
 
 The CLI chooses its host in this order: `--host`, `LANGFUSE_BASE_URL`, `LANGFUSE_HOST`, then `https://cloud.langfuse.com`. A file passed with `--env` replaces shell variables only when the names match. Suppose your shell still has `LANGFUSE_BASE_URL` from another project and your env file sets `LANGFUSE_HOST`. The old shell value wins, and your key goes to that address.
 
+![A cabinet with four numbered address slots, fed by a key chute. The key drops past the empty --host slot and is turned into slot 2, LANGFUSE_BASE_URL, which holds an old address card from another project, so it never reaches the right card in slot 3, LANGFUSE_HOST, or the default cloud.langfuse.com in slot 4.](/guides/visuals/langfuse-host.webp "An example with no --host flag. The leftover address in slot 2 matches first, so slot 3 is never used.")
+
 The CLI accepts any self-hosted URL. It doesn't require HTTPS, and it doesn't check that a key belongs to the region or project you had in mind. Set the full HTTPS host yourself and give both variables the same value. Keep secret keys off the command line, where shell history and process lists can expose them.
 
 The CLI reads an env file only when you name one with `--env`. The review found no automatic search for credentials across a project.
