@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "../../site-header";
 import { GuideDiagram } from "../guide-diagram";
+import { GuideFigure } from "../guide-figure";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
@@ -376,8 +377,21 @@ export default function VercelSkillsShSecurityCheckGuide() {
                 older audit as out of date. Socket&apos;s snapshot identifier
                 isn&apos;t a Git commit either, so don&apos;t record it as one. If
                 you can&apos;t show that the audited files are yours, write that
-                down next to the verdict.
+                down next to the verdict. Record the commit and a hash of the copy
+                you plan to install, so you can compare them later.
               </p>
+              <GuideFigure caption="The audit covered one copy on one date. Check that yours is the same.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="Three pages represent the publisher's repository, the dated audit snapshot without a Git commit, and your local copy. Each has three lines with a different final line length, prompting you to compare the files and record your commit and hash."
+                  className="spectrum-image"
+                  decoding="async"
+                  height={845}
+                  loading="lazy"
+                  src={`${basePath}/guides/visuals/three-copies.webp`}
+                  width={1395}
+                />
+              </GuideFigure>
               <p>
                 Verdicts also move. On one listing we recorded in October, two of
                 the three had changed by December. The{" "}
