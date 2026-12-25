@@ -12,6 +12,8 @@ It's tempting to save a successful session and hand it to the agent next time. H
 
 Lessons gained and transcripts lost, yet the two finished about level there, because transcripts are the better record when the agent repeats one kind of task. In the second environment, BabyAI, lessons finished ahead, 55.0% to 46.0%. Moving from a harder task to an easier one did little harm with either. So transcripts are useful for repeating a task and risky when the next one is harder.
 
+![A finished session gives you two things to save, shown pulling on one measuring post at a harder task. Dashed levels mark the scores with an empty memory. The heavy reel holding the full transcript drags its arm down from 80.5% to 71.0%, while the light card of written lessons, held by a balloon, lifts its arm from 65.5% to 72.0%, so the two arms end almost level. The test used ALFWorld household tasks.](/guides/visuals/lessons-or-transcripts.webp "Dashed lines mark the scores with an empty memory. The two methods finished one point apart.")
+
 Kohar and Krishnan [looked at search alone](https://arxiv.org/abs/2511.21730v1): given a new task, can the system find a past procedure that fits? They compared six ways of indexing the same 78 household-task recordings.
 
 ```diagram
