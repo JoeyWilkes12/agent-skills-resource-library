@@ -96,6 +96,8 @@ A resource can score well and still carry unresolved risk, because explaining a 
 Each criterion is worth **0, 0.5 or 1 point**. The rating is the sum, shown to one decimal. Half-points are as fine as this kind of review can support. Missing evidence earns nothing for that criterion, but it doesn't prove that the resource is poor.
 
 ${criteriaTable}
+![Five equal measuring glasses stand on a shelf, one for each criterion: relevance, actionability and source traceability are full, verification support is half full, and boundaries and limits is empty. They pour into one large gauge marked in five units, where the layers stack up to a reading of 3.5 out of 5.](/guides/visuals/rating-build.webp "An example score. Three criteria earn a full point, one earns half and one earns nothing.")
+
 A third-party index can be a good place to find skills and still earn fewer points for traceability or verification than a procedure that links its sources.
 
 ## What this assessment checked
