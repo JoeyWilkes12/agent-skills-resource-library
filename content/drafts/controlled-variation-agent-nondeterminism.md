@@ -108,6 +108,8 @@ The lab traced this to the server. Requests are computed in batches, the batch s
 
 The model is also only one of the places where two runs can part ways.
 
+![Two identical request cards start side by side on parallel tracks and pass five stations: Model, Context, Tools and data, Orchestration and Runtime. At each station something small, such as retrieved passages or retries, nudges one of the tracks, so they drift apart and end at two different answers.](/guides/visuals/two-runs.webp "Five of the six places in the table below. Grading comes after the answers, so it isn't shown.")
+
 | Where | What can differ | What helps |
 | --- | --- | --- |
 | Model | Wording, reasoning, tool choice, arguments | Pin the version and settings, ask for structured output, run repeated trials |
