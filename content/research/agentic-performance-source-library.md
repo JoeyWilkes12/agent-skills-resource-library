@@ -49,6 +49,8 @@ We last checked these sources on August 20. If you cited any of the pages below 
 
 A vendor's documentation is the best evidence of what its product does and weak evidence that the product works well. Start from the claim you're making.
 
+![A library card cabinet with four open drawers, each holding the one kind of claim it can support. What a product does today goes with official documentation; one setup beating another with a paper or published test; what a team should be responsible for with an independent framework; and an opinion or a way to explain it with a named practitioner article.](/guides/visuals/source-for-claim.webp "The short version. The questions below add what each kind of source can't tell you.")
+
 ```diagram
 {
   "kind": "decision",
