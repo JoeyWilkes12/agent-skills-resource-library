@@ -38,6 +38,8 @@ The same loop works for other products.
 4. Use an LLM judge when the rule needs interpretation, such as tone. Test the judge on human labels it hasn't seen. Husain and Shankar's [validation skill](https://github.com/ai-evals-course/evals-skills/blob/80d5f7b0127c7572ed9e9339937adbfd7240ffeb/skills/validate-evaluator/SKILL.md) asks for about 100 labeled traces per failure and a judge that agrees with people on more than 90% of passes and more than 90% of failures. Both must be above 80% before you use it, measured on traces you held back.
 5. Fix the failures that keep coming back, rerun the checks, and add new real cases.
 
+![An isometric workshop. A person at a desk reads a stack of recorded runs and marks one failure, then the marked notes are sorted into three failure trays. The track forks at a sign asking whether code can check it: one branch goes through a measuring gate, the other to a robot judge whose verdicts are compared with human labels. Both branches meet at a repair bench with new cases, and an arrow leads back to the fork.](/guides/visuals/trace-to-check.webp "Only the judge has an extra step, because its verdicts need checking against people's.")
+
 ## Pick a starting skill
 
 Husain and Shankar also publish [nine evals skills](https://github.com/ai-evals-course/evals-skills) that teach a coding agent to work this way. Their [article about the skills](https://hamel.dev/blog/posts/evals-skills/) warns against ready-made metrics and full automation before you've looked at your data. Read the security section below before you install any of them.
