@@ -7,8 +7,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const path = `${basePath}/guides/skills-plugins-impact`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
-  guide.deck?.replace(/\\\n/g, " ") ??
-  "A research synthesis on personalized Skills, task-matched guidance, retrieval, plugin packaging, cost, and security.";
+  guide.deck ??
+  "A review of what studies measured when coding agents used skills, personalized skills, tools and plugins.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -20,9 +20,21 @@ export const metadata: Metadata = {
 export default function SkillsPluginsImpactPage() {
   return (
     <MarkdownGuidePage
-      eyebrow="Guide · Research synthesis"
+      eyebrow="Guide · Research review"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/skills-plugins-impact.svg",
+        alt: "Paper-cut illustration: a balance scale dips under a stack of papers on one side while a single green card rides higher on the other",
+      }}
+      trustReceipt={{
+        sourceClass: "Research papers and specifications, mostly 2026 arXiv papers",
+        lastVerified: "December 22, 2026",
+        interactionMode: "Read and plan",
+        effects: "Reading only; the test steps run paid model calls",
+        outcome: "Decide which skills to add and how to test them",
+      }}
     />
   );
 }

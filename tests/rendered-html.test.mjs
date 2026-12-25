@@ -74,10 +74,10 @@ test("renders rating methodology as a guide with the complete assessment ledger"
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<h1>Resource library rating methodology<\/h1>/);
+  assert.match(html, /<h1>How this library rates resources<\/h1>/);
   assert.match(html, /class="guide-trust-receipt"/);
   assert.match(html, /October 10, 2026/);
-  assert.match(html, /Understand the five rating criteria/);
+  assert.match(html, /The rating is an editorial judgment/);
   assert.match(html, /href="\/data\/resource-ratings\.json"/);
   assert.doesNotMatch(html, /href="resource-ratings\.json"/);
   for (const id of [
@@ -161,11 +161,11 @@ test("server-renders the Skills and plugins research guide with supporting HTML 
   const synthesisResponse = await renderPath("/guides/skills-plugins-impact");
   assert.equal(synthesisResponse.status, 200);
   const synthesisHtml = await synthesisResponse.text();
-  assert.match(synthesisHtml, /<h1>Literature review of Skills Efficacy<\/h1>/);
-  assert.match(synthesisHtml, /Skills can help agents, but personalization and plugin packaging need separate proof/);
-  assert.match(synthesisHtml, /What the August 2026 personalized-Skills study actually found/);
-  assert.match(synthesisHtml, /Personalized Skill/);
-  assert.match(synthesisHtml, /Supporting research materials/);
+  assert.match(synthesisHtml, /<h1>What the research says about agent skills and plugins<\/h1>/);
+  assert.match(synthesisHtml, /Agents left to find their own keep much less of that gain/);
+  assert.match(synthesisHtml, /A personalized skill did no better than a shared one/);
+  assert.match(synthesisHtml, /Personalized skill/);
+  assert.match(synthesisHtml, /Supporting notes and related guides/);
   assert.match(
     synthesisHtml,
     /href="\/guides\/skills-plugins-impact\/personalized-skills-paper"/,
@@ -184,7 +184,7 @@ test("server-renders the Skills and plugins research guide with supporting HTML 
   );
   assert.equal(focalResponse.status, 200);
   const focalHtml = await focalResponse.text();
-  assert.match(focalHtml, /Source note: Do Personalized Skills Help Coding Agents/);
+  assert.match(focalHtml, /Personalized coding skills: results from 13 developers/);
   assert.match(focalHtml, /class="prose-guide-code"/);
   assert.match(focalHtml, /Back to the research synthesis/);
 
@@ -193,7 +193,7 @@ test("server-renders the Skills and plugins research guide with supporting HTML 
   );
   assert.equal(adjacentResponse.status, 200);
   const adjacentHtml = await adjacentResponse.text();
-  assert.match(adjacentHtml, /Adjacent literature: skills, plugins, memory/);
+  assert.match(adjacentHtml, /Fifteen studies on agent skills, memory and tool use/);
   assert.match(adjacentHtml, /data-guide-table-viewport="true"/);
   assert.match(adjacentHtml, /aria-label="Data table beginning with Source"/);
   assert.equal(
@@ -215,7 +215,7 @@ test("server-renders the Skills and plugins research guide with supporting HTML 
     "/guides/skills-plugins-impact/ecosystem-evidence",
   );
   assert.equal(ecosystemResponse.status, 200);
-  assert.match(await ecosystemResponse.text(), /Ecosystem evidence: Skills, plugins, tools/);
+  assert.match(await ecosystemResponse.text(), /What skill, MCP and plugin standards leave to you/);
 });
 
 test("server-renders the enterprise presenter-readiness guide", async () => {

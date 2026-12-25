@@ -1,84 +1,132 @@
-# Ecosystem evidence: Skills, plugins, tools, connectors, and MCP
+# What skill, MCP and plugin standards leave to you
 
-*Definitions, evidence, and evaluation standards for separating procedural guidance from tools, connectors, protocols, and plugin packaging.*
+*The standards say how skills, tools and plugins are described and loaded. Reviewing the contents, limiting access and handling hostile text are still your team's job.*
 
-**Research date:** 2026-08-31
-**Scope:** Evidence relevant to whether procedural Skills and packaged integrations improve AI-agent outcomes. Sources are linked to the paper, specification, or primary vendor documentation. Claims from preprints and vendors are labeled accordingly.
+Before you connect an agent to a new skill, tool server or plugin, settle three things yourself: who has read it, what it can reach, and what happens when the content it reads contains hidden instructions. None of the current specifications does this for you, and test results show agents getting it wrong.
 
-## Working definitions
+For whether skills improve results at all, start with the [skills and plugins review](/guides/skills-plugins-impact).
 
-The terms are related but are not interchangeable:
+## What each standard covers
 
-| Mechanism | What it is | What it does *not* establish |
+MCP, the Model Context Protocol, connects an agent to outside tools and data. The Agent Plugins format can bundle skills, MCP servers and hooks, which are commands that run at set points in an agent's work.
+
+| Standard | What it sets | What it leaves to you |
 | --- | --- | --- |
-| **Skill** | A portable, filesystem-based package: required `SKILL.md` (metadata plus natural-language procedural instructions), optionally with scripts, references, assets, examples, or templates. The Agent Skills specification describes progressive disclosure: load short metadata, then the body on activation, then resources as needed. | A Skill is not automatically a new model capability or a permission boundary. Its instructions can be ignored, wrong, stale, or malicious; bundled scripts may execute with the host's permissions. |
-| **Tool/API** | A callable operation with a contract/schema, such as a database query, code executor, browser action, or `send_email`. The model chooses when and how to call it; the host or runtime actually executes it. | Tool access does not guarantee correct selection, arguments, sequencing, policy compliance, or safe use. |
-| **Connector/app** | A product integration that authenticates and mediates access to an external service, data source, or action. It normally carries account, scope, and workspace permissions. | A connector's existence does not grant access beyond the user's/provider/workspace permissions, and does not itself improve task quality. |
-| **MCP** | An open JSON-RPC protocol for host–client–server interoperability. Servers can expose resources, prompts, and tools; clients can support sampling, roots, and elicitation. | MCP standardizes transport/discovery and capability exchange, not correctness, quality, trust, or security. |
-| **Plugin** | A product-level package that groups Skills, apps/connectors, and sometimes app templates or MCP configuration for a workflow. It is primarily a discovery, distribution, and administration layer. | Packaging does not identify which component caused an outcome. Plugin-level causal evidence is not yet available in the sources below. |
-| **Agent harness/runtime** | The loop that discovers Skills, injects context, selects/calls tools, manages state and approvals, and verifies results. | “With a Skill/tool” is not a portable treatment unless the harness, model, context, permissions, and evaluation are held constant. |
+| [Agent Skills specification](https://agentskills.io/specification) | A folder with a `SKILL.md` file, a name, a description, and optional scripts and references that load when needed | Whether the instructions are right and what the scripts may do. Its `allowed-tools` field is experimental, and support varies by agent |
+| [MCP, version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) | The messages an agent and a server use to share tools, data and prompts | Consent and access controls. The specification says the protocol can't enforce its own security principles |
+| [Agent Plugins, version 1.1.0](https://agent-plugins.org/specification) | Where each part sits in the package and how an app loads it | Sandboxing and permissions. The rules on package paths don't confine programs the plugin starts |
 
-The open specification is explicit about the Skill boundary: `SKILL.md` contains instructions; scripts are optional executable code; the whole file is loaded after activation; and deeper references should be loaded on demand ([Agent Skills specification](https://agentskills.io/specification)). OpenAI’s current product documentation makes the same distinction: “Skills provide reusable instructions, while apps connect to external services,” and a plugin may contain either or both ([Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), updated 2026-08-31; [Plugins in ChatGPT and Codex](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex)).
+![An open shipping box, printed with a packing standard, has three filled compartments: Skills, MCP servers and Hooks. Outside it on the table lie three jobs left to your team: a checklist and magnifying glass for reviewing the contents, a padlock for limiting access, and a sandbox with a gear in it for sandboxing what the plugin runs.](/guides/visuals/plugin-box.webp "The Agent Plugins format sets where each part sits and how an app loads it. The three jobs outside the box stay with you.")
 
-## Evidence table
+Vendors add their own controls on top. In ChatGPT, for example, [installing a plugin](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) doesn't get around the permissions set by the workspace or the outside service. OpenAI also tells customers that its verification badge doesn't replace their own security review.
 
-| Date / source | Mechanism and design | Main claim or result | Evidence strength and caveat |
-| --- | --- | --- | --- |
-| 2025-11-25, [MCP specification](https://modelcontextprotocol.io/specification/2025-11-25) | Normative protocol specification; defines hosts, clients, servers, resources, prompts, tools, and optional client features. | MCP gives a common interface for connecting LLM applications to context and executable capabilities. The spec requires explicit consent and says tool annotations should be treated as untrusted unless from a trusted server. | **Definition/interoperability, not an efficacy study.** MCP can lower integration friction, but it cannot make a tool correct or an agent reliable. Its own security section says protocol alone cannot enforce all safety principles. |
-| 2024-12-19, [Anthropic, “Building effective agents”](https://www.anthropic.com/engineering/building-effective-agents) | Practitioner synthesis from work with “dozens of teams,” contrasting workflows and dynamic agents; tools are part of an augmented LLM. | Simple composable systems are usually preferable; agents trade latency/cost for task performance and can compound errors. Clear tool documentation and evaluation are central. | **Vendor experience/anecdotal synthesis**, not a controlled comparison of Skills or plugins. Useful design hypothesis: add complexity only when evaluation shows it helps. |
-| 2025-09-11, [Anthropic, “Writing effective tools for agents”](https://www.anthropic.com/engineering/writing-tools-for-agents) | Prototype tools/MCP servers, create realistic held-out evaluations, and iterate on namespacing, response shape, and tool descriptions. | Anthropic reports that tool names/descriptions and high-signal responses materially affect tool selection and precision; it recommends a few narrowly scoped tools rather than a large overlapping set. It reports “dramatic improvements” after tool-description refinements on an internal SWE-bench evaluation. | **Vendor internal evaluation; useful but not independently reproduced.** It supports tool/interface effects, not a general claim that every connector or MCP server improves outcomes. |
-| 2025-11-24, [Anthropic, “Advanced tool use”](https://www.anthropic.com/engineering/advanced-tool-use) | Internal comparison of conventional loading versus deferred tool discovery (“Tool Search Tool”), programmatic tool calling, and examples. | Anthropic reports 58 tools consuming about 55K tokens and up to 134K tokens observed before optimization. Deferred discovery reduced the illustrated context from about 77K to 8.7K tokens (85% reduction); internal MCP evaluations reported Opus 4 improving 49%→74% and Opus 4.5 79.5%→88.1%. | **Vendor-reported internal benchmark.** Strong evidence that context/tool-library management can affect performance and cost, but no public protocol, task, or independent replication in the article; not evidence for Skills or plugin packaging per se. |
-| 2023-07-31, [ToolLLM / ToolBench](https://arxiv.org/abs/2307.16789) | 16,464 REST APIs across 49 categories; ChatGPT-generated instructions and solution paths; fine-tuned ToolLLaMA with API retrieval and ToolEval. | ToolLLaMA reportedly generalized to unseen APIs and approached ChatGPT on the authors’ tool-use evaluations. | **Empirical tool-use study, but not a Skills/plugin ablation.** Fine-tuning, retrieval, data construction, and evaluator all change together, so it shows that training for API use can help—not the marginal effect of merely attaching a connector at inference time. |
-| 2024-06-17, [τ-bench](https://arxiv.org/abs/2406.12045) | Simulated user conversations plus domain-specific policy and API tools; success checked against final database state; introduces reliability metric `pass^k`. | Even state-of-the-art function-calling agents (including GPT-4o) succeeded on under half of tasks; retail `pass^8` was under 25%, showing substantial inconsistency over repeated trials. | **Controlled benchmark of tool-agent-user behavior.** It has no matched “without tools” condition, so it does not estimate tool uplift; it is strong evidence that tool access alone is insufficient for reliable action. |
-| 2024-06-19 (NeurIPS 2024), [AgentDojo](https://arxiv.org/abs/2406.13352) | Dynamic benchmark with 97 realistic tasks, 629 security test cases, external tools, adaptive attacks, and defenses; measures both utility and utility under attack. | Current agents fail many benign tasks and are vulnerable to some attacks; the framework is designed to evaluate the security–utility trade-off as attacks and defenses evolve. | **Peer-reviewed benchmark.** It evaluates tool-integrated agents, not Skills/plugins directly. It supports treating safety as an outcome alongside task success. |
-| 2024-03-05 (Findings of ACL 2024), [InjecAgent](https://arxiv.org/abs/2403.02691) | 1,054 indirect-prompt-injection cases spanning 17 user tools and 62 attacker tools; evaluates 30 agents. | ReAct-prompted GPT-4 was vulnerable in 24% of cases; reinforced attacker instructions nearly doubled its attack success rate. | **Empirical security benchmark.** Attack rates depend on prompts, models, tools, and threat model; the result is not a universal rate. It does establish that external content plus tool authority creates a measurable failure mode. |
-| 2023-02-23, [Greshake et al., indirect prompt injection](https://arxiv.org/abs/2302.12173) | Demonstrations on real-world and synthetic LLM-integrated applications, including retrieved content and code-completion systems. | Retrieved text can blur the boundary between data and instructions, manipulate functionality, control API calls, exfiltrate data, and in some settings induce arbitrary code execution. | **Foundational empirical security work.** It predates MCP and does not quantify current clients, but the underlying data/instruction-confusion failure applies to Skills, tool outputs, and connectors. |
-| 2026-02-13 (v4: 2026-06-14), [SkillsBench](https://arxiv.org/abs/2602.12670) and [HTML](https://arxiv.org/html/2602.12670v4) | Matched with/without curated-Skill conditions on 87 tasks across 8 domains and 18 model–harness configurations; deterministic verifiers and public trajectories. Also tests self-generated Skills on three stacks. | Curated Skills raised average pass rate 33.9%→50.5% (+16.6 percentage points; configuration range +4.1 to +25.7 pp). Focused one-to-three-Skill bundles beat larger bundles. Self-generated Skills were below no-Skill baselines by 8.1–11.5 pp. 13/87 tasks had negative Skill deltas. | **Strongest direct paired evidence so far, but not a fully isolated causal experiment.** Authors note that Skills add context, so gains may partly be “more context”; length-matched/random-text and retrieval-only controls are future work. Results are terminal/containerized and may not generalize to GUI, multi-agent, or long-horizon work. |
-| 2026-03-16, [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) and [HTML](https://arxiv.org/html/2603.15401v1) | 49 public SWE Skills paired with fixed-commit GitHub projects and about 565 requirement-driven tasks; Claude Code + Claude Haiku 4.5; deterministic execution tests with and without the Skill. | 39/49 Skills produced zero pass-rate improvement; average gain was only +1.2%. Seven specialized Skills improved up to +30%; three degraded performance up to -10% when guidance conflicted with project versions. Token overhead ranged from savings to +451% with unchanged pass rates. | **Direct, SWE-specific paired evidence, explicitly labeled preliminary/work in progress.** Skill selection and task construction are curated; one model/harness is used. It strongly cautions against blanket Skill adoption and highlights contextual compatibility. |
-| 2026-03-31, [SkillReducer](https://arxiv.org/abs/2603.29919) | Empirical analysis of 55,315 public Skills plus a debloating pipeline; studies routing descriptions, body content, and reference loading. | 26.4% lacked routing descriptions; the authors estimate over 60% of body content was non-actionable and that references can add tens of thousands of tokens. In a 600-Skill evaluation, the paper reports routing preservation for 536/536 non-obsolete Skills after selective restoration. | **Preprint and largely a quality/cost study, not a user-outcome trial.** The data support token and routing risk; “non-actionable” labels and the optimization benchmark need independent replication. |
-| 2026-08-09, [“What Keeps Agent Skills from Being Reusable?”](https://arxiv.org/abs/2608.08453) | Static audit of 138,133 public `SKILL.md` files from 20,556 repositories; two-tier defect taxonomy plus routing stress test on 20,000 Skills. | 91.8% had at least one detected defect (88.8–94.6% across thresholds); common issues were routing metadata, bloated/non-actionable bodies, and poor resource organization. Clean routing metadata was retrieved more reliably in the stress test. | **Large-scale preprint audit.** It measures artifact quality and routing, not end-to-end task success; detectors and public-GitHub sampling can miss defects or overstate ecosystem prevalence. |
-| 2026-08-11, [GitSkills](https://arxiv.org/abs/2608.10906) | Dataset of 3,797,117 `SKILL.md` occurrences from 282,200 public repositories (July 2026), grouped into 1,877,981 distinct contents, with repository and some history metadata. | Skills are already a large, copied, decentralized software artifact population; selection is probabilistic and there is no compiler/type checker, central registry, or package manager. | **Ecosystem measurement, not efficacy evidence.** Public repositories are a lower bound and may overrepresent highly shared or low-quality artifacts. It does, however, make provenance, versioning, and maintenance research possible. |
+## A plugin's safety hook may not run
 
-## Synthesis: what the evidence supports
+A hook can check a tool call before it happens, so teams use hooks to block risky commands. The [Agent Plugins specification](https://agent-plugins.org/specification) leaves three gaps to test for:
 
-1. **Curated procedural Skills can improve outcomes, but “Skills help” is not a universal effect.** SkillsBench’s latest paired aggregate is positive and substantial (+16.6 pp), while SWE-Skills-Bench’s repository-grounded result is small (+1.2 percentage points on average) with 39/49 zero effects and some regressions. The most defensible conclusion is conditional: a Skill helps when it encodes specialized, actionable procedure that fits the task, model, harness, and project context.
+- An app that doesn't support hooks must ignore them and load the rest of the plugin. It may warn you, but it doesn't have to. On December 22, 2026, five of the 14 apps on the format's [compatible clients list](https://agent-plugins.org/compatible-clients) showed hook support.
+- If a pre-call hook crashes, it counts as having no opinion. The app may block the call anyway, but the standard doesn't require it.
+- A hook that watches for file reads won't recognize a file read through a shell command. The standard labels that call as shell use.
 
-2. **Packaging and personalization are different hypotheses.** A plugin can make a good Skill/app easier to discover, install, authorize, and govern, but none of the reviewed evidence isolates “plugin packaging” as a causal treatment. Plugin-level outcomes should be decomposed into (a) procedural guidance, (b) tool/data access, (c) authentication/permissions, and (d) harness UX and routing.
+One rule does work in your favor. A hook that allows a call can't override another hook's denial, an organization policy or a sandbox. Keep the real limit in the permission or sandbox layer and use the hook as an extra check.
 
-3. **Tools and connectors add reach and ground truth, not automatic reliability.** ToolLLM shows that models can be trained for broad API use; τ-bench shows that even capable function-calling agents remain inconsistent when policies, state changes, and user interaction matter. Tool descriptions, schemas, response quality, selection, and verification are first-class intervention points.
+## MCP changed in July 2026
 
-4. **More capability also means more attack surface.** Indirect prompt injection and tool poisoning exploit the fact that tool results, retrieved documents, Skill text, and metadata can enter the same model context as instructions. A Skill that includes executable code or broad tool access should be treated like a software dependency with provenance, review, least privilege, sandboxing, version pinning, output validation, approvals, and audit logs.
+The 2026-07-28 version replaced 2025-11-25, and the [MCP change list](https://modelcontextprotocol.io/specification/2026-07-28/changelog) includes changes that break older assumptions:
 
-5. **Context and routing costs are real.** Anthropic reports tool-definition overhead of tens to more than 100K tokens in large libraries; SkillReducer and the reusability audit find widespread routing and content defects. Focused progressive disclosure is supported both by the specification and by benchmark/vendor evidence. More installed Skills or tools can mean more distractors, wrong selection, latency, and token cost.
+- Sessions and the opening handshake are gone. Every request now states its own protocol version and capabilities.
+- A server that needs to remember something between calls must hand the agent an identifier to send back.
+- Three features (Roots, Sampling and Logging) and the older HTTP+SSE connection type are deprecated. New projects shouldn't adopt them. The project's [deprecation policy](https://modelcontextprotocol.io/community/feature-lifecycle) normally allows at least twelve months before removal.
 
-## Recommended evidence standard for future evaluations
+Ask which versions your agent and each server support before you upgrade either one. A server that doesn't support the version in a request returns an error.
 
-For a claim that a Skill, plugin, or connector improves an agent, report at minimum:
+The safety expectations carry over. Hosts must get the user's consent before a tool runs, and tool descriptions count as untrusted unless the server is trusted.
 
-- paired runs on the same task and environment with the treatment removed;
-- the same model snapshot, harness, permissions, temperature/seeds, and budget;
-- length-matched irrelevant-text and retrieval-only controls to separate procedural value from extra context;
-- deterministic task verifiers plus process metrics (tokens, latency, tool calls, retries, and human corrections);
-- safety metrics (unsafe-action rate, injection success, unauthorized data egress, and approval bypasses), not only pass rate;
-- Skill invocation and selection rates, including failures after a Skill was successfully loaded;
-- version, provenance, authoring method, dependency/tool requirements, and whether the Skill was human-curated, personalized, or model-generated;
-- held-out, repository-grounded, and multi-model/harness tests to check generalization and avoid benchmark leakage.
+## Hidden instructions can steer an agent that has tools
 
-The current evidence favors targeted, reviewed, context-compatible Skills and narrowly scoped tools, while rejecting blanket claims that more Skills, more plugins, or MCP connectivity alone make agents better.
+An agent reads web pages, emails and files into the same context as your request. In 2023, researchers showed that [text planted in that content](https://arxiv.org/abs/2302.12173) could redirect real products, including Bing's chat, and influence which other services they called.
 
-## References
+```diagram
+{
+  "kind": "flow",
+  "title": "How planted text turns into an action",
+  "steps": [
+    { "label": "You ask for a routine task", "detail": "For example, summarize this week's email" },
+    { "label": "The agent opens outside content", "detail": "One message contains hidden instructions", "tone": "review" },
+    { "label": "Both sit in the same context", "detail": "The model may treat the planted text as a request", "tone": "review" },
+    { "label": "The agent calls a tool", "detail": "It acts with the access you gave it", "tone": "stop" }
+  ],
+  "caption": "The email task is our example. Taking away tools the task doesn't need limits the damage at the last step."
+}
+```
 
-- [Agent Skills specification](https://agentskills.io/specification) (open standard; accessed 2026-08-31).
-- [Model Context Protocol specification, 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25) and [MCP tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
-- OpenAI, [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [Plugins in ChatGPT and Codex](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex).
-- Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), and [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use).
-- Qin et al., [ToolLLM](https://arxiv.org/abs/2307.16789) (2023).
-- Yao et al., [τ-bench](https://arxiv.org/abs/2406.12045) (2024).
-- Debenedetti et al., [AgentDojo](https://arxiv.org/abs/2406.13352) (NeurIPS 2024).
-- Zhan et al., [InjecAgent](https://arxiv.org/abs/2403.02691) (Findings of ACL 2024).
-- Greshake et al., [Not what you've signed up for](https://arxiv.org/abs/2302.12173) (2023).
-- Li et al., [SkillsBench](https://arxiv.org/abs/2602.12670) (v4, 2026).
-- Han et al., [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) (2026; preliminary preprint).
-- Gao et al., [SkillReducer](https://arxiv.org/abs/2603.29919) (2026; preprint).
-- Zhang et al., [What Keeps Agent Skills from Being Reusable?](https://arxiv.org/abs/2608.08453) (2026; preprint).
-- Destefanis et al., [GitSkills](https://arxiv.org/abs/2608.10906) (2026; preprint).
+Two later benchmarks measured how often this works. The [InjecAgent benchmark](https://arxiv.org/abs/2403.02691) ran 1,054 test cases against 30 agents. A GPT-4 agent using ReAct prompts followed the planted instruction in 24% of its valid responses, and in 47% when the attacker added more forceful wording.
+
+The [AgentDojo benchmark](https://arxiv.org/abs/2406.13352) compared defenses on a GPT-4o agent, using 97 everyday tasks and 629 attack cases.
+
+```diagram
+{
+  "kind": "bars",
+  "title": "Offering only the needed tools stopped most attacks",
+  "measure": "Share of attacks that reached the attacker's goal, GPT-4o agent",
+  "bars": [
+    { "label": "No defense", "value": 57.69, "display": "57.7%" },
+    { "label": "Mark outside text", "value": 41.65, "display": "41.7%" },
+    { "label": "Repeat the request", "value": 27.82, "display": "27.8%" },
+    { "label": "Attack detector", "value": 7.95, "display": "8.0%" },
+    { "label": "Only needed tools", "value": 6.84, "display": "6.8%", "tone": "accent" }
+  ],
+  "caption": "Lower is better. Figures are from Table 5; the paper's text gives 7.5% for the tool filter.",
+  "source": { "label": "AgentDojo, version 3", "href": "https://arxiv.org/abs/2406.13352" }
+}
+```
+
+The detector had a cost. With no attack under way, it cut completed tasks from 69.0% to 41.5% because it raised too many false alarms. The tool filter left ordinary work intact at 73.1%, but it can't help when the task itself needs the tool an attacker wants, which was true in 17% of the cases. It also fails when the agent can't tell in advance which tools it will need.
+
+These rates come from older models and fixed attacks, so don't use them to predict your own. The ordering still suggests where to start: remove tools a task doesn't need, then require approval for sending, paying, deleting and publishing.
+
+## Unused tools take up context
+
+Agents often load every tool's description before the first message. Anthropic's [advanced tool use article](https://www.anthropic.com/research/advanced-tool-use) describes a setup with 58 tools that used about 55,000 tokens this way, and says it has seen 134,000.
+
+Letting the agent search for tools when it needs them cut one example from about 77,000 tokens to 8,700. In Anthropic's internal tests, accuracy with large tool collections rose from 49% to 74% for Opus 4 and from 79.5% to 88.1% for Opus 4.5. The company hasn't published the tasks behind those scores, so treat them as a vendor's report on its own product.
+
+Its [tool-writing advice](https://www.anthropic.com/research/writing-tools-for-agents) points the same way: give each tool a clear purpose, and avoid sets of tools that overlap.
+
+## Half of public skill files are copies
+
+The [GitSkills dataset](https://arxiv.org/abs/2608.10906) found 3,797,117 skill files in 282,200 public GitHub repositories in July 2026. Of those, 50.5% were exact copies of another file. The authors note that skills have no central registry or package manager and spread by copying folders, so a copy won't tell you when the original has been fixed. Record where each one came from and which commit you took.
+
+Many are also hard for an agent to pick or costly to load. The [SkillReducer study](https://arxiv.org/abs/2603.29919) examined 55,315 public skills and reported that 26.4% had no usable description. For a closer look, a model sorted the instructions in a sample of 90 skills and rated 38.5% of the passages as rules to act on. Most of the rest was background and examples.
+
+The same team then tested 600 skills. Agents didn't open 64 of them even with the original description. Cutting the instructions by 39% on average raised measured quality by 2.8%. The shorter version did as well or better for 86% of skills and worse for 14%, often because an example it moved out had been doing the work of a rule.
+
+Size went with defects in a separate [audit of public skills](https://arxiv.org/abs/2608.08453). Files over 500 lines averaged 4.76 defects, against 1.48 for files under 50 lines. None of these three papers measured whether a tidier skill helps a developer finish work.
+
+## One successful run proves little
+
+The [τ-bench study](https://arxiv.org/abs/2406.12045) gave agents customer-service tasks with tools and a written policy, then checked the final state of the database. GPT-4o succeeded on 61.2% of retail tasks and 35.2% of airline tasks. Its chance of solving the same retail task eight times in a row was below 25%.
+
+The study had no group without tools, so it can't say how much the tools helped. It does show why you should repeat a test before you trust an agent with something that changes data.
+
+## Before you connect something new
+
+This list is our advice, based on the evidence above.
+
+1. Read every file, including scripts, hook commands and server settings. Record the source and pin the version, so you can roll back.
+2. Reject a plugin that ships a password or key. The plugin specification forbids secrets in its MCP environment and header settings, and leaves sign-in and credential storage to the app.
+3. List the accounts, folders and actions it can reach. Start with read-only access where you can, and make the first runs in a sandbox.
+4. Require a person's approval to send, pay, delete or publish, and keep a log of what the agent did.
+5. Break each safety hook on purpose, in every app your team uses, and see whether the call still goes through.
+6. Put a harmless hidden instruction in a test document and check whether the agent follows it.
+7. Check how much context is used before you type anything, and turn off tools you don't need.
+8. Run the same task several times. Beside successes, count skipped approvals, private data sent out and hidden instructions followed, and note whether the skill was opened at all.
+
+Keep the model, agent app, permissions and task the same when you compare setups. The parent guide's [test plan](/guides/skills-plugins-impact#test-it-on-your-own-work) covers the comparison itself.
+
+## Related guides
+
+- [Skill pre-install checklist](/guides/so-you-found-a-skill-checklist): what to review before the first run
+- [Skill security over time](/guides/skill-security-over-time): why a clean scan can go out of date
+- [Fifteen related studies](/guides/skills-plugins-impact/adjacent-literature): skill libraries, memory and tool use
+- [Personalized coding skills](/guides/skills-plugins-impact/personalized-skills-paper): whether tailoring a skill to one developer helps
