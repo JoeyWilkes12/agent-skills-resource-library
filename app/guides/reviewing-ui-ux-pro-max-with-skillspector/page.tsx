@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideDiagram } from "../guide-diagram";
+import { GuideFigure } from "../guide-figure";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
 import { GuideReadingLayout } from "../guide-reading-layout";
 import { GuideResourceLink } from "../guide-resource-link";
@@ -289,6 +290,18 @@ export default function ReviewingUiUxProMaxWithSkillspector() {
                 didn&apos;t need to, and it did so right beside calls to an outside
                 service. We wouldn&apos;t accept that combination without changes.
               </p>
+              <GuideFigure caption="What the three scripts in the design skill did. We found no sign that unrelated keys were sent.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="A cut-paper floor plan traces three scripts searching project .env files and shared Claude folders before starting a Gemini client. Other tools' keys remain in a drawer, with no evidence they were sent."
+                  className="spectrum-image"
+                  decoding="async"
+                  height={833}
+                  loading="lazy"
+                  src={`${basePath}/guides/visuals/credential-reach.webp`}
+                  width={1411}
+                />
+              </GuideFigure>
               <GuideDiagram
                 spec={{
                   kind: "compare",
