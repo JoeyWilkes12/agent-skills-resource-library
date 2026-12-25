@@ -452,12 +452,12 @@ test("server-renders the writing authenticity guide and review disclosures", asy
   const html = await response.text();
   assert.match(html, /Writing without the AI sheen/);
   assert.match(html, /Four skills, reviewed before installation/);
-  assert.match(html, /Avoid AI Writing(?:<!-- -->)?\s*:\s*static evidence and human read/);
+  assert.match(html, /Most of the 99 comes from reference files the scanner/);
   assert.match(html, /Humanizer Skill by Aboudjem/);
-  assert.match(html, /skills\.sh registry check: one warning, the rest pass/);
+  assert.match(html, /Registry audits: one warning in September, two in December/);
   assert.match(html, /https:\/\/skills\.sh\/angelarose210\/ghostwriter\/voice-apply\/security\/agent-trust-hub/);
-  assert.match(html, /Conservative result: manual review is still required/);
-  assert.match(html, /None installed/);
+  assert.match(html, /Manual review is still required/);
+  assert.match(html, /None of them was cleared for installation/);
 });
 
 test("server-renders the pre-install confidence checklist", async () => {
@@ -520,5 +520,16 @@ test("every guide cover exists, has useful alt text, and leaves no diagram uncap
     for (const diagram of diagrams) {
       assert.match(diagram, /<figcaption>[\s\S]*\S[\s\S]*<\/figcaption>/, `${file.pathname} has a diagram without a caption`);
     }
+  }
+});
+
+test("shows the Superpowers skill map right after the introduction, in both themes", async () => {
+  const response = await renderPath("/guides/obra-superpowers-skillspector-review");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  for (const theme of ["light", "dark"]) {
+    const map = html.search(new RegExp(`<img[^>]+src="/images/obra-superpowers-skills-overview-${theme}\\.jpg"`));
+    assert.ok(map > 0 && map < html.indexOf('id="read-the-findings"'), `the ${theme} map belongs near the top`);
   }
 });
