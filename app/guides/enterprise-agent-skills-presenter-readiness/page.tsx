@@ -8,7 +8,7 @@ const path = `${basePath}/guides/enterprise-agent-skills-presenter-readiness`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
   guide.deck ??
-  "A presenter-facing question bank for a clear, credible enterprise introduction to agent skills.";
+  "The questions a mixed enterprise audience asks about agent skills, with short answers and the product details to recheck before you present.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -23,6 +23,18 @@ export default function EnterpriseAgentSkillsPresenterReadinessPage() {
       eyebrow="Guide · Enterprise training"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/enterprise-agent-skills-presenter-readiness.svg",
+        alt: "Paper-cut illustration: three fanned cue cards, one marked with a coral dot, rest on a slanted lectern with a microphone, and one empty chair faces it",
+      }}
+      trustReceipt={{
+        sourceClass: "Official product docs, one paper and this library's advice",
+        lastVerified: "December 22, 2026",
+        interactionMode: "Read and plan",
+        effects: "Reading only",
+        outcome: "Answer hard questions and know which to hand to someone else",
+      }}
     />
   );
 }

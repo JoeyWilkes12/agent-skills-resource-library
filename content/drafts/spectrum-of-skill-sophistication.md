@@ -1,125 +1,139 @@
 ---
-title: Spectrum of skill sophistication
-type: Guide
-status: Second draft for local review
+title: How much rigor a skill needs
+type: Guide concept
+family: concept
+last_verified: 2026-12-22
 ---
 
-# Spectrum of skill sophistication
+# How much rigor a skill needs
 
-![Illustration of agentic AI skill development as a tightrope: a fast first draft on one side, production-grade reliability on the other, with discovery, prompt, model, runtime, and language variability under the rope.](../../public/guides/spectrum-of-skill-sophistication.jpeg)
+*A skill you check yourself can stay a quick draft. Once other people rely on it, or it acts on live systems, it needs tests, records and an owner.*
 
-*A spectrum of speed, variability, rigor, and operational maturity.*
+Someone in operations writes a skill that turns messy meeting notes into a client follow-up. It works on the first few examples, and nobody has to start from a blank page any more. If the author reads every draft before it goes out, that may be all the engineering it needs.
 
-Someone on an operations team writes a small AI skill to turn messy meeting notes into a client follow-up. It works on the first few examples. The notes are clearer, the team saves time, and a task that used to begin with a blank page now has a useful first draft.
+Then a colleague words the request differently. Someone connects the calendar and the CRM. The model is updated, and a manager asks whether the skill can handle every customer summary. The file is the same, but people now expect much more of it, and a few good examples can't tell you whether it will hold up.
 
-That is a meaningful win. It shows that the team's knowledge can be turned into a repeatable starting point.
+The picture draws this spectrum of skill sophistication as a tightrope. The walker balances speed against rigor, and the seven warning signs mark what can go wrong on the way across.
 
-Then the work changes. A colleague uses different words. The notes come from a different kind of meeting. The agent has access to a calendar, a CRM, or an internal knowledge base. A model is updated. The workflow starts carrying context from an earlier task. Someone asks whether it can be used for every customer-facing summary.
-
-The question is no longer only, “Can we make this skill?” It becomes, “What would help us trust it with this work?”
-
-This is where computer science and data science matter. They give business professionals useful habits from the beginning of an AI experiment: record the conditions, test the important cases, watch what happens, learn from feedback, and make changes carefully. Those habits help a team preserve the speed of a first draft while learning when a workflow is ready for broader use.
-
-The image calls that journey operational maturity. It is the team's growing ability to own the workflow: to know what it is for, see how it behaves, improve it when it falls short, and decide how much trust it has earned.
-
-## Contents
-
-- [A quick win is a beginning](#a-quick-win-is-a-beginning)
-- [Professional use creates more handoffs](#professional-use-creates-more-handoffs)
-- [Where variability enters](#where-variability-enters)
-- [Computer science makes conditions repeatable](#computer-science-makes-conditions-repeatable)
-- [Data science turns use into evidence](#data-science-turns-use-into-evidence)
-- [Agentic execution adds useful moving parts](#agentic-execution-adds-useful-moving-parts)
-- [Rigor should match the promise](#rigor-should-match-the-promise)
-- [The goal is trustworthy scale](#the-goal-is-trustworthy-scale)
-
-## A quick win is a beginning
-
-The left side of the illustration is called “Fast First Draft,” and it captures something worth protecting. Skill creators make starting easy. Prompt-only skills can appear useful quickly. Sharing and iteration are fast. Early wins often come from simple demos.
-
-That accessibility lets people who understand the work best take part in shaping the workflow. A recruiter can describe what a useful candidate brief contains. A project manager can show how a risk update should be organized. A support lead can identify the details that keep a response helpful and calm. They do not have to wait for a large software project before they can test an idea.
-
-The green sign, “Easy to Start,” is an invitation to experiment. It does not promise that every early result will carry the same weight as a system that other people depend on. A demo usually has a small set of examples, a familiar author nearby, and a person ready to notice and correct a weak result. That is an appropriate setting for a first draft.
-
-The “High Risk / High Reward” badge belongs in the picture because agentic AI can increase the reach of good professional judgment. A dependable workflow can reduce rework, make a service more consistent, and help a team apply its hard-won knowledge more often. The risk comes from giving a workflow a bigger promise than the evidence supports.
-
-## Professional use creates more handoffs
-
-The person on the tightrope is balancing speed against rigor. Speed keeps learning moving. Rigor asks the team to slow down long enough to understand what the workflow needs before others rely on it.
-
-The relay-race analogy helps here. A skill is the baton, but it passes through many hands: the person who writes it, the mechanism that discovers it, the model that decides whether to use it, the tools it calls, the runtime that supplies context, and the people who describe their work in everyday language. A good result depends on each handoff.
-
-This is what the image means by a dynamic system. A dynamic workflow has more than one fixed instruction and one predictable response. It may select steps, use approved tools, carry information from earlier work, respond to changing data, or work across different models and providers. Those capabilities create value. They also introduce more conditions that can affect the outcome.
-
-“The more dynamic the system, the more rigor is needed” is a proportionate rule for using agentic workflows. A private helper that drafts an outline for one person needs a lighter set of safeguards than a workflow that sends customer messages, changes records, or informs a decision for many people.
-
-## Where variability enters
-
-The warning markers under the tightrope name seven ordinary sources of uncertainty. They are connected because a workflow can be affected by more than one at once.
-
-1. “Tool not found” means a workflow expects a file, integration, permission, or service that is unavailable at the moment it runs. The agent needs a clear fallback rather than a silent failure or a guess.
-2. “Skill not selected” means a helpful skill has no effect if the agent cannot find it or decides another instruction fits the request better. Teams need examples that show when the skill should and should not be used.
-3. “Prompt variability” describes the way people leave out context, use unfamiliar terms, and frame the same task in different ways. A request from a sales lead can describe the same need very differently from a request from legal or customer support.
-4. “Nondeterministic output” means generative models can produce different wording, reasoning, or choices from similar requests. The practical task is to identify which variation is acceptable and which would create a problem.
-5. “Model and provider differences” matter because models differ in their capabilities, tool use, context handling, and safety behavior. A workflow that works well in one environment needs evidence before a team assumes it will behave the same way in another.
-6. “Memory and runtime complexity” means earlier conversations, tool results, timing, and state can change what the agent sees and does. A remembered detail can help. It can also be outdated, irrelevant, or attached to the wrong task.
-7. “Semantic variability in user language” means matching words is different from understanding intent. “Make this client-ready,” “write a recap,” and “prepare the follow-up” may point to the same outcome, or they may carry important differences that the workflow needs to recognize.
-
-None of these conditions means the original author did poor work. They are part of working with natural language, changing software, and systems that act at runtime. The blue sign, “Hard to Make Reliable,” names the next phase of the work: making these conditions visible, testing the ones that matter, and deciding how the workflow should respond.
-
-## Computer science makes conditions repeatable
-
-Computer science foundations help a team create the same tested starting conditions again. In plain language, they are the practices that make a workflow easier to repeat, inspect, change, and recover.
-
-Consider a skill that includes code or depends on other software. It might work beautifully on the author's computer, then fail after a library update changes a behavior the author never intended to touch. Version pinning records the approved version of a dependency. A lockfile records the exact collection of software ingredients that were tested together. These are less glamorous than a demo, but they prevent a quiet change from becoming a mystery later.
-
-Testing serves a similar purpose. A test is a repeatable check against a known scenario. For an agentic workflow, that might mean checking whether the right skill is selected for a few representative requests, whether an unavailable tool produces a safe response, or whether a change still produces an acceptable draft. The test does not prove that the workflow will handle every future situation. It gives the team a stable way to notice when an important behavior has changed.
-
-Reproducibility is the practical benefit. When a result is especially good, a team should be able to understand the conditions that produced it. When a result is poor, the team should have enough information to investigate without guessing. This is why the image places version pinning, lockfiles, testing, and reproducibility at the bottom of its pyramid. They support the rest of the work.
-
-Computer science also brings safe change control. Who can update the instructions or code? What is checked before an update reaches users? What happens if a tool is unavailable? How does the team roll back a change that creates a problem? These questions keep a useful workflow from becoming fragile as it grows.
-
-## Data science turns use into evidence
-
-Data science foundations answer a different set of questions: Is the workflow helping? For whom? Under which conditions? Where does it fall short?
-
-This work does not begin with advanced statistics or a sophisticated dashboard. It can begin with a small collection of representative requests and knowledgeable people reviewing the outcomes. A team might gather examples of meeting notes, customer questions, or project updates that reflect the range of work it expects to support. Reviewers can mark which outputs were useful, incomplete, unsafe, or off target, then explain why.
-
-That human feedback matters because professional quality is often partly contextual. A concise executive update, a respectful customer response, and a legally cautious summary each need different judgment. The people who know the work can help define what “good” looks like before anyone tries to automate the measure.
-
-The image also names analysis of unstructured inputs. Unstructured input means the messy language people use in real work: abbreviations, shorthand, partial questions, industry terms, and requests that assume shared context. Data science gives a team ways to sample that variety, look for patterns in weak outcomes, and decide whether the workflow is helping across the range of requests rather than only in a polished demo.
-
-Evaluation turns those observations into a deliberate routine. It may begin with a reviewer comparing outputs against a clear standard. As the workflow reaches more people, the team can add a broader set of examples, track agreed measures, and separate cases used to improve the skill from cases used to check whether the improvement holds up.
-
-Observability and feedback loops keep the routine connected to real use. Observability means being able to see enough of a run to understand what the workflow received, which skill and tools it used, what it produced, and where it stopped. A feedback loop uses that evidence to improve the next version. Together, they let a team learn from patterns instead of relying on a few memorable anecdotes.
-
-## Agentic execution adds useful moving parts
-
-The top of the pyramid is the “Agentic Execution Layer”: tools, runtime, memory as state, and orchestration. This is the layer where an AI system can coordinate steps across a task rather than simply return one response to one prompt.
-
-Tools let an agent look up approved information, retrieve a document, create a draft in another system, or take another defined action. The runtime is the environment that provides those tools and keeps the work moving. Memory as state gives the workflow information from earlier steps or earlier interactions. Orchestration is the plan for how the pieces work together and when the workflow should ask for help.
-
-Each capability can make a workflow more useful. Together, they make the behavior more like a running service than a static document. That is why the agentic layer sits on data science and computer science foundations in the image. Evidence, repeatability, and careful maintenance remain necessary. The model and the prompt make those habits more valuable.
+![Illustration titled Agentic AI Skills: Easy to Build, Hard to Make Reliable. A person walks a tightrope from a green Easy to Start sign to a blue Hard to Make Reliable sign, holding a pole marked speed and rigor. Seven warning signs hang under the rope. Below it stands a three-layer pyramid: computer science foundations, data science foundations and the agentic execution layer.](/guides/spectrum-of-skill-sophistication.jpeg "The left panel lists what makes a first draft easy, and the right panel lists what production use asks for. The pyramid under the rope holds the practices that get you from one to the other.")
 
 ## Rigor should match the promise
 
-Production-grade reliability grows through a set of practices that match the workflow's reach, autonomy, and consequences.
+The speech bubble in the picture gives the rule: “the more dynamic the system, the more rigor is needed.” A skill gets more dynamic when it chooses its own steps, calls tools, remembers earlier work or has to run on several models.
 
-| When a workflow promises... | A team can begin with... | As the promise grows... |
+Answer these questions for the way your skill is used today, and stop at the first yes.
+
+```diagram
+{
+  "kind": "decision",
+  "title": "Four levels, from personal assist to high-stakes work",
+  "questions": [
+    { "question": "Does it message customers, change records others depend on, or inform a decision with serious consequences for anyone?", "exit": { "when": "Yes", "outcome": "Level 4: high-stakes work", "tone": "accent" } },
+    { "question": "Does it call tools, run code or keep context from earlier work?", "exit": { "when": "Yes", "outcome": "Level 3: tools, code or memory", "tone": "review" } },
+    { "question": "Do other people use it?", "exit": { "when": "Yes", "outcome": "Level 2: shared helper", "tone": "neutral" } }
+  ],
+  "otherwise": { "outcome": "Level 1: a personal assist, with every result checked", "tone": "ready" },
+  "caption": "The four levels are this library's own working categories. A skill can move up without anyone editing it: the same meeting-notes skill is level 1 when it drafts for its author and level 4 when it writes to every customer."
+}
+```
+
+Each level keeps what the earlier ones needed and adds to it.
+
+| Level | Have this from the start | Add this as use grows |
 | --- | --- | --- |
-| A reviewed assist for one person | Clear instructions, a narrow purpose, and a person who checks every result | More examples when the task starts recurring or the scope changes |
-| A reusable helper for a team | Representative requests, human feedback, and a clear answer to “when should this skill be selected?” | Evaluation across different language, users, and work conditions |
-| Tool use, code, or retained context | Approved permissions, repeatable environments, checks for important paths, and a recovery plan | Logs, maintenance ownership, and tested changes before release |
-| Broad or consequential professional work | Clear limits, escalation paths, and accountable review | Ongoing evaluation, observability, cross-model and cross-provider checks, and a named team responsible for improvement |
+| 1. Personal assist | Clear instructions, a narrow purpose and a person who checks every result | More examples, once the task recurs or its scope changes |
+| 2. Shared helper | Representative requests, feedback from reviewers and a clear answer to when the skill should run | Tests across different wording, users and working conditions |
+| 3. Tools, code or memory | Approved permissions, a repeatable environment, checks on the important paths and a recovery plan | Logs, a named maintainer and tested changes before each release |
+| 4. High-stakes work | Clear limits, a way to escalate and a person accountable for review | Ongoing evaluation and monitoring, checks on each model and provider you use, and a named team responsible for improvement |
 
-The production-grade reliability panel on the right side of the image gives this progression a practical vocabulary. “Robust evaluation” means checking the workflow against meaningful work, including scenarios outside a single happy path. Observability and feedback loops help a team see when results drift and learn what to improve. Reproducible code and environments make it possible to recreate a run and make a change with confidence. Maintenance and optimization recognize that tools, models, policies, and user needs will keep changing. Cross-model and cross-provider reliability asks a sensible question before a platform change becomes a surprise: does the workflow still meet its promise in the environment where people will use it?
+The blue panel on the right of the picture, “Production-Grade Reliability,” describes level 4: evaluation, observability with feedback loops, reproducible code and environments, maintenance, and reliability across models and providers. A level 1 skill can do without most of it.
 
-Proportionate rigor can remain small and focused. The work is to invest enough care to support the promise being made. The tightrope remains balanced when speed and rigor work together.
+## What a fast first draft is good for
 
-## The goal is trustworthy scale
+The green panel on the left explains why so many people begin here. Skill creators make starting easy, a prompt-only skill can look useful quickly, sharing is fast, and simple demos produce early wins. It also lets the people who know the work shape the skill. A recruiter can say what belongs in a candidate brief, and a support lead can say what keeps a reply calm, before anyone commits to a software project.
 
-The image ends with “Strong Foundations”: resilient systems, reliable outcomes, and real impact. These are professional outcomes. A resilient system can handle ordinary change and failure without leaving people stranded. A reliable outcome gives colleagues a reason to use the workflow again. Real impact comes when good judgment becomes easier to apply across a team.
+A demo flatters a skill, though. It uses a handful of examples, and the author is nearby to catch a weak result. The [SkillsBench study](https://arxiv.org/abs/2602.12670) suggests the expert's part matters. Across its 87 tasks, expert-curated skills raised the average pass rate from 33.9% to 50.5%. When agents wrote their own skills with a skill creator and used them unedited, the pass rate fell 8.1 to 11.5 percentage points below using no skill at all, in the [three setups tested](https://arxiv.org/html/2602.12670v4). Weak instructions weren't the only cause: in most of the runs the authors audited, the agent never opened the skill it had written.
 
-The goal is to move from quick wins to trustworthy systems that scale. The first draft still matters because it reveals a useful opportunity. The next steps make that opportunity safer to share: clarify the promise, collect real examples, decide what needs human review, record the conditions that matter, and learn from results over time.
+So let a skill creator produce the first version, then have someone who knows the work correct it against real examples. The [Agent Skills documentation](https://agentskills.io/skill-creation/best-practices) warns that skills generated without domain expertise come out vague and generic.
 
-The bottom arrow in the image makes the direction clear: speed is followed by variability and complexity, then by rigor and reliability. Computer science and data science give teams a way to travel that path together. They turn agentic AI from a moment of impressive output into a professional workflow that people can understand, improve, and rely on.
+The gold badge in the corner, “High Risk / High Reward,” is about reach. A dependable skill spreads good judgment and saves rework. The risk comes when a skill is given a bigger job than its evidence supports.
+
+## Professional use creates more handoffs
+
+Think of a relay race with the skill as the baton. It passes from the author to the mechanism that finds it, the model that decides to use it, the tools it calls, the runtime that supplies context, and the people who word the request. The seven warning signs mark the places where it gets dropped. A single failure can involve several of them.
+
+| Warning sign | What goes wrong | What to check first |
+| --- | --- | --- |
+| Tool not found | A file, integration, permission or service is missing when the skill runs | Remove the tool on purpose. The agent should say so and use a fallback, without failing silently or guessing |
+| Skill not selected | The agent never finds the skill, or decides another instruction fits better | Try [about 20 realistic requests](https://agentskills.io/skill-creation/optimizing-descriptions), half that should trigger the skill and half that shouldn't |
+| Prompt variability | People leave out context, use unfamiliar terms or frame the same task differently | Collect real requests from different teams, such as sales, legal and support |
+| Nondeterministic output | Similar requests produce different wording, reasoning or choices | Decide which differences are acceptable, then run each test several times |
+| Model and provider differences | Models vary in capability, tool use, context handling and safety behavior | Test on [every model you'll use](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) |
+| Memory and runtime complexity | Earlier conversations, tool results, timing and stored state change what the agent sees | Test from a clean session, then again with outdated or irrelevant context present |
+| Semantic variability in user language | “Make this client-ready” and “write a recap” may mean the same thing, or may not | Write down what each phrase should produce and when the agent should ask |
+
+Repeated runs deserve more attention than they usually get in a demo. As [Anthropic's eval guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) works out, an agent that succeeds at a task 75% of the time has only about a 42% chance of doing it three times in a row.
+
+## Build from the bottom of the pyramid
+
+The picture stacks three sets of practices under the rope. Each one is hard to run well without the one below it.
+
+```diagram
+{
+  "kind": "layers",
+  "title": "Each layer supports the one above it",
+  "axis": { "from": "What people see working", "to": "What to put in place first" },
+  "layers": [
+    { "label": "Agentic execution", "detail": "Can it carry out the whole task? Tools, runtime, memory as state, orchestration.", "tone": "accent" },
+    { "label": "Data science foundations", "detail": "Is it helping, for whom, and where does it fall short? Evaluation, human feedback, observability, analysis of unstructured inputs.", "tone": "ready" },
+    { "label": "Computer science foundations", "detail": "Can we recreate the run that worked? Version pinning, lockfiles, testing, reproducibility.", "tone": "neutral" }
+  ],
+  "caption": "The three layers and the practices in them come from the picture. The questions are this library's reading of what each layer is for."
+}
+```
+
+### Computer science makes conditions repeatable
+
+A skill that includes code can work on the author's computer and fail after a library update nobody asked for. Version pinning names the version of a dependency to use. A lockfile records the exact set that was installed, so you can test that set and keep using it. The [npm lockfile](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/), for instance, exists so that teammates and deployments install identical dependencies. Skills can be pinned too: OpenAI's API lets a request [name a skill version](https://developers.openai.com/api/docs/guides/tools-skills) instead of taking the latest upload.
+
+Tests do the same job for behavior. Check that the right skill is selected for a few typical requests, that a missing tool leads to a safe response, and that an edit still produces an acceptable draft. Passing won't prove the skill can handle every situation. It will tell you when something important has changed.
+
+Before other people depend on the skill, agree on who can change it, what gets checked before a change reaches users, and how to roll one back.
+
+### Data science turns use into evidence
+
+You can begin without a dashboard or advanced statistics. Collect real requests, then ask people who know the work to mark each result as useful, incomplete, unsafe or off target, and to say why. They need to define “good” themselves, because an executive update, a customer reply and a legally cautious summary call for different judgment.
+
+Run each case [with and without the skill](https://agentskills.io/skill-creation/evaluating-skills) so you know what the skill itself added. Two or three cases are enough for a first look. For a proper test set, Anthropic suggests [20 to 50 tasks](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) drawn from real failures. As it grows, keep the cases you use to improve the skill apart from the ones that check whether the improvement holds.
+
+“Unstructured inputs” in the picture means the language people really type: abbreviations, partial questions, industry terms and requests that assume shared context. Make sure your cases include it.
+
+Observability means being able to see what a run received, which skill and tools it used, what it produced and where it stopped. That record lets you fix recurring problems instead of the few failures people happen to remember.
+
+### Agentic execution adds useful moving parts
+
+Tools let an agent look things up or create a draft in another system. The runtime provides those tools and keeps the work going. Memory carries information between steps or sessions, and orchestration decides the order of work and when to ask for help. Every one of these makes the skill more useful and gives it another way to fail, so add them after the lower layers are in place.
+
+If a skill has side effects, decide who is allowed to start it. In Claude Code, a skill marked `disable-model-invocation: true` runs [only when a person calls it](https://code.claude.com/docs/en/skills), which suits deployments and anything that sends a message.
+
+## Move up one level at a time
+
+The goal written in the picture is to “move from quick wins to trustworthy systems that scale.” For one skill, that comes down to six steps.
+
+1. Write one sentence that says what the skill promises, and to whom.
+2. Find its level with the questions above, based on how people use it now.
+3. Collect real requests, including some that went badly.
+4. Decide which results a person must check before they're used.
+5. Record what you tested: the model, the skill version, its tools and its dependencies.
+6. Compare what you have with the table for your level, and close the biggest gap before you give more people access.
+
+Repeat this when the audience, the tools or the model changes.
+
+## Sources and related guides
+
+- [SkillsBench, version 4](https://arxiv.org/abs/2602.12670), a preprint from June 2026 that supplies tasks with matching skills, so everyday results may be lower
+- Agent Skills documentation on [testing descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) and [evaluating output](https://agentskills.io/skill-creation/evaluating-skills)
+- [Anthropic on agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), for repeated trials and starting a test set
+- [The seven-lever guide](/guides/skills-in-the-agentic-performance-system), for finding which part of a workflow is failing
+- [When not to use a skill](/guides/when-not-to-use-a-skill), if you're still deciding whether to write one
+- [AI evals guide](/guides/ai-evals-short-guide), for building the test set
