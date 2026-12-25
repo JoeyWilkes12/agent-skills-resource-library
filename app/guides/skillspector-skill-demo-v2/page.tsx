@@ -420,7 +420,7 @@ reveal\\s+prompt`}</code>
               </GuideTableViewport>
               <p>
                 Then test it with an ordinary request. Codex CLI{" "}
-                <GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo#discoverable-frontmatter`}>no longer gives the model</GuideResourceLink>{" "}
+                <GuideResourceLink href={`${basePath}/guides/skillspector-skill-demo#codex-descriptions`}>no longer gives the model</GuideResourceLink>{" "}
                 skill descriptions at startup by default, so the review may not begin when you expect
                 it to. Typing <code>$skillspector-review</code> calls it directly.
               </p>

@@ -273,6 +273,7 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "Four questions before the full list",
+      "How a skill can run code by itself",
       "Use the checklist",
       "Where to find each answer",
       "Provenance and complete contents",
@@ -291,6 +292,7 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   {
     contentTopics: [
       "NVIDIA SkillSpector",
+      "When to choose SkillSpector, Cisco or Snyk",
       "What each pass can see",
       "Static scan and semantic review",
       "Decide where a skill's contents may go",
@@ -360,12 +362,14 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
       "Codex skill anatomy",
       "SKILL.md",
       "openai.yaml",
+      "Where the folder goes in a project",
       "The name and description decide when it runs",
       "The body is a procedure in a fixed order",
       "Implicit activation",
       "Acting without being asked drew a finding",
       "The skill says where its permission ends",
       "Check your own skill against this one",
+      "Codex CLI no longer lists descriptions for the model",
       "NVIDIA SkillSpector",
     ],
     href: "/guides/skillspector-skill-demo",

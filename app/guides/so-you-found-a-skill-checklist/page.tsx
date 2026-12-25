@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import checklist from "../../../content/guides/so-you-found-a-skill-checklist.json";
 import { GuideDiagram } from "../guide-diagram";
 import { GuideHero, GuideTrustReceipt } from "../guide-hero";
@@ -10,6 +11,7 @@ import { SiteHeader } from "../../site-header";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const contents = [
   { id: "stop-questions", label: "Four questions before the full list" },
+  { id: "runs-by-itself", label: checklist.selfRunning.title },
   { id: "use-the-checklist", label: "Use the checklist" },
   { id: "check-these-sources", label: "Where to find each answer" },
   { id: "what-a-scan-misses", label: "What a clean scan leaves open" },
@@ -105,6 +107,24 @@ const relatedGuides = [
 const checklistItemCount =
   checklist.safetyItems.length +
   checklist.sections.reduce((total, section) => total + section.items.length, 0);
+
+/** Turns the `code` and [links](href) in the shared checklist text into page elements. */
+function InlineText({ children }: { children: string }) {
+  return children.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) return <GuideResourceLink href={link[2]} key={index}>{link[1]}</GuideResourceLink>;
+    if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
+    return <Fragment key={index}>{part}</Fragment>;
+  });
+}
+
+function Command({ lines }: { lines: string[] }) {
+  return (
+    <pre className="prose-guide-code" style={{ margin: "12px 0 0", padding: "14px 16px" }}>
+      <code>{lines.join("\n")}</code>
+    </pre>
+  );
+}
 
 export default function SkillConfidenceChecklist() {
   return (
@@ -202,6 +222,30 @@ export default function SkillConfidenceChecklist() {
           />
         </section>
 
+        <section className="prose-guide-section" id="runs-by-itself">
+          <h2>{checklist.selfRunning.title}</h2>
+          <p><InlineText>{checklist.selfRunning.intro}</InlineText></p>
+          <GuideTableViewport ariaLabel="Three ways a skill can run code in Claude Code" className="spectrum-table-wrap">
+            <table className="spectrum-table">
+              <thead>
+                <tr>
+                  {checklist.selfRunning.columns.map((column) => <th key={column} scope="col">{column}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {checklist.selfRunning.features.map((feature) => (
+                  <tr key={feature.name}>
+                    <td><InlineText>{feature.name}</InlineText></td>
+                    <td><InlineText>{feature.does}</InlineText></td>
+                    <td><InlineText>{feature.limit}</InlineText></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </GuideTableViewport>
+          <p><InlineText>{checklist.selfRunning.note}</InlineText></p>
+        </section>
+
         <section
           className="guide-checklist-preview"
           id="use-the-checklist"
@@ -232,6 +276,14 @@ export default function SkillConfidenceChecklist() {
             </ul>
           </div>
 
+          <div className="prose-guide-section" style={{ paddingBottom: 0, borderBottom: 0 }}>
+            <h3 style={{ marginTop: 0 }}>{checklist.copyStep.title}</h3>
+            <p><InlineText>{checklist.copyStep.intro}</InlineText></p>
+            <Command lines={checklist.copyStep.command} />
+            <p style={{ marginTop: 20 }}><InlineText>{checklist.copyStep.warning}</InlineText></p>
+            <p><InlineText>{checklist.copyStep.limits}</InlineText></p>
+          </div>
+
           <ol className="guide-working-checklist">
             {checklist.sections.map((section, sectionIndex) => (
               <li id={section.id} key={section.id}>
@@ -245,17 +297,30 @@ export default function SkillConfidenceChecklist() {
                   </div>
                 </div>
                 <ul>
-                  {section.items.map((item, itemIndex) => (
-                    <li key={item}>
-                      <label>
-                        <input
-                          type="checkbox"
-                          aria-label={`${section.title}, check ${itemIndex + 1}`}
-                        />
-                        <span>{item}</span>
-                      </label>
-                    </li>
-                  ))}
+                  {section.items.map((item, itemIndex) => {
+                    const { check, how, command } =
+                      typeof item === "string" ? { check: item, how: undefined, command: undefined } : item;
+                    return (
+                      <li key={check}>
+                        <label>
+                          <input
+                            type="checkbox"
+                            aria-label={`${section.title}, check ${itemIndex + 1}`}
+                          />
+                          <span>{check}</span>
+                        </label>
+                        {how ? (
+                          <div
+                            className="prose-guide-section"
+                            style={{ padding: "0 0 20px min(38px, 4vw)", borderBottom: 0, fontSize: "0.94rem" }}
+                          >
+                            <p style={{ margin: 0 }}><InlineText>{how}</InlineText></p>
+                            {command ? <Command lines={command} /> : null}
+                          </div>
+                        ) : null}
+                      </li>
+                    );
+                  })}
                 </ul>
               </li>
             ))}

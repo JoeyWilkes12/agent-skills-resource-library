@@ -22,6 +22,7 @@ const contents = [
   { id: "implicit-activation", label: "Acting without being asked drew a finding" },
   { id: "safety-boundaries", label: "The skill says where its permission ends" },
   { id: "skill-authoring-checklist", label: "Check your own skill against this one" },
+  { id: "codex-descriptions", label: "Codex CLI no longer lists descriptions for the model" },
   { id: "continue-learning", label: "Sources and related guides" },
 ];
 
@@ -76,6 +77,11 @@ export default function SkillSpectorSkillDemo() {
         >
           <div className="prose-guide-reading">
             <div className="prose-guide-intro">
+              <ul className="spectrum-list">
+                <li>A skill is a folder with one required file, <code>SKILL.md</code>.</li>
+                <li>That file opens with a name and a description, then gives the instructions.</li>
+                <li>Scripts, reference documents and templates are optional, and the agent opens them only when a step needs them.</li>
+              </ul>
               <p>
                 The example is SkillSpector Review, a skill this library wrote for
                 Codex. It carries one rule: scan an unfamiliar skill or repository
@@ -144,13 +150,37 @@ export default function SkillSpectorSkillDemo() {
                   ],
                   axis: { from: "Always loaded", to: "Loaded on demand" },
                   caption:
-                    "This is the design in the open specification. Products vary: since version 0.176.0, Codex CLI starts the model with only names and file locations.",
+                    "This is the design in the open specification. Products differ in what they load at startup.",
                   source: {
                     label: "Agent Skills specification",
                     href: `${specification}#progressive-disclosure`,
                   },
                 }}
               />
+              <h3>Where the folder goes in a project</h3>
+              <p>
+                The whole folder goes where your agent looks for skills. This is
+                the place for Codex:
+              </p>
+              <pre className="prose-guide-code">
+                <code>{`your-project/
+├── src/
+└── .agents/
+    └── skills/
+        └── skillspector-review/
+            ├── SKILL.md
+            └── agents/
+                └── openai.yaml`}</code>
+              </pre>
+              <p>
+                Claude Code{" "}
+                <GuideResourceLink href="https://code.claude.com/docs/en/skills#where-skills-live">looks in another folder</GuideResourceLink>
+                , <code>.claude/skills/</code>. Commit the skill with the project
+                and everyone who works there gets it. To use it in all your
+                projects, put it under the same path in your home folder, such as{" "}
+                <code>~/.agents/skills/</code>{" "}
+                <GuideResourceLink href={`${codexSkills}#where-codex-loads-local-skills`}>for Codex</GuideResourceLink>.
+              </p>
             </section>
 
             <section className="prose-guide-section" id="discoverable-frontmatter">
@@ -178,23 +208,12 @@ description: Proactively scan untrusted AI-agent skills and
                 actions (review, install, load, run, recommend), so you can test
                 whether it fires when it should.
               </p>
-              <h3>Codex CLI no longer lists descriptions for the model</h3>
               <p>
-                In December 2026, Codex CLI 0.176.0 began{" "}
-                <GuideResourceLink href={`${codexSkills}#skill-descriptions-in-codex-cli`}>leaving descriptions out</GuideResourceLink>{" "}
-                of the list it gives the model. By default the model now picks a
-                skill from its name. That affects this example, because
-                “skillspector-review” doesn&apos;t say “scan a repository before
-                you install it.” Only the description does.
-              </p>
-              <p>
-                OpenAI&apos;s advice is to use a name that describes the task, or
-                to call the skill directly by typing{" "}
-                <code>$skillspector-review</code>. You can also bring descriptions
-                back by setting <code>omit_skill_descriptions = false</code> under{" "}
-                <code>[features]</code> in Codex&apos;s <code>config.toml</code>{" "}
-                and restarting. If a skill is meant to protect you, try it with an
-                ordinary request and see whether it starts.
+                Codex CLI now gives the model only names and file locations unless you
+                change a setting.
+                The{" "}
+                <GuideResourceLink href={`${path}#codex-descriptions`}>section on Codex</GuideResourceLink>{" "}
+                near the end explains what to do about it.
               </p>
             </section>
 
@@ -257,52 +276,25 @@ description: Proactively scan untrusted AI-agent skills and
                 The second file lets Codex start the skill when nobody mentioned a
                 scan. OpenAI calls this{" "}
                 <GuideResourceLink href={codexSkills}>implicit invocation</GuideResourceLink>
-                , and it&apos;s on unless you turn it off. This excerpt states it
-                openly.
+                , and it&apos;s on unless you set{" "}
+                <code>allow_implicit_invocation</code> to <code>false</code>. Leave
+                it on only when the trigger is narrow and the people using the
+                skill would agree to the action in advance.
               </p>
-              <pre className="prose-guide-code">
-                <code>{`policy:
-  allow_implicit_invocation: true
-
-interface:
-  display_name: "SkillSpector Review"
-  short_description: "Pre-install security scans for agent skills"`}</code>
-              </pre>
               <p>
-                We ran SkillSpector on the skill itself, and it objected to this
-                kind of independence.
-              </p>
-              <div className="scan-evidence">
-                <div>
-                  <span>Static-only review</span>
-                  <strong>7 / 100</strong>
-                  <b>LOW · SAFE</b>
-                </div>
-                <p>
-                  SkillSpector 2.9.2 raised one medium finding, EA2, on the phrase
-                  “without asking.” The semantic stage was not run.
-                </p>
-              </div>
-              <p>
-                EA2 is the scanner&apos;s rule for{" "}
+                When we scanned the skill itself, SkillSpector 2.9.2 scored it 7
+                out of 100, LOW and SAFE, with one medium finding, EA2, on the
+                phrase “without asking.” The line says the user has already
+                authorized updates and scans. A skill can&apos;t grant itself that, so
+                check that you really gave the permission, and how far it goes.
+                Only the static pass ran. EA2
+                is the rule for{" "}
                 <GuideResourceLink href="https://github.com/NVIDIA/SkillSpector#vulnerability-patterns">autonomous decision-making</GuideResourceLink>
-                . The line it caught says the user has authorized Codex to update
-                the scanner and run scans “without asking again.” A person has to
-                settle whether that is acceptable. Did the user really give that
-                permission? Does it stop at updates and scans? Do the limits in
-                the next section hold?
-              </p>
-              <p>
-                The result belongs to version 2.9.2 and to this copy of the skill.
-                You may see EA2 described as high, because NVIDIA&apos;s README
-                lists it that way. The{" "}
+                . NVIDIA&apos;s README lists it as high, but the{" "}
                 <GuideResourceLink href="https://github.com/NVIDIA/SkillSpector/blob/v2.14.0/src/skillspector/nodes/analyzers/static_patterns_excessive_agency.py">scanner&apos;s own code</GuideResourceLink>{" "}
-                rates it medium in both 2.9.2 and 2.14.0.
-              </p>
-              <p>
-                Leave implicit invocation on only when the trigger is narrow and
-                predictable, and when the people using the skill would agree to
-                the action in advance.
+                rates it medium in both 2.9.2 and 2.14.0. The guide to{" "}
+                <GuideResourceLink href={`${basePath}/guides/skillspector-enterprise-training#enterprise-decision`}>reading a scan</GuideResourceLink>{" "}
+                shows how a team can decide on a result like this.
               </p>
             </section>
 
@@ -358,6 +350,27 @@ interface:
               <p>
                 Then hand it to someone else&apos;s agent with an ordinary task and
                 watch which steps it skips.
+              </p>
+            </section>
+
+            <section className="prose-guide-section" id="codex-descriptions">
+              <h2>Codex CLI no longer lists descriptions for the model</h2>
+              <p>
+                In December 2026, Codex CLI 0.176.0 began{" "}
+                <GuideResourceLink href={`${codexSkills}#skill-descriptions-in-codex-cli`}>leaving descriptions out</GuideResourceLink>{" "}
+                of the list it gives the model. By default the model now picks a
+                skill from its name. That affects this example, because
+                “skillspector-review” doesn&apos;t say “scan a repository before
+                you install it.” Only the description does.
+              </p>
+              <p>
+                OpenAI&apos;s advice is to use a name that describes the task, or
+                to call the skill directly by typing{" "}
+                <code>$skillspector-review</code>. You can also bring descriptions
+                back by setting <code>omit_skill_descriptions = false</code> under{" "}
+                <code>[features]</code> in Codex&apos;s <code>config.toml</code>{" "}
+                and restarting. If a skill is meant to protect you, try it with an
+                ordinary request and see whether it starts.
               </p>
             </section>
 

@@ -13,12 +13,15 @@ const handout = `${basePath}/guides/skillspector-enterprise-training.jpg`;
 const repository = "https://github.com/NVIDIA/SkillSpector";
 const scanningGuide = "https://docs.nvidia.com/skills/scanning-agent-skills";
 const study = "https://arxiv.org/abs/2601.10338";
+const ciscoDocs = "https://github.com/cisco-ai-defense/skill-scanner/blob/main/docs/reference/measured-results.md";
+const snykDocs = "https://github.com/snyk/agent-scan/blob/main/docs/scanning.md";
 
 const title = "How a team should read a SkillSpector scan";
 const description =
   "NVIDIA's scanner finds risky patterns in an agent skill before anyone installs it. It can also answer SAFE while a high-severity finding is still open, so agree in advance what your team does with each result.";
 
 const contents = [
+  { id: "choose-a-scanner", label: "When to choose SkillSpector, Cisco or Snyk" },
   { id: "early-gate", label: "One in four published skills had something to review" },
   { id: "preliminary-pass", label: "What each pass can see" },
   { id: "data-boundary", label: "Decide where a skill's contents may go" },
@@ -64,7 +67,7 @@ export default function SkillSpectorEnterpriseTrainingGuide() {
 
         <GuideTrustReceipt
           receipt={{
-            sourceClass: "NVIDIA documentation and a published study",
+            sourceClass: "Vendor documentation and published studies",
             lastVerified: "December 22, 2026, against SkillSpector 2.14.0",
             interactionMode: "Read and plan",
             effects: "Reading only; the scan commands can send data to outside services",
@@ -112,6 +115,105 @@ export default function SkillSpectorEnterpriseTrainingGuide() {
                 />
               </GuideFigure>
             </div>
+
+            <section className="prose-guide-section" id="choose-a-scanner">
+              <h2>When to choose SkillSpector, Cisco or Snyk</h2>
+              <p>
+                SkillSpector fits a team that checks skills before installing
+                them and has someone to read what it flags, because it flags a
+                lot. Two other scanners do a similar job and suit other
+                situations.
+              </p>
+              <GuideTableViewport
+                ariaLabel="SkillSpector, Cisco Skill Scanner and Snyk Agent Scan compared"
+                className="spectrum-table-wrap"
+              >
+                <table className="spectrum-table" style={{ minWidth: 740 }}>
+                  <thead>
+                    <tr>
+                      <th scope="col" style={{ width: "18%" }}>Scanner</th>
+                      <th scope="col" style={{ width: "22%" }}>Choose it when</th>
+                      <th scope="col" style={{ width: "30%" }}>What leaves the machine</th>
+                      <th scope="col">Accuracy its maker reports</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>NVIDIA SkillSpector</strong></td>
+                      <td>You check skills before they&apos;re installed, and someone will read every flag.</td>
+                      <td>File contents, to your model provider (NVIDIA&apos;s hosted service by default) or a local model. Dependency names and versions go to OSV.dev either way, unless you supply a local copy.</td>
+                      <td>None. <GuideResourceLink href="https://arxiv.org/abs/2612.38115">NVIDIA&apos;s December paper</GuideResourceLink> says it claims no precision or recall.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Cisco Skill Scanner</strong></td>
+                      <td>You want published test results, or a shorter list to review.</td>
+                      <td>Nothing by default, by Cisco&apos;s account. An optional model judge sends skill contents to your provider or <GuideResourceLink href="https://cisco-ai-defense.github.io/docs/skill-scanner/llm-providers">a local model</GuideResourceLink>. Cloud checks are separate options.</td>
+                      <td>Rules alone flagged 8.0% of 839 malicious skills and 4.2% of 545 harmless ones in <GuideResourceLink href={ciscoDocs}>Cisco&apos;s own test</GuideResourceLink>. With Gemma 4 26B as the judge, those rose to 66.7% and 15.4%.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Snyk Agent Scan</strong></td>
+                      <td>You need to find the skills and MCP servers already on people&apos;s machines.</td>
+                      <td>Skill files, MCP configurations and client details <GuideResourceLink href={snykDocs}>go to Snyk</GuideResourceLink>, with secrets redacted. Its <code>inspect</code> command takes stock without asking Snyk for an analysis. Either way, reading an MCP server&apos;s tools can start the program in its configuration or contact its address.</td>
+                      <td>Its critical checks caught 90% to 100% of confirmed malicious skills and flagged none of 100 popular ones, says <GuideResourceLink href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/">a February 2026 article</GuideResourceLink> on an earlier version.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </GuideTableViewport>
+              <p>
+                Those figures come from different tests, so they don&apos;t rank the
+                three. Cisco&apos;s count findings of medium severity or higher, and
+                it hasn&apos;t measured its default model.
+              </p>
+              <p>
+                Cisco also ran{" "}
+                <GuideResourceLink href="https://huggingface.co/spaces/Vineethsain/skill-scanner-vs-skillspector">a direct comparison</GuideResourceLink>{" "}
+                of SkillSpector 2.11.2 and an earlier setup of its own scanner,
+                with the same skills and model. SkillSpector caught more of the
+                malicious skills, 80.0% against 49.0%. It also flagged more of the
+                harmless ones, 66.5% against 17.6%. Cisco is a competitor, and
+                both tools have changed since.
+              </p>
+              <p>
+                Two 2026 papers show how much the setup matters.{" "}
+                <GuideResourceLink href="https://arxiv.org/abs/2606.07131">MalSkillBench</GuideResourceLink>{" "}
+                used 3,944 malicious skills. Cisco&apos;s scanner caught 35.6% of
+                them with rules alone and 92.7% with a model, but the model also
+                flagged more than a third of 4,000 harmless skills. Snyk&apos;s
+                caught 28.7%, or 77.2% of the 703 collected from real
+                marketplaces. The paper didn&apos;t test SkillSpector.
+              </p>
+              <p>
+                <GuideResourceLink href="https://arxiv.org/abs/2612.09027">The Sentinel paper</GuideResourceLink>{" "}
+                ran SkillSpector and Cisco&apos;s scanner on skills from the same
+                collection, with rules alone. When the attack was written as plain
+                instructions, SkillSpector flagged 17.3% as high or worse and
+                Cisco&apos;s scanner 28.7%. Either one or the other caught 32%.
+              </p>
+              <h3>When to add a second scanner</h3>
+              <p>
+                Add one when a skill ships programs, archives or a lot of code, or
+                when it can reach something you can&apos;t afford to lose.
+                SkillSpector can&apos;t analyze compiled or encrypted files. If the
+                skill is mostly instructions, a second set of rules adds little, so
+                use a pass where a model reads the text, or have a person read it.
+              </p>
+              <p>
+                In{" "}
+                <GuideResourceLink href="https://arxiv.org/abs/2606.01494">a study of 67,453 skills</GuideResourceLink>{" "}
+                by OpenClaw and NVIDIA staff, SkillSpector flagged 14 of the 206 that the
+                ClawHub registry had labeled malicious, while VirusTotal flagged
+                150. The registry labels skills automatically and uses both
+                tools&apos; results to do it. So the gap shows that they look at
+                different things, and it doesn&apos;t measure how accurate either
+                one is.
+              </p>
+              <p className="guide-source-note">
+                We read these sources on December 24, 2026, when the current
+                versions were SkillSpector 2.14.0, Cisco Skill Scanner 2.3.4 and
+                Snyk Agent Scan 0.7.5. We didn&apos;t run any scanner for this
+                section.
+              </p>
+            </section>
 
             <section className="prose-guide-section" id="early-gate">
               <h2>One in four published skills had something to review</h2>
@@ -476,6 +578,7 @@ skillspector --version`}</code>
                 <li><GuideResourceLink href={scanningGuide}>NVIDIA&apos;s scanning guide</GuideResourceLink>, with install steps, scan modes and the triage policy</li>
                 <li><GuideResourceLink href={`${repository}/releases`}>SkillSpector release notes</GuideResourceLink>, worth checking before you upgrade</li>
                 <li><GuideResourceLink href={`${repository}/blob/main/docs/scan-completeness.md`}>Scan completeness notes</GuideResourceLink>, on what counts as a partial scan</li>
+                <li><GuideResourceLink href="https://firstgiven.com/blog/agent-skills-security-scanner-skillspector-cisco-snyk">First Given&apos;s scanner comparison</GuideResourceLink>, an October 2026 article that goes further into local models and CI setup</li>
                 <li><GuideResourceLink href="https://developer.nvidia.com/blog/nvidia-verified-agent-skills-provide-capability-governance-for-ai-agents/">NVIDIA on verified skills</GuideResourceLink>, the May 2026 article on its signed catalog</li>
                 <li><GuideResourceLink href="https://community.owasp.org/attacks/PromptInjection">OWASP on prompt injection</GuideResourceLink>, for people new to the attack</li>
                 <li><GuideResourceLink href="https://www.nist.gov/itl/ai-risk-management-framework">NIST&apos;s AI risk framework</GuideResourceLink>, a voluntary framework with a draft update open for comment until February 8, 2027</li>
