@@ -68,6 +68,8 @@ A prompt is usually one request. A skill is kept, reviewed and reused along with
 
 If you want an analogy, the skill is the playbook and the tools are the equipment. Say out loud that it's a simplification.
 
+![Six objects stand around a coral loop on a workbench: a playbook for skill, a drill for tool, a socket and plug for MCP, a boxed kit for plugin, an index drawer for retrieval and a pinned note for memory. The workbench itself is the harness, which runs the loop.](/guides/visuals/terms-map.webp "Seven of the eight terms as objects on one workbench. Fine-tuning isn't shown, because it changes the model itself.")
+
 ### How does the agent know when to use one?
 
 It makes a choice, and the choice can be wrong. Installing a skill makes it available. Microsoft's [VS Code documentation](https://code.visualstudio.com/docs/agent-customization/agent-skills#_verify-a-skill) says this doesn't guarantee that the agent will select it.
