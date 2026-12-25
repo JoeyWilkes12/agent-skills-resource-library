@@ -55,6 +55,8 @@ The seven levers are this library's own framework. Anthropic describes an agent 
 
 Skills sit in Guidance. Their reference files reach into Grounding, and their scripts and tool instructions reach into Action. That still leaves plenty they can't fix. A careful skill won't correct stale data, and a stronger model can't follow a skill the harness never loaded.
 
+![A lever frame with seven named levers in order: Purpose, Intelligence, Guidance, Grounding, Action, Execution and Assurance. A skill book is clipped to the Guidance lever, and a cutaway below shows two rods running from it: its reference files connect to Grounding and its scripts connect to Action.](/guides/visuals/seven-levers.webp "A skill sits on one lever and reaches into two more. The other four need their own fixes.")
+
 ## Start from the failure you can see
 
 Find the closest row and inspect those levers before you rewrite the skill.
