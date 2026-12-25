@@ -7,7 +7,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const path = `${basePath}/guides/ai-evals-short-guide`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
-  "Read traces before you automate, pick the evals skill that fits your situation, and see what a security review of all nine skills found.";
+  "Read 20 to 50 outputs, turn the failures into checks, then pick the evals skill that fits and see what a security review of all nine found.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -32,11 +32,11 @@ export default function AiEvalsShortGuidePage() {
         alt: "Paper-cut illustration: three paper strips of different lengths, one marked with a coral tick, lie above a green ruler",
       }}
       trustReceipt={{
-        sourceClass: "Authors' article and code, plus this library's review",
-        lastVerified: "December 22, 2026; security review from September 30, 2026",
+        sourceClass: "Authors' FAQ, article and code, plus this library's review",
+        lastVerified: "December 24, 2026; security review from September 30, 2026",
         interactionMode: "Read and choose",
         effects: "The skills can read traces, write files and use network services",
-        outcome: "Choose a first evals skill and know its open risks",
+        outcome: "Run a first review session, then choose a skill if you want one",
       }}
     />
   );

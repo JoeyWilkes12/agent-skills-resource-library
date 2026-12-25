@@ -73,6 +73,11 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "AI evals",
       "Product evaluations",
+      "Start with half an hour of reading",
+      "Worked example: an agent that cancels orders",
+      "Turn what you read into checks",
+      "Pick a starting skill",
+      "What the security review found",
       "Hamel Husain",
       "Shreya Shankar",
       "Human trace review",
@@ -88,7 +93,7 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     href: "/guides/ai-evals-short-guide",
     title: "AI evals: read your traces first",
     summary:
-      "Nine open-source skills for running evals with a coding agent: which one to start with, how to turn traces into checks, and what a security review of all nine found.",
+      "Run a first eval in half an hour, with a worked example. Then choose among nine open-source evals skills and see what a security review of them found.",
   },
   {
     contentTopics: [
