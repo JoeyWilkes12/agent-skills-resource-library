@@ -123,6 +123,8 @@ On each turn, the model usually has to read the whole conversation again. Provid
 
 At the Sonnet 4.6 prices [Dasein used](https://github.com/daseinlabs/code-compression-bench), a million tokens cost $3.75 to write to the cache and $0.30 to read back. If a tool edits an earlier part of the conversation, the cached copy no longer matches and you pay the higher price for that text again.
 
+![Token mode: one early turn of a conversation has been trimmed, so every turn after it has shifted out of its slot in the cached copy and must be written again at $3.75, shown as a tall stack of coins. Cache mode: the earlier turns still sit in their slots and are read back at $0.30, shown as two coins, while a vise squeezes only the newest turn.](/guides/visuals/headroom-cache.webp "Token mode may rewrite earlier turns. Cache mode leaves them alone, so it removes less and reads more back at the lower price.")
+
 Dasein and Barker both saw this in token mode. Dasein's Headroom runs read 11.3 cached tokens for every one written, compared with 41.6 without it, and total input rose by 6%. In Barker's test, token mode cut prompt tokens by 39% but broke the cache 123 times, against 14 in cache mode. He puts the compression savings at $15.41 and the lost cache discount at $16.37.
 
 Cache mode avoids most of those breaks, but it also removes less. Headroom's documentation says [overall reductions are much lower](https://docs.headroomlabs.ai/docs/proxy) in that mode.
