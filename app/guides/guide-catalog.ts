@@ -38,15 +38,21 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Rating criteria", "Five equally weighted criteria", "Relevance",
-      "Actionability", "Source traceability", "Verification support",
-      "Boundaries and limitations", "Per-resource assessment ledger",
-      "Editorial usefulness", "Reassess a rating",
+      "Rating methodology",
+      "What the number means",
+      "Five equally weighted criteria",
+      "Relevance",
+      "Actionability",
+      "Source traceability",
+      "Verification support",
+      "Boundaries and limitations",
+      "Per-resource assessment ledger",
+      "How to interpret and change a rating",
     ],
     href: "/guides/resource-ratings",
-    title: "Resource library rating methodology",
+    title: "How this library rates resources",
     summary:
-      "Understand the five usefulness criteria, inspect the evidence behind every resource's score, and learn how ratings are reassessed.",
+      "How each resource earns its score out of five, the evidence behind all 71 ratings, and how a rating gets changed.",
   },
   {
     contentTopics: [
@@ -67,20 +73,27 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "AI evals",
       "Product evaluations",
+      "Start with half an hour of reading",
+      "Worked example: an agent that cancels orders",
+      "Turn what you read into checks",
+      "Pick a starting skill",
+      "What the security review found",
       "Hamel Husain",
       "Shreya Shankar",
       "Human trace review",
       "Error discovery",
       "LLM judges",
       "Held-out human labels",
+      "Code checks",
+      "Synthetic test data",
       "RAG grounding",
       "SkillSpector",
       "skills.sh security audits",
     ],
     href: "/guides/ai-evals-short-guide",
-    title: "AI evals: a quick guide",
+    title: "AI evals: read your traces first",
     summary:
-      "Start with human trace review, choose practical evaluation checks, and inspect scoped security results for all nine evals-skills packages.",
+      "Run a first eval in half an hour, with a worked example. Then choose among nine open-source evals skills and see what a security review of them found.",
   },
   {
     contentTopics: [
@@ -109,21 +122,25 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
   },
   {
     contentTopics: [
-      "Executive summary",
-      "Skill, tool, and plugin",
-      "Personalized Skills",
+      "Literature review",
+      "SkillsBench",
+      "Agents often miss the right skill",
+      "Personalized skills",
       "Task-matched guidance",
       "Retrieval and context",
       "Plugins and tools",
-      "Capability gain is not packaging gain",
-      "Evaluation design",
-      "Product architecture",
+      "Plugin packaging",
+      "Decide whether to add a skill",
+      "Test it on your own work",
+      "What these studies leave open",
+      "Memory and tool-use studies",
+      "MCP and plugin standards",
       "Security and cost",
     ],
     href: "/guides/skills-plugins-impact",
-    title: "Literature review of Skills Efficacy",
+    title: "What the research says about agent skills and plugins",
     summary:
-      "A research synthesis on personalized Skills, task-matched guidance, retrieval, plugin packaging, cost, and security—with the full supporting notes.",
+      "Skills help most when someone has already matched them to the task. A literature review of the measured gains, the failures and what nobody has tested yet.",
   },
   {
     contentTopics: [
@@ -476,16 +493,18 @@ export const guideCatalog: readonly GuideCatalogEntry[] = [
     contentTopics: [
       "About this verbatim edition",
       "Publisher-hosted original PDF",
+      "Three routes through the PDF",
       "Planning and design",
       "Testing and iteration",
       "Distribution and sharing",
       "Patterns and troubleshooting",
+      "What to check against current docs",
       "Source attribution",
     ],
     href: "/guides/anthropics-complete-guide-for-building-skills-for-claude",
     title: "Anthropic’s Complete Guide For Building Skills For Claude [VERBATIM]",
     summary:
-      "Anthropic’s original 33-page guide, presented through the publisher-hosted PDF with clear source attribution and no editorial rewriting.",
+      "Anthropic’s own 33-page PDF on planning, writing, testing and sharing skills, unedited, with page links to the part you need.",
   },
 ];
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#010a15" flood-opacity=".55"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="noise"/>
+      <feColorMatrix in="noise" values="0 0 0 0 .03  0 0 0 0 .1  0 0 0 0 .2  0 0 0 .16 -.03"/>
+      <feComposite in2="SourceGraphic" operator="in" result="speck"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Three recorded runs of different lengths, lined up at the same starting edge. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M40 58H318V130H40Z" fill="#f6f1e8"/>
+    <path d="M64 82H270M64 106H224" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".78" fill="none"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M40 154H440V226H40Z" fill="#fffdf8"/>
+    <path d="M64 178H336M64 202H292" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".78" fill="none"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M40 250H222V322H40Z" fill="#f6f1e8"/>
+    <path d="M64 274H188M64 298H150" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".78" fill="none"/>
+  </g></g>
+  <!-- The run a person has read and marked. -->
+  <g filter="url(#lift)">
+    <circle cx="394" cy="190" r="24" fill="#ff6954"/>
+    <path d="M383 191L391 199L406 182" fill="none" stroke="#fffdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- The ruler, applied after the reading. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M28 350H452V422H28Z" fill="#1c795e"/>
+    <path d="M40 350V388M80 350V370M120 350V388M160 350V370M200 350V388M240 350V370M280 350V388M320 350V370M360 350V388M400 350V370M440 350V388" stroke="#aee7ce" stroke-width="5" fill="none"/>
+  </g></g>
+</svg>

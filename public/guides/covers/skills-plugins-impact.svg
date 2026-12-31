@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#010a15" flood-opacity=".55"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="noise"/>
+      <feColorMatrix in="noise" values="0 0 0 0 .03  0 0 0 0 .1  0 0 0 0 .2  0 0 0 .16 -.03"/>
+      <feComposite in2="SourceGraphic" operator="in" result="speck"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/></feMerge>
+    </filter>
+  </defs>
+  <!-- The stand. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M229 108H251L256 412H224Z" fill="#f6f1e8"/>
+    <path d="M150 440C150 418 172 406 200 406H280C308 406 330 418 330 440Z" fill="#f6f1e8"/>
+  </g></g>
+  <!-- Cords, drawn first so the papers and the card sit in front of them. -->
+  <path d="M106 134L30 318M106 134L182 318M374 86L298 262M374 86L450 262" stroke="#aee7ce" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- The beam, dipping toward the papers. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M98 122L374 74A12 12 0 0 1 378 97L104 146A12 12 0 0 1 98 122Z" fill="#fffdf8"/>
+  </g></g>
+  <!-- Several papers in the lower pan. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M58 222H142V338H58Z" fill="#fffdf8" transform="rotate(-17 104 342)"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M66 220H150V338H66Z" fill="#f6f1e8" transform="rotate(16 104 342)"/>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <g transform="rotate(-2 104 342)">
+      <path d="M60 200H148V338H60Z" fill="#fffdf8"/>
+      <path d="M76 222H118M76 244H132M76 262H128M76 280H132M76 298H112" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".78" fill="none"/>
+    </g>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M22 316H190C186 360 152 382 106 382C60 382 26 360 22 316Z" fill="#1c795e"/>
+    <path d="M22 316H190" stroke="#aee7ce" stroke-width="4" stroke-linecap="round"/>
+  </g></g>
+  <!-- One card in the higher pan. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <g transform="rotate(5 374 280)">
+      <path d="M334 174H414V284H334Z" fill="#aee7ce"/>
+      <path d="M350 198H384M350 218H398M350 236H390" stroke="#1c795e" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+  </g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M290 260H458C454 304 420 326 374 326C328 326 294 304 290 260Z" fill="#1c795e"/>
+    <path d="M290 260H458" stroke="#aee7ce" stroke-width="4" stroke-linecap="round"/>
+  </g></g>
+  <!-- The pivot. -->
+  <g filter="url(#lift)">
+    <circle cx="240" cy="110" r="15" fill="#ff6954"/>
+  </g>
+</svg>

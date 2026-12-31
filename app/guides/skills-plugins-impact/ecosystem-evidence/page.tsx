@@ -7,7 +7,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const path = `${basePath}/guides/skills-plugins-impact/ecosystem-evidence`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
-  guide.deck ?? "Evidence and evaluation standards for Skills, plugins, tools, connectors, and MCP.";
+  guide.deck ?? "What the skill, MCP and plugin specifications cover, and the checks they leave to your team.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -21,9 +21,21 @@ export default function EcosystemEvidencePage() {
     <MarkdownGuidePage
       backHref="/guides/skills-plugins-impact"
       backLabel="Back to the research synthesis"
-      eyebrow="Research note · Ecosystem evidence"
+      eyebrow="Research note · Standards, tools and security"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/skills-plugins-impact.svg",
+        alt: "Paper-cut illustration: a balance scale dips under a stack of papers on one side while a single green card rides higher on the other",
+      }}
+      trustReceipt={{
+        sourceClass: "Three specifications, vendor pages and seven research papers",
+        lastVerified: "December 22, 2026",
+        interactionMode: "Read and plan",
+        effects: "None. Reading this page installs and runs nothing",
+        outcome: "A list of checks to run before you connect a tool or plugin",
+      }}
     />
   );
 }
