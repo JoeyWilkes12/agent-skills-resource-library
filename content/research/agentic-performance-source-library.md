@@ -12,7 +12,7 @@ related: ../drafts/skills-in-the-agentic-performance-system.md
 
 ## How to use this library
 
-This is not a list of “best agent platforms.” It is a source map for the seven performance levers in [Skills in the agentic performance system](../drafts/skills-in-the-agentic-performance-system.md):
+This is not a list of “best agent platforms.” It is a source map for the seven performance levers in [Skills in the agentic performance system](/guides/skills-in-the-agentic-performance-system):
 
 1. **Purpose** — what good looks like;
 2. **Intelligence** — which model configuration can do the work;

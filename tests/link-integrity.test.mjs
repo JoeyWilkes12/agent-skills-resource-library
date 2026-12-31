@@ -103,13 +103,30 @@ test("every authored hyperlink is valid and every local destination renders", as
     "/guides/skills-plugins-impact/personalized-skills-paper",
     "/guides/skills-plugins-impact/adjacent-literature",
     "/guides/skills-plugins-impact/ecosystem-evidence",
+    "/guides/agentic-performance-source-library",
+    "/guides/anthropics-complete-guide-for-building-skills-for-claude",
+    "/guides/controlled-variation-agent-nondeterminism",
+    "/guides/headroom-context-compression-evidence",
+    "/guides/jetbrains-caveman-token-benchmark",
+    "/guides/jetbrains-ponytail-code-benchmark",
+    "/guides/jetbrains-rtk-token-benchmark",
+    "/guides/obra-superpowers-skillspector-review",
+    "/guides/reviewing-ui-ux-pro-max-with-skillspector",
+    "/guides/skills-in-the-agentic-performance-system",
+    "/guides/skillspector-enterprise-training",
+    "/guides/skillspector-skill-demo",
+    "/guides/skillspector-skill-demo-v2",
+    "/guides/vercel-skills-sh-security-check",
   ]) {
     const response = await render(worker, pathname);
     assert.equal(response.status, 200, `${pathname} must render successfully`);
     pages.set(pathname, await response.text());
   }
 
-  const authoredHrefs = [...pages.values()].flatMap(hrefsFromHtml);
+  // A bare "#section" link points at the page that contains it.
+  const authoredHrefs = [...pages].flatMap(([pathname, html]) =>
+    hrefsFromHtml(html).map((href) => (href.startsWith("#") ? `${pathname}${href}` : href)),
+  );
   const resourceHrefs = resources.map((resource) => resource.url);
   const hrefs = [...new Set([...authoredHrefs, ...resourceHrefs])];
 
@@ -154,6 +171,13 @@ test("every authored hyperlink is valid and every local destination renders", as
         "utf8",
       );
       assert.match(asset, /^#\s+\S/m, `${href} must contain a Markdown heading`);
+      continue;
+    }
+
+    if (/^\/(?:guides|examples|downloads|evidence)\/.+\.[a-z0-9]+$/i.test(pathname)) {
+      assert.doesNotMatch(pathname, /\.\./, `${href} must stay in public files`);
+      const asset = await readFile(new URL(`../public${pathname}`, import.meta.url));
+      assert.ok(asset.length > 0, `${href} must contain downloadable content`);
       continue;
     }
 

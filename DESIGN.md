@@ -182,7 +182,7 @@ paper/navy/mint palette and dark-mode treatments.
 
 Guide rules:
 
-- The title and deck remain inside the high-contrast hero.
+- The title and deck remain inside the high-contrast hero. A guide may add one cover illustration beside them.
 - The trust receipt is the bridge from promise to proof.
 - On wide screens the table of contents is a 13–15rem sticky rail. On smaller screens it becomes an in-flow disclosure.
 - Body measure stays between 68ch and 72ch; tables and evidence figures may break out to the full reading column.
@@ -294,7 +294,7 @@ Each block has one job. A block name describes its meaning, not its appearance.
 - `GuideIndexHero`: explains the collection's job.
 - `GuideSearch`: searches titles, summaries, and curated content topics; reports why a result matched.
 - `GuideRow`: compact selection unit for non-featured guides.
-- `GuideHero`: family, title, deck, and one primary action.
+- `GuideHero`: family, title, deck, one primary action, and an optional cover illustration.
 - `TrustReceipt`: source class, verification date, interaction mode, effects, and outcome.
 - `GuideTableOfContents`: active-section navigation; numbers appear only for ordered procedures.
 
@@ -312,7 +312,8 @@ Each block has one job. A block name describes its meaning, not its appearance.
 - `GuideResourceLink`: a descriptive guide reference link with persistent mint color, underline, and a trailing northeast arrow.
 - `ComparisonTable`: direct comparison with a visible row/column header structure.
 - `GuideTableViewport`: native horizontal scrolling plus a synchronized visual header that remains fixed only while the table crosses the viewport.
-- `Figure`: image, useful alt text, caption, and source when external.
+- `GuideFigure`: image, useful alt text, caption, and source when external.
+- `GuideDiagram`: a flow, decision, comparison, stack, bar chart, or share chart drawn from data. See Diagrams and covers.
 
 ### Completion
 
@@ -322,6 +323,26 @@ Each block has one job. A block name describes its meaning, not its appearance.
 - `TroubleshootingMatrix`: symptom, likely cause, safest next check, escalation point.
 - `NextActions`: two to four actions grounded in the completed outcome.
 - `SourceList`: canonical links, access dates when appropriate, and provenance labels.
+
+### Diagrams and covers
+
+Diagrams are data, not drawings. Write the content once and `GuideDiagram` handles both themes, small screens, and the reading order. In Markdown, use a fenced block with the language `diagram` and a JSON body. In TSX, pass the same object as `spec`. A mistake in the data stops the build with a message naming the diagram.
+
+| Kind | Use it to show | Do not use it for |
+| --- | --- | --- |
+| `flow` | Two to six ordered steps, with an optional loop | Parts that have no order |
+| `decision` | One to six yes/no questions, each with an exit | Choices that depend on several factors at once |
+| `compare` | Two to four options side by side | More than about five points per option; use a table |
+| `layers` | Two to seven parts that sit on top of each other | Steps in time |
+| `bars` | One quantity across two to eight items, zero included | Two different units |
+| `share` | Two to five parts of one whole | Parts that overlap or do not add up |
+
+- The title states what the diagram shows. The caption adds the takeaway, a limit, or a method note, and links the source when the numbers come from somewhere else.
+- Tones are `neutral`, `accent`, `ready`, `review`, and `stop`. Use them only when the words already carry the same meaning. Use `accent` once per diagram.
+- Add a diagram when it is quicker to read than the paragraph it supports. One to three per guide is usual.
+- Never redraw a publisher's chart or paste its screenshot. Plot the published numbers and link the source.
+
+A cover is an original 480 × 480 SVG in `public/guides/covers/`, named after the guide. It shows the guide's main idea as cut paper on the navy hero: cream, white, mint, and deep mint shapes, one coral detail, soft shadows, no words, logos, robots, or brains. The alt text describes the scene in one sentence.
 
 ### Guide reference links
 
@@ -473,6 +494,9 @@ The existing code already supplies much of the foundation:
 | `app/guides/guide-reading-layout.tsx` | Reading shell | Keep; supports opt-in unnumbered contents for decision and conceptual guides; add consistent footer slots |
 | `app/guides/table-of-contents.tsx` | GuideTableOfContents | Active-state and compact behavior remain; `numbered={false}` uses an unordered list without section numbers |
 | `app/guides/markdown-guide.tsx` | Block parser/renderer | Evolve toward explicit semantic blocks and metadata rather than visual-only Markdown patterns |
+| `app/guides/guide-hero.tsx` | GuideHero, TrustReceipt | Shared by Markdown and bespoke guides; supports a cover illustration |
+| `app/guides/guide-diagram.tsx`, `app/guides/guide-diagram-spec.js` | GuideDiagram | Six diagram kinds drawn from validated data; available as a Markdown fence and as a component |
+| `app/guides/guide-figure.tsx` | GuideFigure | Shared caption and source line for images and diagrams |
 | `app/guides/guide-table-viewport.tsx` | GuideTableViewport | Shared bounded sticky-header and horizontal-scroll behavior for Markdown and bespoke tables |
 | `app/guides/markdown-guide-page.tsx` | Standard guide template | Supports an opt-in trust receipt with source, verification date, reading mode, linked workflow effects, and outcome; supports unnumbered decision contents |
 | Bespoke `page.tsx` guides | Specialized blocks | Promote patterns only after three same-intent uses; otherwise keep local |
