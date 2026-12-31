@@ -324,6 +324,7 @@ a {
 
 .header-menu-link:hover,
 .header-menu-link[aria-current="page"] {
+  color: var(--ink);
   background: var(--mint);
 }
 
@@ -1072,6 +1073,7 @@ a {
 .guides-promo-link:focus-visible,
 .guides-feature:focus-visible,
 .guides-list li > a:focus-visible,
+.guides-search-library:focus-visible,
 .resource-link:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -1418,19 +1420,15 @@ footer p:first-child {
     var(--paper);
 }
 
-.guides-index-article {
-  width: min(100% - 40px, 1120px);
-  margin: 0 auto;
-  padding: clamp(64px, 9vw, 128px) 0 clamp(80px, 10vw, 144px);
+.guides-index {
+  padding: clamp(64px, 8vw, 104px) max(4vw, calc((100vw - var(--content-width)) / 2)) clamp(72px, 9vw, 128px);
 }
 
-.guides-index-hero {
-  max-width: 760px;
-  padding-bottom: clamp(48px, 7vw, 88px);
-  border-bottom: 1px solid var(--line);
+.library-hero {
+  padding: clamp(64px, 8vw, 112px) max(4vw, calc((100vw - var(--content-width)) / 2)) clamp(48px, 6vw, 80px);
 }
 
-.guides-index-hero h1 {
+.library-hero h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(3.2rem, 7vw, 6rem);
@@ -1440,7 +1438,7 @@ footer p:first-child {
   text-wrap: balance;
 }
 
-.guides-index-hero p {
+.library-hero p {
   max-width: 62ch;
   margin: 30px 0 0;
   color: #465769;
@@ -1557,6 +1555,19 @@ footer p:first-child {
   letter-spacing: 0.04em;
 }
 
+.guides-search-library {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mint-dark);
+  font-size: 0.9rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .guides-list li .guides-found-inside,
 .guides-feature-copy > .guides-found-inside {
   margin: 14px 0 0 !important;
@@ -1591,6 +1602,7 @@ footer p:first-child {
 
 .guides-empty h2 {
   max-width: 19ch;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2rem, 4vw, 3.6rem);
@@ -1717,6 +1729,7 @@ footer p:first-child {
 
 .guides-list-header h2 {
   max-width: 12ch;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.25rem, 4vw, 4rem);
@@ -1777,6 +1790,35 @@ footer p:first-child {
   margin: 10px 0 0;
   color: #465769;
   line-height: 1.6;
+}
+
+@media (min-width: 1180px) {
+  /* The header's columns match the rows: 8px padding, then a 32px gap, a 24px arrow and 8px. */
+  .guides-list-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    column-gap: 64px;
+    padding-right: 64px;
+    padding-left: 8px;
+  }
+
+  .guides-list-header h2 {
+    margin-left: -8px;
+  }
+
+  .guides-list li > a {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+
+  .guides-list li > a > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    column-gap: 64px;
+    align-items: baseline;
+  }
+
+  .guides-list li .guides-found-inside {
+    grid-column: 2;
+  }
 }
 
 .guides-list li > a > span {
@@ -4232,7 +4274,7 @@ footer p:first-child {
 :root[data-theme="dark"] .card-description,
 :root[data-theme="dark"] .card-tags span,
 :root[data-theme="dark"] .library-message span,
-:root[data-theme="dark"] .guides-index-hero p,
+:root[data-theme="dark"] .library-hero p,
 :root[data-theme="dark"] .guides-feature-copy > p,
 :root[data-theme="dark"] .guides-list-header p,
 :root[data-theme="dark"] .guides-list li p,
@@ -4298,6 +4340,7 @@ footer p:first-child {
   color: var(--theme-muted);
 }
 
+:root[data-theme="dark"] .guides-search-library,
 :root[data-theme="dark"] .guides-search-status,
 :root[data-theme="dark"] .guides-found-inside,
 :root[data-theme="dark"] .guides-empty > p button {
@@ -4610,6 +4653,11 @@ footer p:first-child {
 
   .hero-download-link {
     margin-top: 26px;
+  }
+
+  .guides-index,
+  .library-hero {
+    padding-inline: 20px;
   }
 
   .guides-search {

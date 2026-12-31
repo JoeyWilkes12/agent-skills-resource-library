@@ -8,7 +8,7 @@ const themeScript = `try{const saved=localStorage.getItem("agent-skills-theme");
 export const metadata: Metadata = {
   title: "Agent Skills Resource Library",
   description:
-    "A searchable, novice-friendly library for learning, building, troubleshooting, and evaluating agent skills.",
+    "Original guides for building and evaluating AI agent skills, plus a searchable resource library.",
   metadataBase: new URL(siteUrl),
   icons: {
     icon: `${basePath}/favicon.png`,

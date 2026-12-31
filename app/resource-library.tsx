@@ -232,11 +232,16 @@ export function ResourceLibrary() {
   const [error, setError] = useState("");
   const [urlStateReady, setUrlStateReady] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
+  const openAtResults = useRef(false);
   const filterShellRef = useRef<HTMLDivElement>(null);
   const filterTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const initial = parseInitialSelections();
+    openAtResults.current =
+      initial.query !== "" ||
+      initial.sort !== "curated" ||
+      DIMENSIONS.some((dimension) => initial.selections[dimension].length > 0);
     const urlStateFrame = window.requestAnimationFrame(() => {
       setQuery(initial.query);
       setSelections(initial.selections);
@@ -310,6 +315,15 @@ export function ResourceLibrary() {
 
     return () => window.cancelAnimationFrame(urlStateFrame);
   }, []);
+
+  // A shared search or filter opens at its results, below the starting points.
+  useEffect(() => {
+    if (loading || !openAtResults.current) return;
+    openAtResults.current = false;
+    if (window.scrollY === 0) {
+      document.getElementById("library")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, [loading]);
 
   useEffect(() => {
     if (!urlStateReady || typeof window === "undefined") return;
@@ -479,47 +493,21 @@ export function ResourceLibrary() {
 
   return (
     <main>
-      <SiteHeader
-        variant="site"
-        homeHref="#top"
-        homeLabel="Agent Skills Resource Library"
-        linksHref="#library"
-      />
+      <SiteHeader currentSection="library" variant="site" />
 
-      <section className="hero" id="top">
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-copy">
-          <h1>
-            Extensive guidance for <span className="hero-title-accent">AI agent skills</span>.
-          </h1>
-          <p className="hero-intro">
-            Learn what skills are, build reliable workflows, troubleshoot what
-            breaks, and evaluate whether they actually improve results.
-          </p>
-          <a
-            className="hero-download-link"
-            href={`${basePath}/data/resources.csv`}
-            download="agent-skills-resource-library.csv"
-          >
-            Download all resources (CSV) <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <div className="hero-artifact" aria-hidden="true">
-          <span>SKILL</span>
-          <strong>.md</strong>
-        </div>
-      </section>
-
-      <section className="guides-promo" aria-labelledby="guides-promo-heading">
-        <div>
-          <h2 id="guides-promo-heading">Go deeper with original guides.</h2>
-          <p>
-            The library collects useful resources. Guides are where we unpack
-            the judgment, trade-offs, and engineering work behind them.
-          </p>
-        </div>
-        <a className="guides-promo-link" href={`${basePath}/guides`}>
-          Explore guides <span aria-hidden="true">→</span>
+      <section className="library-hero">
+        <h1>Resource library</h1>
+        <p>
+          Documentation, courses, articles, and tools for agent skills, each
+          with a short summary. Search the collection, filter it, or sort it by
+          rating or date added.
+        </p>
+        <a
+          className="hero-download-link"
+          href={`${basePath}/data/resources.csv`}
+          download="agent-skills-resource-library.csv"
+        >
+          Download all resources (CSV) <span aria-hidden="true">↓</span>
         </a>
       </section>
 
@@ -545,7 +533,7 @@ export function ResourceLibrary() {
       <section className="library-section" id="library" aria-labelledby="library-heading">
         <div className="library-heading-row">
           <div>
-            <h2 id="library-heading">Skills library</h2>
+            <h2 id="library-heading">All resources</h2>
           </div>
           <p>
             Curated for novices, with primary sources prioritized and
@@ -781,6 +769,19 @@ export function ResourceLibrary() {
             </button>
           )}
         </div>
+      </section>
+
+      <section className="guides-promo" aria-labelledby="guides-promo-heading">
+        <div>
+          <h2 id="guides-promo-heading">Go deeper with original guides.</h2>
+          <p>
+            The library collects useful resources. Guides are where we unpack
+            the judgment, trade-offs, and engineering work behind them.
+          </p>
+        </div>
+        <a className="guides-promo-link" href={`${basePath}/`}>
+          Explore guides <span aria-hidden="true">→</span>
+        </a>
       </section>
 
       <footer>

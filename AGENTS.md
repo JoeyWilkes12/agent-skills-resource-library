@@ -8,7 +8,7 @@
 
 # Changelog maintenance
 
-- Every user-visible website change must be reflected in the About-page changelog. The changelog is generated from Git history, so use a clear, visitor-facing commit subject and run `npm run changelog:generate` before previewing or building. Do not hand-edit `app/about/generated/changelog.json`.
+- Every user-visible website change must be reflected in the About-page changelog. The changelog is generated from Git history, so use a clear, visitor-facing commit subject (and pull request title, because a pull request merged with a merge commit is listed by its title) and run `npm run changelog:generate` before previewing or building. Do not hand-edit `app/about/generated/changelog.json`.
 - Preserve row-level history for `public/data/resources.csv`: every newly committed resource ID must produce its own `Added` entry, even when that CSV row is the commit's only change.
 
 # Delivery and publication status

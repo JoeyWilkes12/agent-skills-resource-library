@@ -104,6 +104,7 @@ function classifySubject(subject) {
   if (/^(?:Fix|Correct)/i.test(subject)) return "Fixed";
   if (/^(?:Remove|Retire)/i.test(subject)) return "Removed";
   if (/^Deprecat/i.test(subject)) return "Deprecated";
+  if (/^Rewrite/i.test(subject)) return "Changed";
   if (/secur/i.test(subject)) return "Security";
   if (/^(?:Add|Draft|Create)/i.test(subject)) return "Added";
   return "Changed";
@@ -116,6 +117,8 @@ function normalizeSubject(subject) {
       "Added the About page with a QR code for quick access.",
     "Add hamburger navigation menu": "Added the responsive navigation menu.",
     "Title Change - manual": "Clarified the site title.",
+    "Add diagrams and cover art to guides, and rewrite the rtk guide":
+      "Added diagrams and cover art to guides, and rewrote the rtk guide.",
   };
   if (exact[clean]) return exact[clean];
 
@@ -128,9 +131,11 @@ function normalizeSubject(subject) {
     [/^Expand\b/i, "Expanded"],
     [/^Fix\b/i, "Fixed"],
     [/^Make\b/i, "Made"],
+    [/^Move\b/i, "Moved"],
     [/^Refine\b/i, "Refined"],
     [/^Remove\b/i, "Removed"],
     [/^Retire\b/i, "Retired"],
+    [/^Rewrite\b/i, "Rewrote"],
     [/^Show\b/i, "Displayed"],
     [/^Use\b/i, "Used"],
   ];
@@ -158,19 +163,30 @@ function isMaintenanceSubject(subject) {
   );
 }
 
+/**
+ * GitHub names a merge commit "Merge pull request #1 from …" and puts the pull
+ * request's title on the first line of the body. Returns that title, or "" for
+ * any other merge.
+ */
+export function pullRequestTitle(subject, body) {
+  if (!/^Merge pull request #\d+ from /.test(subject)) return "";
+  return body.trim().split("\n")[0].trim();
+}
+
 function commitMetadata(commit) {
-  const [hash, parents, date, ...subjectParts] = git([
+  const [hash, parents, date, subject, body = ""] = git([
     "show",
     "-s",
     "--date=format:%Y-%m-%d",
-    "--format=%H%x00%P%x00%ad%x00%s",
+    "--format=%H%x00%P%x00%ad%x00%s%x00%b",
     commit,
   ]).split("\0");
   return {
     hash,
     parents: parents ? parents.split(" ") : [],
     date,
-    subject: subjectParts.join("\0"),
+    subject,
+    body,
   };
 }
 
@@ -221,17 +237,20 @@ export function buildChangelog() {
       });
     }
 
-    const isMerge = metadata.parents.length > 1;
+    const subject =
+      metadata.parents.length > 1
+        ? pullRequestTitle(metadata.subject, metadata.body)
+        : metadata.subject;
     if (
       added.length === 0 &&
       removed.length === 0 &&
-      !isMerge &&
-      !isMaintenanceSubject(metadata.subject) &&
+      subject &&
+      !isMaintenanceSubject(subject) &&
       isVisitorFacing(files)
     ) {
-      addEntry(metadata.date, classifySubject(metadata.subject), {
+      addEntry(metadata.date, classifySubject(subject), {
         kind: "project",
-        text: normalizeSubject(metadata.subject),
+        text: normalizeSubject(subject),
         commit: metadata.hash,
       });
     }

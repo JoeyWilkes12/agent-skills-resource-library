@@ -172,6 +172,15 @@ export function GuidesSearch({ basePath }: { basePath: string }) {
             ? `${results.length} ${results.length === 1 ? "guide" : "guides"} matching`
             : `${guideCatalog.length} guides`}
         </p>
+        {hasQuery ? (
+          <a
+            className="guides-search-library"
+            href={`${basePath}/library/?q=${encodeURIComponent(query.trim())}`}
+          >
+            Search the resource library for “{query.trim()}”{" "}
+            <span aria-hidden="true">→</span>
+          </a>
+        ) : null}
       </form>
 
       {hasQuery && results.length === 0 ? (

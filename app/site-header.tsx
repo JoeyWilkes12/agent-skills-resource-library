@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type CurrentSection = "guides" | "about";
+type CurrentSection = "guides" | "library" | "about";
 
 type SiteHeaderProps = {
   currentSection?: CurrentSection;
-  homeHref?: string;
-  homeLabel?: string;
-  linksHref?: string;
   variant?: "site" | "guide";
 };
 
@@ -197,9 +194,6 @@ function ThemeToggle() {
 
 export function SiteHeader({
   currentSection,
-  homeHref = `${basePath}/`,
-  homeLabel = "Back to the library",
-  linksHref = `${basePath}/#library`,
   variant = "guide",
 }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -210,7 +204,7 @@ export function SiteHeader({
 
   return (
     <header className={variant === "site" ? "site-header" : "guide-header"}>
-      <a className="wordmark" href={homeHref} aria-label={homeLabel}>
+      <a className="wordmark" href={`${basePath}/`} aria-label="Agent Skills Library home">
         <span className="wordmark-mark" aria-hidden="true">
           AS
         </span>
@@ -246,16 +240,21 @@ export function SiteHeader({
             aria-label="Primary navigation"
             hidden={!isMenuOpen}
           >
-            <a className="header-menu-link" href={linksHref} onClick={closeMenu}>
-              Links
-            </a>
             <a
               className="header-menu-link"
-              href={`${basePath}/guides`}
+              href={`${basePath}/`}
               aria-current={currentSection === "guides" ? "page" : undefined}
               onClick={closeMenu}
             >
               Guides
+            </a>
+            <a
+              className="header-menu-link"
+              href={`${basePath}/library`}
+              aria-current={currentSection === "library" ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              Resource library
             </a>
             <a
               className="header-menu-link"

@@ -5,6 +5,7 @@ import test from "node:test";
 import {
   detectResourceChanges,
   parseCsv,
+  pullRequestTitle,
   recordsFromCsv,
 } from "../scripts/generate-changelog.mjs";
 
@@ -35,6 +36,17 @@ test("does not treat edits or row reordering as additions", () => {
   const changes = detectResourceChanges(previous, current);
 
   assert.deepEqual(changes, { added: [], removed: [] });
+});
+
+test("reads a merged pull request's title from its merge commit", () => {
+  assert.equal(
+    pullRequestTitle(
+      "Merge pull request #27 from JoeyWilkes12/claude/guides-rewrite-research",
+      "\nRewrite the research, evals and ratings guides\n",
+    ),
+    "Rewrite the research, evals and ratings guides",
+  );
+  assert.equal(pullRequestTitle("Merge branch 'main' into topic", "# Conflicts:"), "");
 });
 
 test("generated history contains one addition event for every current resource id", async () => {

@@ -30,29 +30,71 @@ async function guideHtmlFiles(directory = new URL("../out/guides/", import.meta.
   return files.flat();
 }
 
-test("server-renders the resource library shell", async () => {
+const PRIMARY_MENU =
+  /href="\/"[^>]*>Guides<\/a><a[^>]+href="\/library"[^>]*>Resource library<\/a><a[^>]+href="\/about"[^>]*>About<\/a>/;
+
+test("server-renders the guides as the home page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
   assert.match(html, /<title>Agent Skills Resource Library<\/title>/i);
+  assert.match(html, /<meta name="description" content="Original guides for building/);
+  assert.match(html, /<link rel="canonical" href="http:\/\/localhost:3000\/"\/>/);
   assert.match(html, /Extensive guidance for(?:<!-- -->|\s|&nbsp;)+.*AI agent skills.*\./);
-  assert.match(html, /Skills library/);
+  assert.match(html, /troubleshoot/i);
+  assert.doesNotMatch(html, /resources\.csv|Download all resources/);
+  assert.match(html, /<h2 id="guides-heading">Guides for building skills that hold up\.<\/h2>/);
+  assert.match(html, /Search the guides/);
   assert.match(html, /<div class="header-menu">/);
   assert.match(html, /aria-label="Open primary navigation"/);
-  assert.match(
-    html,
-    /href="#library">Links<\/a><a[^>]+href="\/guides">Guides<\/a><a[^>]+href="\/about">About<\/a>/,
-  );
-  assert.match(html, /href="\/data\/resources\.csv"/);
+  assert.match(html, PRIMARY_MENU);
+  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
+});
+
+test("server-renders the resource library as the second page", async () => {
+  const response = await renderPath("/library");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<title>Resource library \| Agent Skills Resource Library<\/title>/i);
+  assert.match(html, /<h1>Resource library<\/h1>/);
+  assert.match(html, /<h2 id="library-heading">All resources<\/h2>/);
+  assert.match(html, /id="library"/);
+  assert.match(html, PRIMARY_MENU);
+  assert.match(html, /<a[^>]+href="\/data\/resources\.csv"[^>]*>Download all resources \(CSV\)/);
   assert.match(html, /href="\/guides\/resource-ratings"/);
   assert.doesNotMatch(html, /href="\/data\/resource-ratings\.md"/);
-  assert.match(html, /Download all resources \(CSV\)/);
   assert.match(html, /aria-label="Filter resources"/);
-  assert.match(html, /troubleshoot/i);
-  assert.doesNotMatch(html, /Explore the library/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
+});
+
+test("the home page forwards old library links and leaves guide searches alone", async () => {
+  const html = await (await render()).text();
+  const [, script] = html.match(/<script>(\(function\(\)\{function forward.*?)<\/script>/s);
+  const open = (search, hash = "") => {
+    const page = { destination: null, listeners: {} };
+    page.location = { search, hash, replace: (url) => { page.destination = url; } };
+    const listen = (type, listener) => { page.listeners[type] = listener; };
+    new Function("location", "addEventListener", script)(page.location, listen);
+    return page;
+  };
+  const visit = (search, hash) => open(search, hash).destination;
+
+  assert.equal(visit("", "#library"), "/library/");
+  assert.equal(visit("?q=evals&topic=security"), "/library/?q=evals&topic=security");
+  for (const parameter of ["sort", "intent", "resource_type", "publisher", "level"]) {
+    assert.equal(visit(`?${parameter}=x`), `/library/?${parameter}=x`);
+  }
+  assert.equal(visit(""), null);
+  assert.equal(visit("?q=security"), null);
+  assert.equal(visit("", "#guides"), null);
+
+  // The home page may already be open when someone follows an old #library link.
+  const page = open("");
+  page.location.hash = "#library";
+  page.listeners.hashchange();
+  assert.equal(page.destination, "/library/");
 });
 
 test("server-renders the About page and its QR code", async () => {
@@ -240,6 +282,7 @@ test("server-renders the Guides index and its published entries", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
+  assert.match(html, /<link rel="canonical" href="http:\/\/localhost:3000\/"\/>/);
   assert.match(html, /Guides for building skills that hold up/);
   assert.match(html, /role="search"/);
   assert.match(html, /Search the guides/);

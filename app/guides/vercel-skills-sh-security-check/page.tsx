@@ -540,7 +540,7 @@ python3 scripts/check_skills_sh_security.py \\
             </section>
           </div>
 
-          <a className="guide-back" href={`${basePath}/guides`}>
+          <a className="guide-back" href={`${basePath}/#guides`}>
             ← Back to guides
           </a>
         </GuideReadingLayout>
