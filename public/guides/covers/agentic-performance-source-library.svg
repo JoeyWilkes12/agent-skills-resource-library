@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <filter id="lift" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="480">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#010a15" flood-opacity=".55"/>
+    </filter>
+    <filter id="near" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="480">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#010a15" flood-opacity=".5"/>
+    </filter>
+    <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="480">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="noise"/>
+      <feColorMatrix in="noise" values="0 0 0 0 .03  0 0 0 0 .1  0 0 0 0 .2  0 0 0 .16 -.03"/>
+      <feComposite in2="SourceGraphic" operator="in" result="speck"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/></feMerge>
+    </filter>
+  </defs>
+  <!-- The back wall and sides of the drawer, seen from slightly above. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M92 168H388L436 316H44Z" fill="#16324f"/>
+  </g></g>
+  <!-- Back rows. Two of the chosen cards stand up out of them. -->
+  <g filter="url(#near)"><g filter="url(#grain)"><path d="M108 156H372V300H108Z" fill="#e6ddcd"/></g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M126 74H190L200 90H330V300H126Z" fill="#1c795e"/>
+    <path d="M150 118H292M150 140H256" stroke="#aee7ce" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g></g>
+  <g filter="url(#near)"><g filter="url(#grain)"><path d="M98 184H382V310H98Z" fill="#f6f1e8"/></g></g>
+  <g filter="url(#near)"><g filter="url(#grain)"><path d="M90 206H390V320H90Z" fill="#e6ddcd"/></g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M176 136H296L306 120H362V136H384V330H176Z" fill="#fffdf8"/>
+    <path d="M200 166H352M200 188H322" stroke="#16324f" stroke-width="8" stroke-linecap="round" fill="none" opacity=".78"/>
+    <circle cx="334" cy="135" r="9" fill="#ff6954"/>
+  </g></g>
+  <g filter="url(#near)"><g filter="url(#grain)"><path d="M80 232H400V336H80Z" fill="#f6f1e8"/></g></g>
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M94 212H112L122 196H178L188 212H290V340H94Z" fill="#aee7ce"/>
+    <path d="M118 238H256" stroke="#1c795e" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g></g>
+  <g filter="url(#near)"><g filter="url(#grain)"><path d="M70 258H410V346H70Z" fill="#e6ddcd"/></g></g>
+  <g filter="url(#near)"><g filter="url(#grain)"><path d="M60 280H420V356H60Z" fill="#f6f1e8"/></g></g>
+  <!-- The drawer front, with a label holder and a pull. -->
+  <g filter="url(#lift)"><g filter="url(#grain)">
+    <path d="M36 304H444V436H36Z" fill="#1c795e"/>
+    <path d="M36 304H444V316H36Z" fill="#aee7ce"/>
+    <path d="M176 336H304V374H176Z" fill="#fffdf8"/>
+    <path d="M196 355H284" stroke="#16324f" stroke-width="7" stroke-linecap="round" opacity=".78"/>
+  </g></g>
+  <g filter="url(#near)">
+    <path d="M206 392H274V400A34 22 0 0 1 206 400Z" fill="#071b33"/>
+    <path d="M206 392H274" stroke="#aee7ce" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

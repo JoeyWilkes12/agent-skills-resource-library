@@ -7,7 +7,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const path = `${basePath}/guides/agentic-performance-source-library`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
-  guide.deck ?? "An annotated reading map for the systems that shape agentic performance.";
+  guide.deck ??
+  "An annotated list of sources on what makes AI agents work well, with a note on what to open each one for.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -19,9 +20,21 @@ export const metadata: Metadata = {
 export default function AgenticPerformanceSourceLibraryPage() {
   return (
     <MarkdownGuidePage
-      eyebrow="Guide · Research library"
+      eyebrow="Guide · Source library"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/agentic-performance-source-library.svg",
+        alt: "Paper-cut illustration: an open card-index drawer packed with cream cards, with three green and white cards pulled up above the rest",
+      }}
+      trustReceipt={{
+        sourceClass: "Specifications, vendor documentation, papers and essays",
+        lastVerified: "December 22, 2026",
+        interactionMode: "Read",
+        effects: "Reading only",
+        outcome: "Find a source that can support your claim",
+      }}
     />
   );
 }

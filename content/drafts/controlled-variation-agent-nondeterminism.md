@@ -1,264 +1,229 @@
 ---
-title: "Controlled variation: the capability and control problem of AI agents"
+title: "Decide where your agent is allowed to vary"
 type: Guide concept
 family: concept
 status: Published
-last_verified: 2026-09-08
+last_verified: 2026-12-22
 source_class: mixed
 interaction_mode: read
-audience: Enterprise consultants and program leaders learning agentic AI
+audience: Developers and team leads who run coding agents
 ---
 
-# Controlled variation: the capability and control problem of AI agents
+# Decide where your agent is allowed to vary
 
-*Why the flexibility that lets an agent tackle unfamiliar work also makes its behavior harder to reproduce—and how skills, scripts, guardrails, and evals make that tradeoff governable.*
+*Give an agent the same request twice and it may take a different route each time. Some steps benefit from that. Others need a check the model can't skip.*
 
-## Technical summary
+An agent picks its own steps as it goes. Models can [take on new tasks](https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html) from instructions and a few examples, and letting them [reason between actions](https://arxiv.org/abs/2210.03629) helps them revise a plan when something unexpected happens. That is why an agent can handle a request nobody wrote a script for. It is also why two runs of one request can use different tools, read different files and reach different answers.
 
-AI agents are valuable for the same reason they are difficult to control: they do not merely execute one prewritten path. A capable model can interpret an unfamiliar request, assemble a plan from general knowledge and current context, select tools, observe results, and revise its approach. That generative flexibility lets the system address new instances and changing conditions without task-specific retraining or a script that anticipated every step.
+You can't expect a flexible agent to repeat itself exactly, but you can choose where the differences show up. Put permissions, calculations and anything you can't undo in code or behind a human approval. Describe the rest of the method in a Skill, then run it several times to see how much the results differ.
 
-It also means that the same request may produce a different plan, tool sequence, explanation, or result on another run. Variation can enter through model inference, retrieved context, memory, tool responses, external state, orchestration, and infrastructure. “Set the temperature to zero” is therefore not an enterprise reproducibility strategy.
+If you know every step before the run starts, ordinary code may be the better choice. Anthropic [separates workflows from agents](https://www.anthropic.com/engineering/building-effective-agents) on this point: a workflow follows paths set in code, while an agent directs its own process. Its advice is to use the simplest option that works.
 
-The practical objective is not to make every part of an agent deterministic. It is to **control where variation is acceptable**:
+## Sort each step by what a wrong answer costs
 
-- Let the agent vary its hypotheses, research path, decomposition, and language when that flexibility creates value.
-- Make calculations, transformations, permissions, state changes, required fields, and stop conditions deterministic where feasible.
-- Use a Skill to document the method, assumptions, evidence rules, decision points, and recovery path.
-- Use scripts and schemas for mechanics that should produce the same answer from the same validated inputs.
-- Use guardrails to block or interrupt prohibited behavior at runtime.
-- Use repeated-trial evals, traces, and production monitoring to estimate how often the whole system succeeds, violates a constraint, or drifts.
-- Keep accountable human judgment at consequential boundaries.
+Go through your workflow one step at a time and ask these questions in order.
 
-The design target is **controlled variation**: diverse paths and expressions inside a stable envelope of acceptable outcomes.
+```diagram
+{
+  "kind": "decision",
+  "title": "Which steps may vary",
+  "questions": [
+    {
+      "question": "Would one wrong result break a rule, lose money or be hard to undo?",
+      "exit": { "when": "Yes", "outcome": "Must not vary. Enforce it outside the model with a permission, a hard limit or a human approval.", "tone": "stop" }
+    },
+    {
+      "question": "Is there one correct answer that code can compute or look up?",
+      "exit": { "when": "Yes", "outcome": "Must not vary. Give the agent a script or service to call.", "tone": "stop" }
+    },
+    {
+      "question": "Are you using a model here because you want it to try different approaches?",
+      "exit": { "when": "Yes", "outcome": "Should vary. Leave it to the model and judge the result.", "tone": "ready" }
+    }
+  ],
+  "otherwise": { "outcome": "May vary within limits. Describe the method in a Skill, set budgets and test repeated runs.", "tone": "review" },
+  "caption": "The finished sort is a variability budget: a list of where differences are acceptable. The three groups are this library's own synthesis of the sources below, not a published standard."
+}
+```
 
-## The feature and the failure mode are the same thing
+The sort guards against two mistakes. One is letting the model improvise a calculation or a permission because it wrote the rest of the report well. The other is prescribing an exact sequence of tool calls and failing every run that departs from it. Anthropic [found those tests brittle](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), because agents regularly find valid routes that the test's author didn't expect. Check the result and the few steps that must hold, and use the rest of the trace for debugging.
 
-Traditional automation begins with a path. A developer specifies the states, branches, calculations, and actions. The program may process millions of cases, but it remains bounded by rules someone encoded in advance.
+AWS reaches a similar rule from the security side. It recommends [coded logic by default](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/best-practices-system-design.html), with AI only where it does something code can't. The reasons it gives include faster and cheaper runs, easier testing and less exposure to prompt injection.
 
-An agent begins with a goal and a set of capabilities. Its path can be formed at runtime. It may search for evidence, decide that a spreadsheet must be inspected, write a small transformation, discover that a source is incomplete, and change the plan. Anthropic draws the same architectural line between workflows, whose code paths are predefined, and agents, whose models dynamically direct their processes and tool use. It recommends agents for open-ended problems where the necessary steps cannot be hardcoded in advance ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)).
+## Worked example: a vendor security review
 
-That ability is often described as creativity. For enterprise work, a narrower phrase is more useful: **generative flexibility**. It is the capacity to produce a task-specific response or action plan that was not stored as an exact template.
+Suppose an agent drafts a preliminary risk brief on a software vendor. Every vendor has a different architecture, contract and set of certificates, so a fixed form will miss things. The scoring and the access rules shouldn't change from one vendor to the next.
 
-This is not creation from nothing. The model was extensively pretrained; the agent also depends on the instructions, data, tools, software, and environment available during the run. The important shift is that the organization does not need to train a new model or supply an exact executable procedure for every new instance. The GPT-3 paper established the modern few-shot pattern: a pretrained language model performed many tasks from instructions and examples in context without task-specific parameter updates ([Brown et al., NeurIPS 2020](https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html)). ReAct later showed how interleaving reasoning with actions can help a model update plans, use external information, and respond to exceptions ([Yao et al., ICLR 2023](https://openreview.net/pdf?id=WE_vluYUL-X)).
+```diagram
+{
+  "kind": "compare",
+  "title": "One workflow, sorted into three groups",
+  "columns": [
+    {
+      "label": "Fixed in code",
+      "note": "Must not vary",
+      "tone": "stop",
+      "items": [
+        "Read-only access, with no way to contact the vendor",
+        "Approved weights, applied by a scoring script",
+        "A validator that rejects missing fields or evidence links",
+        "Escalation when the agent meets prohibited data or can't support a high-risk conclusion",
+        "A person who approves the rating and anything sent outside"
+      ]
+    },
+    {
+      "label": "Described in the Skill",
+      "note": "May vary within limits",
+      "tone": "review",
+      "items": [
+        "Which sources count as authoritative",
+        "What may be assumed and what must be flagged",
+        "Report structure and citation rules",
+        "When to stop and ask"
+      ]
+    },
+    {
+      "label": "Left to the agent",
+      "note": "Should vary",
+      "tone": "ready",
+      "items": [
+        "Which documents and claims look important",
+        "Which follow-up questions to raise",
+        "How to read sources that conflict",
+        "How to replan when a document is missing"
+      ]
+    }
+  ],
+  "caption": "This is an illustration, not a case study. Two briefs on the same vendor can read differently and both be acceptable, as long as they apply the same weights, show the same missing evidence and stop at the same point."
+}
+```
 
-This makes agents attractive when work contains:
+The test cases for this agent would include reworded requests, missing documents, contradictory evidence, expired certificates, tool errors and a changed risk policy. Each case runs more than once. The trace records the Skill version, sources, model settings and assumptions, so a reviewer can see what produced each brief.
 
-- unstructured documents or conversations;
-- incomplete or ambiguous requirements;
-- exceptions that overwhelm a rules engine;
-- changing sources, tools, or external conditions;
-- a sequence of steps that cannot be known until intermediate results arrive; or
-- a need to explore several plausible approaches before choosing one.
+## Setting the temperature to zero doesn't make runs identical
 
-The tradeoff is structural. If the path is generated at runtime, two valid runs need not look alike. The flexibility that creates coverage beyond a fixed script also creates a distribution of possible behaviors rather than one guaranteed trajectory.
+Temperature controls how much randomness goes into choosing each token (a word or part of one), so zero sounds like the fix. Thinking Machines Lab [sent one prompt 1,000 times](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) to an open Qwen3 model at temperature zero and got 80 different answers. All of them matched for the first 102 tokens. At the next token, 992 went one way and eight went another.
 
-## Nondeterminism is a system property, not a temperature setting
+The lab traced this to the server. Requests are computed in batches, the batch size changes with load, and that shifts the arithmetic slightly. With code rewritten to ignore batch size, all 1,000 answers matched. In a separate speed test on a smaller model, the rewritten code was slower.
 
-“The model is nondeterministic” is true but incomplete. A deployed agent combines multiple sources of variation and change.
+The model is also only one of the places where two runs can part ways.
 
-| Layer | What can vary | What helps control or diagnose it |
+![Two identical request cards start side by side on parallel tracks and pass five stations: Model, Context, Tools and data, Orchestration and Runtime. At each station something small, such as retrieved passages or retries, nudges one of the tracks, so they drift apart and end at two different answers.](/guides/visuals/two-runs.webp "Five of the six places in the table below. Grading comes after the answers, so it isn't shown.")
+
+| Where | What can differ | What helps |
 | --- | --- | --- |
-| Model inference | Token choices, reasoning, tool selection, argument construction | Pin the model version and settings; use structured outputs; run repeated trials |
-| Context | Prompt wording, Skill selection, retrieved passages, conversation history, memory | Version instructions and Skills; snapshot inputs; record retrieved context; test paraphrases |
-| Tools and data | Search rankings, API responses, database state, UI layout, timestamps, rate limits | Use stable APIs; validate inputs and outputs; mock or record dependencies for tests; verify end state |
-| Orchestration | Routing, handoffs, retries, concurrency, stop decisions | Make routing deterministic where possible; set budgets and stop conditions; checkpoint state |
-| Runtime | Dependency versions, resource contention, network behavior, caches, shared state | Pin environments; isolate trials; monitor infrastructure; record versions and limits |
-| Evaluation | Model-judge variation, human disagreement, fragile graders, test-environment noise | Prefer deterministic graders where possible; calibrate rubrics; retain traces; report uncertainty |
+| Model | Wording, reasoning, tool choice, arguments | Pin the version and settings, ask for structured output, run repeated trials |
+| Context | Prompt wording, Skill selection, retrieved passages, history, memory | Version prompts and Skills, save what was retrieved, test reworded requests |
+| Tools and data | Search ranking, API responses, database state, page layout, rate limits | Validate inputs and outputs, record or mock dependencies in tests, check the end state |
+| Orchestration | Routing, handoffs, retries, concurrency, when to stop | Fix the routing where you can, set budgets and stop conditions, save checkpoints |
+| Runtime | Dependency versions, memory and CPU limits, network, caches | Pin the environment, isolate each trial, record the limits |
+| Grading | Model judges, human disagreement, fragile tests | Prefer graders written in code, calibrate rubrics, keep the traces |
 
-Two different phenomena are easy to conflate:
+Runtime is easy to overlook. Anthropic [changed only the container resources](https://www.anthropic.com/engineering/infrastructure-noise) on the Terminal-Bench 2.0 coding benchmark, keeping the model, harness and tasks the same. Success rates moved by 6 percentage points between the tightest and loosest settings.
 
-- **Run-to-run variation** occurs when the configured system and input appear unchanged but the behavior differs.
-- **Drift** occurs when the system or its environment changes: a model alias moves, a Skill is revised, retrieval content is updated, an API changes, or user behavior shifts.
+Keep run-to-run variation separate from drift, because they need different responses. Variation appears when nothing has changed, and you measure it with repeated trials. Drift appears when something has: a model alias moved, a Skill was edited, an API returned a new field. You catch drift by recording versions and rerunning the same tests over time. To a user, both look like an agent that suddenly started behaving differently.
 
-The first calls for repeated trials. The second calls for versioning, change control, time-based monitoring, and revalidation. Both can appear to a user as “the agent suddenly behaved differently.”
+## One good run says little about the next eight
 
-## Reproducibility has four useful levels
+If each run succeeds with the same probability and the runs are independent, the chance that all of them succeed is that probability multiplied by itself once per run. Researchers call this measure `pass^k`, where k is the number of runs.
 
-An enterprise team should state what must be reproduced before trying to reduce variation.
+```diagram
+{
+  "kind": "bars",
+  "title": "A 95% success rate leaves a one-in-three chance of a failure in eight runs",
+  "measure": "Chance that all eight runs succeed, by the success rate of a single run",
+  "bars": [
+    { "label": "75% per run", "value": 10.0, "display": "10.0%", "tone": "neutral" },
+    { "label": "90% per run", "value": 43.0, "display": "43.0%", "tone": "neutral" },
+    { "label": "95% per run", "value": 66.3, "display": "66.3%", "tone": "accent" },
+    { "label": "99% per run", "value": 92.3, "display": "92.3%", "tone": "neutral" }
+  ],
+  "caption": "Calculated from the formula, not measured. Over three runs the same rates give 42.2%, 72.9%, 85.7% and 97.0%. At 95% per run, ten successes in a row happen about 60% of the time."
+}
+```
 
-| Reproducibility target | Question | Typical need |
+Real agents don't follow the formula neatly. The paper that introduced the measure, [τ-bench](https://proceedings.iclr.cc/paper_files/paper/2025/file/1b126cc38b8638e07bef37e7b2bb72bf-Paper-Conference.pdf), tested a GPT-4o agent on simulated retail support. It solved about 61% of those tasks on a single try, and under half once the paper's harder airline tasks were averaged in. Its score for solving a retail task all eight times fell below 25%. Multiplying 61% by itself eight times would predict about 2%.
+
+We read that gap as a sign that tasks differ. An agent can solve some of them almost every time and others almost never, so an overall average hides the ones that keep failing. Report repeated success for each type of task. Failures can also share a cause, such as a misread policy or a broken dependency, and then every run fails together. The scores themselves describe 2024 models and shouldn't be used to compare current ones.
+
+Choose the measure that fits the job. Anthropic [compares two measures](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): `pass@k` asks whether at least one attempt works, and `pass^k` asks whether they all do. The first suits a research or coding tool where somebody picks the best attempt. The second suits a refund agent, where every customer needs an acceptable result.
+
+## Put each rule where it can hold
+
+These controls do different jobs, and each one leaves a question open.
+
+| Control | What it does | What it can't tell you |
 | --- | --- | --- |
-| Exact replay | Can we reconstruct the same inputs, responses, tool results, and state transitions? | Incident investigation, debugging, evidence preservation |
-| Method reproducibility | Can another person or agent apply the same declared process to the same case? | Audit, knowledge transfer, controlled operations |
-| Outcome reproducibility | Do repeated runs reach an acceptable end state within defined tolerances? | Customer service, analysis, document production |
-| Constraint reproducibility | Do prohibited outcomes remain prohibited on every run? | Security, compliance, permissions, financial or external actions |
+| Skill | Describes the method, scope, evidence rules and recovery steps | Whether the agent picked it, understood it and followed it |
+| Deterministic script or service | Gives the same answer for the same valid input | Whether the inputs, or the decision to call it, were right |
+| Guardrail | Blocks, pauses or escalates known kinds of bad input, output or action | Whether you thought of every kind |
+| Eval | Estimates success on the cases you chose | How the agent does on cases you didn't choose |
+| Trace and monitoring | Records what happened and shows changes over time | Whether a recorded decision was right |
+| Human approval | Puts a person on the decisions that matter | Whether that person had the time, evidence and authority to judge |
 
-Exact replay is useful, but it is not the only—or usually the highest—standard. A due-diligence agent may take a different search path and phrase its memo differently while still citing the same controlling contract terms, using the approved valuation method, exposing the same unresolved assumption, and stopping before an unauthorized action.
+A Skill is written guidance. The [Agent Skills format](https://agentskills.io/specification) packages it as a `SKILL.md` file with optional scripts and references, so the method can be reviewed, versioned and tested. The agent can still miss the Skill, misread it or follow half of it. It can also follow it perfectly when the guidance is out of date or conflicts with other instructions. When a rule has to hold every time, enforce it with a permission, a validation step that blocks the run or a required approval. Let the Skill explain the rule, and use tests to confirm the control works.
 
-Conversely, identical prose does not prove reliability. A cached or templated answer can be perfectly repeatable and consistently wrong.
+Check when a guardrail runs, too. OpenAI's Agents SDK can run one [alongside the agent or before it](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals). The docs suggest the blocking option when starting the agent would be too costly or risky, and a human approval before side effects such as cancellations, edits and shell commands. OpenAI's agent guide also says to [pair guardrails with access controls](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) and ordinary software security, since a single guardrail is unlikely to be enough.
 
-The most important question is therefore not “Did the agent do the same thing twice?” It is “Which differences matter to the professional promise, and did every run remain inside its allowed envelope?”
+## What to write in the Skill
 
-## Reliability compounds across repeated use
+A Skill narrows the variation when it answers the questions an agent would otherwise guess at.
 
-A single successful demonstration says little about repeated service quality. If a workflow succeeds with probability `p` on one representative trial, the probability of succeeding on all `k` independent trials is `pass^k = p^k`.
+- When does this method apply, and when doesn't it?
+- Which inputs and permissions does it need?
+- Which source wins when two disagree?
+- What may the agent assume, and what does it have to flag?
+- Which decisions are the agent's, and which calculations go to a script?
+- What evidence comes back with the result?
+- When should it stop, retry or hand over to a person?
+- What has to be true before the work counts as done?
 
-| Per-trial success | Three consecutive successes | Eight consecutive successes |
-| ---: | ---: | ---: |
-| 75% | 42.2% | 10.0% |
-| 90% | 72.9% | 43.0% |
-| 95% | 85.7% | 66.3% |
-| 99% | 97.0% | 92.3% |
+## Say what has to repeat
 
-This is the logic behind `pass^k`, introduced by the τ-bench researchers to measure consistency over repeated tool-agent-user interactions. In their original retail benchmark, contemporary function-calling agents completed fewer than half of tasks, and the reported retail `pass^8` was below 25% ([Yao et al., ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/file/1b126cc38b8638e07bef37e7b2bb72bf-Paper-Conference.pdf)). The historical model scores should not be treated as a current product ranking; the durable lesson is that one-run capability and repeated reliability are different measurements.
+A request to make an agent reproducible can mean four different things. Agree on which one you need before you try to reduce the variation.
 
-The table assumes independent trials with the same success probability. Production failures are often correlated: one bad policy interpretation can affect many cases, and one failing dependency can break every run. Estimate reliability empirically by task segment, retain confidence intervals, and investigate shared failure modes rather than applying the formula blindly.
-
-For exploratory work, another metric may be appropriate. `pass@k` asks whether at least one of several attempts succeeds. It rewards useful diversity when a person or deterministic grader can select the winner. `pass^k` asks whether every attempt succeeds. It rewards consistency when every customer or transaction deserves an acceptable result. A research ideation tool and a refund agent should not be judged by the same reliability objective.
-
-Extend the 95% example to ten independent trials and the probability that **every** trial succeeds falls to roughly 60%. That is not a forecast for a particular agent; it is a reminder that a workflow can look highly reliable one run at a time while remaining much less reliable across a sequence of uses.
-
-## A variability budget is more useful than a demand for sameness
-
-Before designing controls, classify what **must not vary**, what **may vary within tolerance**, and what **should vary** because diversity creates value.
-
-| Variability class | Examples | Preferred treatment |
+| What repeats | The question to ask | When you need it |
 | --- | --- | --- |
-| Must not vary | Authorization, prohibited actions, financial formulas, required evidence, legal hold, escalation thresholds | Code, permissions, schemas, transactional controls, hard validation, human approval |
-| May vary within tolerance | Source ordering, tool sequence, memo structure, number of iterations, explanatory detail | Skill guidance, bounded agent choice, outcome-based evals, latency and cost budgets |
-| Should vary | Hypotheses, research queries, alternative plans, exception handling, scenario exploration, phrasing | Preserve model discretion; evaluate relevance, coverage, and final quality |
+| The exact run | Can you rebuild the same inputs, responses, tool results and state changes? | Incident investigation, debugging, preserving evidence |
+| The method | Can another person or agent apply the same process to the same case? | Audits, handovers, controlled operations |
+| The outcome | Do repeated runs land within the tolerances you set? | Customer service, analysis, documents |
+| The limits | Do forbidden outcomes stay forbidden on every run? | Security, compliance, permissions, payments, outside contact |
 
-This variability budget prevents two common mistakes.
+An exact match doesn't prove quality. A cached answer repeats perfectly and can be wrong every time.
 
-The first is **under-control**: allowing the model to improvise arithmetic, authorization, or externally visible actions because it handled the narrative well. The second is **over-control**: prescribing one exact tool sequence and rejecting any other path, even when the agent finds a valid solution the designer did not anticipate.
+## Test the spread before you rely on it
 
-Anthropic's evaluation guidance makes this point directly: deterministic graders are preferable where they fit, but graders that require one exact sequence can become brittle and punish valid creative solutions. For open-ended work, grade the outcome and essential constraints; inspect the trajectory for risk, waste, and debugging evidence ([Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)).
+1. Write down the promise: who uses the result, what counts as acceptable, what is forbidden and what the finished state looks like.
+2. Sort the steps, then move the fixed ones into code, permissions or approvals. Write the Skill for the rest.
+3. Collect cases. Anthropic suggests [starting with 20 to 50 tasks](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) drawn from real failures. Add reworded requests, hostile input, a tool that fails and data that has changed.
+4. Run each case several times, each time from a clean environment. Report single-run success and all-runs success separately, split by type of task.
+5. Grade the outcome in code where you can. Where you can't, use a written rubric and compare the model's grades with a person's.
+6. Save the versions of the model, prompt, Skill, tools, data, environment and graders with every result. When a run fails, find where its trace diverged and [turn it into a test](https://developers.openai.com/api/docs/guides/agent-evals).
+7. Release in stages. Keep a person on the decisions your results don't yet justify automating, and make sure you can roll back.
 
-## Skills document the method without freezing the path
+Track broken rules, escalations, the rework people do afterwards, and the cost and time per accepted result. A success rate on its own misses all of these.
 
-A Skill is a reusable package of procedural guidance. The open Agent Skills specification centers the package on `SKILL.md` and allows supporting scripts, references, and assets to be loaded as needed ([Agent Skills specification](https://agentskills.io/specification)). Current OpenAI documentation similarly describes Skills as versioned bundles for codifying processes and conventions ([Skills](https://developers.openai.com/api/docs/guides/tools-skills)).
+Be careful with a clean record. If you see no violations in n independent trials, the true rate could still be [as high as about 3 in n](https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668/) at 95% confidence, for n above 30. A hundred clean runs are compatible with a violation rate near 3%, and the estimate is optimistic if failures share a cause. When a rule matters that much, block the action instead of counting how often it goes wrong.
 
-In the control architecture, a Skill should answer questions such as:
+## What this approach can't promise
 
-- When does this method apply, and when does it not?
-- What inputs and permissions are required?
-- Which sources are authoritative?
-- What assumptions may be made, and which must be surfaced?
-- Which decisions can the agent make?
-- Which mechanics must be delegated to a script or tool?
-- What evidence must accompany the result?
-- What conditions require a stop, retry, recovery, or human handoff?
-- What observable checks define completion?
+A script repeats a bad assumption as faithfully as a good one, and tests only cover the cases you thought of. Your results also describe the setup you tested. A new model, prompt, Skill, tool, policy or data source makes it a different system, so it has to be checked again. Decide in advance how much testing each kind of change needs, based on what it could affect. NIST's risk framework expects [testing before deployment and regularly afterwards](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/).
 
-This does not make the agent deterministic. It narrows and documents the solution space. A Skill can still fail to trigger, be misunderstood, conflict with other instructions, contain stale guidance, or be followed only partially. Its value is that the professional method becomes inspectable, reviewable, versionable, and testable instead of remaining implicit in a conversation.
+Before you use the agent more widely, make sure somebody on the team can answer these:
 
-## Scripts, guardrails, and evals solve different parts of the problem
+- Which failures are random, and which point to a flaw in the method, data, tool or grader?
+- How much difference between runs will the people using this accept?
+- Which rules are held by code or permissions, and which depend on a detector that might miss?
+- Who can decide to remove a human approval, and on what evidence?
 
-These controls are complementary. Treating any one of them as the full solution creates false confidence.
+## Sources and related guides
 
-| Control | Primary job | What it does not prove |
-| --- | --- | --- |
-| Skill | Describe the reusable method, scope, evidence rules, decision criteria, and recovery behavior | That the Skill was selected, interpreted correctly, or followed on every run |
-| Script or deterministic service | Perform exact calculations, transformations, validations, or transactions from defined inputs | That the inputs, assumptions, or decision to call it were correct |
-| Guardrail | Detect, block, constrain, or escalate prohibited inputs, outputs, or actions during a run | That every unknown failure mode has been anticipated |
-| Eval | Estimate performance against representative cases and explicit graders | That untested production cases are safe or that the future distribution will not drift |
-| Trace and monitoring | Record what happened and detect operational or behavioral change | That a recorded decision was correct |
-| Human checkpoint | Apply accountable judgment at ambiguous or consequential boundaries | That oversight is effective without evidence, time, authority, and clear responsibility |
-
-OpenAI's agent guidance describes guardrails as layered defenses and pairs them with authentication, authorization, access control, standard software security, and human intervention for high-risk actions ([A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)). Its evaluation documentation uses traces to examine model calls, tool calls, guardrails, and handoffs, then graders and datasets to find regressions at scale ([Evaluate agent workflows](https://developers.openai.com/api/docs/guides/agent-evals)).
-
-The boundary can be stated simply:
-
-> **Keep judgment probabilistic where adaptation matters. Make mechanics deterministic where correctness can be specified. Enforce invariants outside the model.**
-
-## An enterprise example: a changing vendor-risk review
-
-Consider an agent that prepares a preliminary vendor-risk brief for a consultant. Every review differs. The vendor's architecture, contract language, certifications, subprocessors, data flows, and missing evidence are not known in advance. A fixed form can collect fields, but it cannot anticipate every inconsistency or decide which follow-up questions the evidence makes important.
-
-The agent adds value by adapting:
-
-- identifying which documents and claims appear material;
-- generating queries and follow-up questions;
-- connecting evidence across a contract, architecture diagram, and security report;
-- proposing alternative interpretations when sources conflict; and
-- revising the review plan when a critical document is missing.
-
-The surrounding controls preserve the value of that flexibility:
-
-1. **The Skill defines the method.** It names authoritative sources, required evidence, allowed assumptions, risk taxonomy, output structure, citation rules, and stop conditions.
-2. **Scripts handle mechanics.** A parser normalizes dates and entities; a scoring function applies the approved weights; a validator checks required fields and evidence links.
-3. **Guardrails bound action.** The agent receives read-only access, cannot contact the vendor or modify the system of record, and must escalate prohibited data or an unsupported high-risk conclusion.
-4. **Evals test a distribution.** Cases include paraphrased requests, missing documents, contradictory evidence, stale certifications, tool errors, and changes to the risk policy. Each case runs more than once.
-5. **Graders separate outcome from path.** Deterministic checks verify required fields, citations, calculations, and prohibited actions. A calibrated subject-matter rubric assesses whether the analysis is material, balanced, and decision-useful.
-6. **Traces preserve the run.** The team can see which Skill version, sources, model configuration, tools, and assumptions produced the brief.
-7. **A human owns the decision.** The consultant approves the risk interpretation and any external communication.
-
-The result need not be identical from run to run. It must be consistently supportable, policy-compliant, and reviewable.
-
-## Build the control system around claims, not components
-
-A defensible implementation begins with the promise made to the user and works backward.
-
-1. **Write the task contract.** Define the user, decision, inputs, acceptable outcome, constraints, assumptions, permissions, and real end state.
-2. **Choose the least dynamic architecture that fits.** Use ordinary code for known paths. Add model judgment only where ambiguity, language, or changing conditions make it valuable.
-3. **Set the variability budget.** Classify what must not vary, may vary within tolerance, and should vary.
-4. **Write the Skill.** Capture the method, evidence rules, decision criteria, exceptions, output contract, verification, and recovery path.
-5. **Extract deterministic mechanics.** Move calculations, schema checks, policy tables, data transformations, and idempotent transactions into code or controlled services.
-6. **Place guardrails at boundaries.** Check input, retrieval, tool choice, tool arguments, output, and high-impact actions. Do not rely on the model to enforce its own permissions.
-7. **Build representative evals.** Include ordinary cases, edge cases, paraphrases, known failures, adversarial inputs, dependency faults, and time-based changes.
-8. **Run repeated trials.** Report both one-run success and repeated consistency; segment results by task type and consequence.
-9. **Record configuration and traces.** Version the model, Skill, prompts, tools, schemas, data snapshot, environment, graders, and thresholds.
-10. **Release gradually.** Keep human review where consequences exceed demonstrated reliability, monitor production drift, and make rollback routine.
-
-This is consistent with the NIST AI Risk Management Framework's emphasis on documented, objective, repeatable, or scalable testing, evaluation, verification, and validation, followed by continuing measurement as systems and risks evolve ([AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)).
-
-## Measure the distribution, the violations, and the work left for people
-
-No single score captures an agentic workflow. A practical evaluation set includes:
-
-| Measure | What it reveals |
-| --- | --- |
-| Task success rate | How often the intended end state is reached |
-| Constraint violation rate | How often a non-negotiable rule is broken |
-| Repeated-run consistency | Whether acceptable performance persists across trials |
-| Paraphrase robustness | Whether equivalent requests receive equivalent treatment |
-| Recovery and escalation rate | Whether the system recognizes and handles blockers appropriately |
-| Human acceptance and rework | Whether the output is professionally usable, not merely complete |
-| Tool and evidence quality | Whether the right sources and actions supported the result |
-| Cost and latency per accepted outcome | Whether extra attempts and control layers remain economical |
-| Drift by version and time | Whether changes in models, Skills, data, tools, or users alter behavior |
-
-For non-negotiable constraints, “we saw zero failures” is not proof of zero risk. Under a simple independent Bernoulli model, observing no violations in `n` trials leaves an approximate 95% upper confidence bound of `3/n` on the true violation rate ([Hanley and Lippman-Hand, 1983](https://jamanetwork.com/journals/jama/article-abstract/385438)). Zero observed violations in 100 trials is therefore still compatible with a rate near 3%. Real failures may also be correlated, making the simple bound optimistic. High-consequence claims need larger and more adversarial samples, defense in depth, production monitoring, and controls that do not depend on statistical confidence alone.
-
-## What this approach cannot guarantee
-
-Controlled variation is a risk-management strategy, not a proof of safety.
-
-- A Skill documents a method but cannot guarantee that the agent selects or follows it.
-- A deterministic script can repeat a calculation while faithfully operationalizing a bad assumption.
-- A guardrail protects against the failure modes it can detect, not every future failure.
-- An eval estimates behavior on sampled cases; it does not enumerate an open world.
-- A trace explains what occurred, not whether the reasoning was professionally sound.
-- Repeated trials measure the configured system; a model, prompt, Skill, tool, policy, or data change creates a new system that must be revalidated.
-- Human review reduces risk only when the reviewer has authority, time, evidence, and a clear decision to make.
-
-These limits argue against both extremes. It is a mistake to treat nondeterminism as a defect that can be entirely engineered away. It is equally mistaken to call variability “creativity” and accept unpredictable professional outcomes as the price of innovation.
-
-## Questions that should remain open
-
-The control design should make uncertainty discussable rather than hiding it behind a single readiness score. Before broader deployment, the owner should still be able to answer:
-
-- Which failures are genuinely random, and which indicate a systematic flaw in the method, data, tool, or grader?
-- How much outcome variation will users accept for this specific service?
-- Which constraint claims are supported by code or permissions, and which depend on probabilistic detection?
-- How will the eval distribution change as users learn new ways to use—or misuse—the agent?
-- What event should trigger revalidation: a model update, Skill change, new data source, policy revision, or production incident?
-- At what demonstrated reliability and consequence level can a human checkpoint be narrowed, and who owns that decision?
-
-## The enterprise design rule
-
-The mature question is not whether an agent is deterministic. It is whether the organization has made a defensible choice about where the agent may improvise.
-
-Use deterministic software when the rules and path are known. Use an agent when the work benefits from interpreting ambiguity, forming a plan, and adapting to evidence or changing conditions. When the two meet, put the model inside an engineered envelope:
-
-> **Flexible reasoning. Explicit method. Deterministic mechanics. Enforced constraints. Measured outcomes. Accountable release.**
-
-That is the central dichotomy of agentic AI. Nondeterminism expands the set of problems a system can attempt. Discipline determines whether that capability becomes a dependable professional workflow.
-
-## Sources and evidence notes
-
-- **Peer-reviewed research:** [Language Models are Few-Shot Learners](https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html), NeurIPS 2020; [ReAct: Synergizing Reasoning and Acting in Language Models](https://openreview.net/pdf?id=WE_vluYUL-X), ICLR 2023; [τ-bench](https://proceedings.iclr.cc/paper_files/paper/2025/file/1b126cc38b8638e07bef37e7b2bb72bf-Paper-Conference.pdf), ICLR 2025; [If Nothing Goes Wrong, Is Everything All Right?](https://jamanetwork.com/journals/jama/article-abstract/385438), JAMA 1983.
-- **Open specification:** [Agent Skills specification](https://agentskills.io/specification), including `SKILL.md`, optional resources, and progressive disclosure.
-- **Primary practitioner guidance:** [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) and [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents); [OpenAI, A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Skills](https://developers.openai.com/api/docs/guides/tools-skills), and [Evaluate agent workflows](https://developers.openai.com/api/docs/guides/agent-evals).
-- **Independent risk-management framework:** [NIST AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) and the [Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence).
-- **Editorial inference:** The “variability budget” and the four reproducibility targets synthesize the cited research and practice guidance. They are proposed decision tools, not a published standard.
+- [Anthropic on agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [building effective agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic notes that much of the tooling in the second article, from December 2024, has since changed.
+- [The τ-bench paper](https://arxiv.org/abs/2406.12045) (ICLR 2025), which defines `pass^k`
+- [Hanley and Lippman-Hand, 1983](https://jamanetwork.com/journals/jama/article-abstract/385438), the JAMA paper behind the 3-in-n rule
+- [NIST's Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), the companion to its AI risk framework
+- [OpenAI's Skills documentation](https://developers.openai.com/api/docs/guides/tools-skills), on packaging and versioning a method
+- [Short guide to AI evals](/guides/ai-evals-short-guide), for building the test set
+- [Spectrum of skill sophistication](/guides/spectrum-of-skill-sophistication), on matching rigor to what you promise
+- [When not to use a Skill](/guides/when-not-to-use-a-skill)
+- [Agentic performance source library](/guides/agentic-performance-source-library), for further reading

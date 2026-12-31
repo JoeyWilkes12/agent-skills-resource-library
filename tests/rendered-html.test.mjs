@@ -117,8 +117,9 @@ test("server-renders the Markdown-powered skill sophistication guide", async () 
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Spectrum of skill sophistication/);
-  assert.match(html, /A quick win is a beginning/);
+  assert.match(html, /<h1>How much rigor a skill needs<\/h1>/);
+  assert.match(html, /What a fast first draft is good for/);
+  assert.match(html, /a decision with serious consequences for anyone/);
   assert.match(html, /Rigor should match the promise/);
   assert.match(html, /guides\/spectrum-of-skill-sophistication\.jpeg/);
   assert.match(html, /id="professional-use-creates-more-handoffs"/);
@@ -150,10 +151,10 @@ test("server-renders the controlled variation guide", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Controlled variation: the capability and control problem/);
-  assert.match(html, /Nondeterminism is a system property/);
-  assert.match(html, /A variability budget is more useful/);
-  assert.match(html, /Flexible reasoning\. Explicit method\. Deterministic mechanics/);
+  assert.match(html, /<h1>Decide where your agent is allowed to vary<\/h1>/);
+  assert.match(html, /Put each rule where it can hold/);
+  assert.match(html, /Escalation when the agent meets prohibited data/);
+  assert.match(html, /a validation step that blocks the run or a required approval/);
   assert.doesNotMatch(html, /last_verified|status: Published/);
 });
 
@@ -225,11 +226,11 @@ test("server-renders the enterprise presenter-readiness guide", async () => {
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Enterprise training on skills for AI agents/);
-  assert.match(html, /What a prepared answer should sound like/);
-  assert.match(html, /Twenty-minute presentation readiness check/);
-  assert.match(html, /Role-based pressure test/);
-  assert.match(html, /A skill can make a professional method reusable/);
+  assert.match(html, /<h1>Questions to expect when you teach agent skills at work<\/h1>/);
+  assert.match(html, /What a prepared answer sounds like/);
+  assert.match(html, /What each role will press you on/);
+  assert.match(html, /Rehearse this before the session/);
+  assert.match(html, /Keep passwords, keys and account identities out of the skill/);
   assert.doesNotMatch(html, /setlocale|last_verified|status: Published/);
 });
 
@@ -251,7 +252,7 @@ test("server-renders the Guides index and its published entries", async () => {
   assert.match(html, /href="\/guides\/resource-ratings"/);
   assert.match(html, /href="\/guides\/headroom-context-compression-evidence"/);
   assert.match(html, /href="\/guides\/spectrum-of-skill-sophistication"/);
-  assert.match(html, /Spectrum of skill sophistication/);
+  assert.match(html, /How much rigor a skill needs/);
   assert.match(html, /More guides from the library/);
   assert.match(html, /href="\/guides\/enterprise-agent-skills-presenter-readiness"/);
   assert.match(html, /href="\/guides\/skills-in-the-agentic-performance-system"/);
