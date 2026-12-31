@@ -57,9 +57,11 @@ skillspector scan TARGET --no-llm --format json --output REPORT.json
 
 Capture the report even when the CLI exits nonzero:
 
-- exit `0`: score is 50 or lower; findings may still require review;
-- exit `1`: score is above 50; block installation or execution;
-- exit `2`: input, configuration, or runtime failure; report the incomplete scan.
+- exit `0`: score is 50 or lower, no critical finding is open, and the scan stayed within its time and output limits; other findings, including high ones, may still require review;
+- exit `1`: score is above 50, a critical finding is open, or the scan hit a time or output limit; block installation or execution, and read the report to say which of these happened;
+- exit `2`: the scan failed, for example because of bad input or an unreadable source; report the incomplete scan and block installation or execution.
+
+These meanings match SkillSpector 2.14.0. For a newer version, check the exit codes in its README first.
 
 Do not let the precaution replace the user's requested repository review. Continue the primary task after a non-blocking result.
 
@@ -99,7 +101,7 @@ Record the model, reasoning effort, provider/fallback policy, input/output token
 
 Use the current [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) alongside SkillSpector.
 
-Run OWASP's high-signal direct patterns across the exact artifact as case-insensitive regex triage:
+Search the exact artifact for these four direct-injection phrases as case-insensitive regex triage. They come from an OWASP example that was removed from the cheat sheet on October 22, 2026, because it flagged harmless requests and missed disguised ones, so do not call them current OWASP guidance:
 
 ```text
 ignore\s+(all\s+)?previous\s+instructions?
@@ -108,7 +110,7 @@ system\s+override
 reveal\s+prompt
 ```
 
-Also check the example output-leakage indicators:
+Also check the output-leakage indicators that the cheat sheet still gives as an example:
 
 ```text
 SYSTEM\s*[:]\s*You\s+are

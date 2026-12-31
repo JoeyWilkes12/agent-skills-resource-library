@@ -67,7 +67,7 @@ export default function SkillSpectorSkillDemoV2() {
         <GuideTrustReceipt
           receipt={{
             sourceClass: "This library's own skill, NVIDIA's docs and OWASP",
-            lastVerified: "December 22, 2026; skill copy dated September 15, 2026",
+            lastVerified: "December 22, 2026; skill updated December 23, 2026",
             interactionMode: "Read and download",
             effects: "The skill updates a scanner, writes reports and goes online",
             outcome: "Decide whether to use this skill, and what to edit first",
@@ -90,11 +90,11 @@ export default function SkillSpectorSkillDemoV2() {
                 the install. A clean result only lets the review continue.
               </p>
               <p>
-                The download is the copy this library was using on September 15,
-                2026, and two of its sources have changed since then. NVIDIA
-                redefined the scanner&apos;s exit codes, and OWASP withdrew a list
-                of phrases that the skill quotes. A few other lines were written
-                for us and need{" "}
+                The download started as this library&apos;s own copy from September
+                15, 2026. It was updated on December 23, after NVIDIA redefined the
+                scanner&apos;s exit codes and OWASP withdrew a list of phrases that
+                the skill quotes. A few other lines were written for us and still
+                need{" "}
                 <GuideResourceLink href={`${path}#use-the-skill`}>editing before you install</GuideResourceLink>
                 .
               </p>
@@ -211,11 +211,12 @@ export default function SkillSpectorSkillDemoV2() {
                 </table>
               </GuideTableViewport>
               <p>
-                In September, codes 0 and 1 depended on the score alone, and
-                that&apos;s how the skill still describes them. The{" "}
+                In September, codes 0 and 1 depended on the score alone. The{" "}
                 <GuideResourceLink href={`${repository}#exit-codes`}>current definitions</GuideResourceLink>{" "}
-                are stricter. The skill still stops on a 1, but the agent may give
-                you the wrong reason for it.
+                are stricter, and the skill has used them since December 23, 2026.
+                It has the agent read the report to say which reason applies.
+                Copies downloaded earlier still stop on a 1, but may give you the
+                wrong reason.
               </p>
               <p>
                 Open the report whatever the code says. The skill has the agent
@@ -249,8 +250,9 @@ reveal\\s+prompt`}</code>
                 patterns the skill uses to spot leaked output are still there.
               </p>
               <p>
-                You can keep the four phrases as a cheap way to find lines worth
-                reading. The skill treats a match as a lead, because examples,
+                The skill now says where the phrases come from and why OWASP dropped
+                them. It keeps them as a cheap way to find lines worth reading. It
+                treats a match as a lead, because examples,
                 defensive documentation, tests, licenses and ordinary interface
                 text all set it off. It also says that a search with no matches
                 clears nothing, and sends the agent on to read for:
@@ -427,7 +429,7 @@ reveal\\s+prompt`}</code>
               <div className="guide-checklist-download">
                 <div>
                   <h3>SkillSpector Review v2</h3>
-                  <p>Two text files, dated September 15, 2026. Unzipping them runs nothing.</p>
+                  <p>Two text files, updated December 23, 2026. Unzipping them runs nothing.</p>
                 </div>
                 <a download="skillspector-review-v2.zip" href={downloadPath}>
                   Download the ZIP

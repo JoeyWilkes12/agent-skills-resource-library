@@ -18,6 +18,8 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 
+# The bare skills.sh address answers with a 308 redirect, which Python before 3.11 doesn't follow.
+SITE = "https://www.skills.sh"
 PROVIDERS = {
     "Gen Agent Trust Hub": "agent-trust-hub",
     "Socket": "socket",
@@ -152,7 +154,7 @@ def resolve_input(value: str, explicit_skill: str | None) -> tuple[str, str, str
 def fetch(url: str, timeout: float) -> dict[str, object]:
     request = Request(
         url,
-        headers={"User-Agent": "Codex-skills-sh-security-check/1.0 (+https://skills.sh/docs/api)"},
+        headers={"User-Agent": f"Codex-skills-sh-security-check/1.1 (+{SITE}/docs/api)"},
     )
     try:
         with urlopen(request, timeout=timeout) as response:
@@ -171,13 +173,40 @@ def first_match(pattern: str, text: str) -> str | None:
     return match.group(1).strip() if match else None
 
 
+def listing_found(result: dict[str, object]) -> bool | None:
+    """Tell a missing skill from a page that failed to load.
+
+    skills.sh shows its "404 ... isn't available in this repository" page with
+    HTTP status 200, so the status alone can't answer this.
+    """
+    text = str(result.get("text", ""))
+    if result.get("http_status") == 404:
+        return False
+    if re.search(r"^404$", text, re.MULTILINE) and "available in this repository" in text:
+        return False
+    return True if result.get("http_status") == 200 else None
+
+
+def finding_count(text: str) -> int | None:
+    """Return the number a report states, or None when it states none.
+
+    Socket writes "2 alerts found:", Snyk writes "Issues ( 3 )" or "No issues
+    detected.", and Gen gives no number. A missing number is never read as zero.
+    """
+    if first_match(r"^(No issues) detected\.?$", text):
+        return 0
+    count = first_match(r"^(\d+)\s+(?:alert|issue)\s*s?\s+found:?$", text) or first_match(
+        r"^Issues\s*\(\s*(\d+)\s*\)$", text
+    )
+    return int(count) if count else None
+
+
 def summarize(provider: str, slug: str, result: dict[str, object]) -> dict[str, object]:
     text = str(result.get("text", ""))
     status = first_match(r"^(PASS|WARN|FAIL|PENDING)$", text)
     audited_on = first_match(rf"Audited by\s+{re.escape(provider)}\s+on\s+([^\n]+)", text)
     risk_line = first_match(r"Risk Level:\s*([^\n]+)", text)
     risk_parts = risk_line.split() if risk_line else []
-    count = first_match(r"^(\d+)\s+(?:alert\s*s?|issue\s*s?)\s+found:?$", text)
     return {
         "provider": provider,
         "provider_slug": slug,
@@ -185,7 +214,7 @@ def summarize(provider: str, slug: str, result: dict[str, object]) -> dict[str, 
         "risk_level": risk_parts[0] if risk_parts else None,
         "categories": risk_parts[1:],
         "audited_on": audited_on,
-        "finding_count": int(count) if count else None,
+        "finding_count": finding_count(text),
         **result,
     }
 
@@ -210,7 +239,7 @@ def main() -> int:
         print(json.dumps({"error": str(exc), "input": args.input}, indent=2))
         return 2
 
-    base = f"https://skills.sh/{owner}/{repo}/{skill}"
+    base = f"{SITE}/{owner}/{repo}/{skill}"
     targets = [("listing", base)] + [
         (slug, f"{base}/security/{slug}") for slug in PROVIDERS.values()
     ]
@@ -220,11 +249,12 @@ def main() -> int:
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "id": f"{owner}/{repo}/{skill}",
         "canonical_url": base,
+        "listing_found": listing_found(fetched["listing"]),
         "listing": fetched["listing"],
         "audits": audits,
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))
-    if fetched["listing"].get("http_status") == 404:
+    if payload["listing_found"] is False:
         return 3
     if any(audit.get("http_status") != 200 for audit in audits):
         return 4
