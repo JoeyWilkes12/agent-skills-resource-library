@@ -1,0 +1,1831 @@
+{
+  "schema_version": 2,
+  "published_at": "2026-12-07",
+  "repository": "https://github.com/mattpocock/skills",
+  "supersedes": "/evidence/matt-pocock-skills-review-2026-09-15.json",
+  "scope": {
+    "scan_commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+    "previous_scan_commit": "959a8e9f1edc3adbe2f7e3054bb6fbefa6696260",
+    "commits_since_previous": 135,
+    "skill_directories_scanned": 40,
+    "plugin_manifest_version": "1.3.2",
+    "plugin_skills": 27,
+    "misc_skills": 4,
+    "in_progress_skills": 9,
+    "method_change": "SkillSpector 2.13.9 scanned each whole skill directory (SKILL.md plus companion files); the September review scanned single SKILL.md files with 2.11.2, so scores are not directly comparable."
+  },
+  "tooling": {
+    "skillspector_version": "2.13.9",
+    "scan_mode": "static-only (--no-llm)",
+    "llm_requested": false,
+    "semantic_review": "local agent review of changed and new skill files; no external semantic reviewer",
+    "baseline_applied": false,
+    "registry_helper": "vercel-skills-sh-security-check (public HTML pages)"
+  },
+  "skill_summary": {
+    "severity": {
+      "LOW": 36,
+      "MEDIUM": 3,
+      "HIGH": 1
+    },
+    "completeness": {
+      "complete_with_caveats": 21,
+      "complete": 19
+    },
+    "total_issues": 19,
+    "changes": {
+      "added": 4,
+      "modified": 19,
+      "moved and modified": 2,
+      "unchanged": 15
+    },
+    "removed_since_previous": [
+      "resolving-merge-conflicts"
+    ]
+  },
+  "repository_scan": {
+    "score": 100,
+    "severity": "CRITICAL",
+    "completeness": "partial",
+    "coverage_percent": 99.1,
+    "issue_count": 49,
+    "note": "The CRITICAL score is driven by OSV advisories for cross-spawn 7.0.6 in the repository root package-lock.json (maintainer changeset tooling, not installed with any skill) plus documentation and deny-list pattern matches."
+  },
+  "registry_summary": {
+    "provider_counts": {
+      "Gen Agent Trust Hub": {
+        "pass": 39,
+        "warn": 1
+      },
+      "Socket": {
+        "pass": 40
+      },
+      "Snyk": {
+        "warn": 14,
+        "pass": 22,
+        "fail": 4
+      }
+    },
+    "conservative_skill_counts": {
+      "pass": 22,
+      "warn": 14,
+      "fail": 4
+    },
+    "listings_resolved": 40,
+    "detail_pages_loaded": 120,
+    "audits_older_than_last_skill_change": [
+      "setup-matt-pocock-skills",
+      "setup-ts-deep-modules"
+    ],
+    "exact_snapshot_correspondence_proven": 0
+  },
+  "entrypoints": [
+    {
+      "name": "ask-matt",
+      "category": "engineering",
+      "path": "skills/engineering/ask-matt/SKILL.md",
+      "sha256": "7ad2ba121e1778e1901dbeb7da76daed2c640c8c6d08800243a0bd2abe071110",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/ask-matt",
+        "retrieved_at": "2026-12-08T04:41:43.979950+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/ask-matt/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/ask-matt/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/ask-matt/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "code-review",
+      "category": "engineering",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "sha256": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/code-review",
+        "retrieved_at": "2026-12-08T04:41:43.977791+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 3, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/code-review/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/code-review/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 3, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/code-review/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "codebase-design",
+      "category": "engineering",
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/codebase-design",
+        "retrieved_at": "2026-12-08T04:41:44.336532+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Oct 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/codebase-design/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Oct 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/codebase-design/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Oct 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/codebase-design/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "diagnosing-bugs",
+      "category": "engineering",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 27,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issue_count": 1,
+        "issue_ids": [
+          "P6"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/diagnosing-bugs",
+        "retrieved_at": "2026-12-08T04:41:44.250394+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/diagnosing-bugs/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/diagnosing-bugs/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/diagnosing-bugs/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "domain-modeling",
+      "category": "engineering",
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/domain-modeling",
+        "retrieved_at": "2026-12-08T04:41:44.294127+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/domain-modeling/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/domain-modeling/security/socket"
+          },
+          "Snyk": {
+            "status": "fail",
+            "risk_level": "CRITICAL",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/domain-modeling/security/snyk"
+          }
+        },
+        "conservative_result": "fail",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "grill-with-docs",
+      "category": "engineering",
+      "path": "skills/engineering/grill-with-docs/SKILL.md",
+      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/grill-with-docs",
+        "retrieved_at": "2026-12-08T04:41:44.554415+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 14, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grill-with-docs/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 14, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grill-with-docs/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 14, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grill-with-docs/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "implement-spec",
+      "category": "engineering",
+      "path": "skills/engineering/implement-spec/SKILL.md",
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
+      "skill_md_change_since_2026_09_15_pin": "moved and modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/implement-spec",
+        "retrieved_at": "2026-12-08T04:41:44.876824+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/implement-spec/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 6, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/implement-spec/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/implement-spec/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "implement",
+      "category": "engineering",
+      "path": "skills/engineering/implement/SKILL.md",
+      "sha256": "2012221c05eab3e98073ef075d67e1e9b34c2319082c79f9048fac519925727c",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/implement",
+        "retrieved_at": "2026-12-08T04:41:44.779840+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/implement/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/implement/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/implement/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "category": "engineering",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "sha256": "94c7082a62baa44c612e007c2f33d5a2b71a450ee80fe5d137c2bc69ef95fa26",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/improve-codebase-architecture",
+        "retrieved_at": "2026-12-08T04:41:44.845371+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture/security/socket"
+          },
+          "Snyk": {
+            "status": "fail",
+            "risk_level": "CRITICAL",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/improve-codebase-architecture/security/snyk"
+          }
+        },
+        "conservative_result": "fail",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "pr",
+      "category": "engineering",
+      "path": "skills/engineering/pr/SKILL.md",
+      "sha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+      "skill_md_change_since_2026_09_15_pin": "added",
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "AS3"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/pr",
+        "retrieved_at": "2026-12-08T04:41:45.145928+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 30, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/pr/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 30, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/pr/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 30, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/pr/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "prototype",
+      "category": "engineering",
+      "path": "skills/engineering/prototype/SKILL.md",
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/prototype",
+        "retrieved_at": "2026-12-08T04:41:45.262649+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/prototype/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/prototype/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/prototype/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "research",
+      "category": "engineering",
+      "path": "skills/engineering/research/SKILL.md",
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/research",
+        "retrieved_at": "2026-12-08T04:41:45.448790+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Oct 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/research/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Oct 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/research/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Oct 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/research/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "retro",
+      "category": "engineering",
+      "path": "skills/engineering/retro/SKILL.md",
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+      "skill_md_change_since_2026_09_15_pin": "moved and modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/retro",
+        "retrieved_at": "2026-12-08T04:41:45.555278+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/retro/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/retro/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/retro/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "category": "engineering",
+      "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "sha256": "14c6910d9475413c7f5bc515de24d2e1534b221b0e41ef13cc3fc828b66e43f5",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "EA2"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/setup-matt-pocock-skills",
+        "retrieved_at": "2026-12-08T04:41:45.553893+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-matt-pocock-skills/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-matt-pocock-skills/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-matt-pocock-skills/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "tdd",
+      "category": "engineering",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "sha256": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/tdd",
+        "retrieved_at": "2026-12-08T04:41:45.962795+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/tdd/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/tdd/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/tdd/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "to-spec",
+      "category": "engineering",
+      "path": "skills/engineering/to-spec/SKILL.md",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/to-spec",
+        "retrieved_at": "2026-12-08T04:41:46.084319+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-spec/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-spec/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-spec/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "to-tickets",
+      "category": "engineering",
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 17,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "TM2"
+        ],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/to-tickets",
+        "retrieved_at": "2026-12-08T04:41:46.262376+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Nov 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-tickets/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Nov 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-tickets/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Nov 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-tickets/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "triage",
+      "category": "engineering",
+      "path": "skills/engineering/triage/SKILL.md",
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/triage",
+        "retrieved_at": "2026-12-08T04:41:46.256926+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Sep 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/triage/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/triage/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Sep 29, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/triage/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "wayfinder",
+      "category": "engineering",
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "sha256": "5faf3fc7b4beb2db8cf1f9d1e2610225f2d8d3e8fd0a7d47cf5818590ed15827",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/wayfinder",
+        "retrieved_at": "2026-12-08T04:41:46.382127+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wayfinder/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wayfinder/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wayfinder/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "wizard",
+      "category": "engineering",
+      "path": "skills/engineering/wizard/SKILL.md",
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 26,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issue_count": 2,
+        "issue_ids": [
+          "LP3",
+          "PE3"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/wizard",
+        "retrieved_at": "2026-12-08T04:41:46.559490+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wizard/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wizard/security/socket"
+          },
+          "Snyk": {
+            "status": "fail",
+            "risk_level": "HIGH",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wizard/security/snyk"
+          }
+        },
+        "conservative_result": "fail",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "grill-me",
+      "category": "productivity",
+      "path": "skills/productivity/grill-me/SKILL.md",
+      "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/grill-me",
+        "retrieved_at": "2026-12-08T04:41:44.517286+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 14, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grill-me/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 14, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grill-me/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 14, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grill-me/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "grilling",
+      "category": "productivity",
+      "path": "skills/productivity/grilling/SKILL.md",
+      "sha256": "14aa5e1d1e8c7b39d2e6a035a330b704c509304130a9f512c15b64a1b016c8fd",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 8,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "EA2"
+        ],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/grilling",
+        "retrieved_at": "2026-12-08T04:41:44.694826+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grilling/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grilling/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 4, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/grilling/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "handoff",
+      "category": "productivity",
+      "path": "skills/productivity/handoff/SKILL.md",
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/handoff",
+        "retrieved_at": "2026-12-08T04:41:44.603461+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/handoff/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 6, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/handoff/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Dec 5, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/handoff/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "teach",
+      "category": "productivity",
+      "path": "skills/productivity/teach/SKILL.md",
+      "sha256": "550482c2d674b085c9043b87bfdc14a8f2ec453c736119e7fcbb1e9332bffeba",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/teach",
+        "retrieved_at": "2026-12-08T04:41:45.968200+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 6, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/teach/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/teach/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 6, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/teach/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "to-questionnaire",
+      "category": "productivity",
+      "path": "skills/productivity/to-questionnaire/SKILL.md",
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 17,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "AR1"
+        ],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/to-questionnaire",
+        "retrieved_at": "2026-12-08T04:41:45.977313+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-questionnaire/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Nov 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-questionnaire/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/to-questionnaire/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "wait-what",
+      "category": "productivity",
+      "path": "skills/productivity/wait-what/SKILL.md",
+      "sha256": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/wait-what",
+        "retrieved_at": "2026-12-08T04:41:46.262355+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 30, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wait-what/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 30, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wait-what/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 30, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/wait-what/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "writing-for-agents",
+      "category": "productivity",
+      "path": "skills/productivity/writing-for-agents/SKILL.md",
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/writing-for-agents",
+        "retrieved_at": "2026-12-08T04:41:46.555662+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Aug 20, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-for-agents/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Aug 20, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-for-agents/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Aug 20, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-for-agents/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "git-guardrails-claude-code",
+      "category": "misc",
+      "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 62,
+        "severity": "HIGH",
+        "recommendation": "DO_NOT_INSTALL",
+        "issue_count": 4,
+        "issue_ids": [
+          "AS1",
+          "TM1"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/git-guardrails-claude-code",
+        "retrieved_at": "2026-12-08T04:41:44.295594+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/git-guardrails-claude-code/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/git-guardrails-claude-code/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/git-guardrails-claude-code/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "migrate-to-shoehorn",
+      "category": "misc",
+      "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "sha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/migrate-to-shoehorn",
+        "retrieved_at": "2026-12-08T04:41:45.084759+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/migrate-to-shoehorn/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/migrate-to-shoehorn/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/migrate-to-shoehorn/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "scaffold-exercises",
+      "category": "misc",
+      "path": "skills/misc/scaffold-exercises/SKILL.md",
+      "sha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/scaffold-exercises",
+        "retrieved_at": "2026-12-08T04:41:45.428090+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/scaffold-exercises/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/scaffold-exercises/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/scaffold-exercises/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "setup-pre-commit",
+      "category": "misc",
+      "path": "skills/misc/setup-pre-commit/SKILL.md",
+      "sha256": "c9819d7f1e3b198064edc1faa3154224ed67395e9f07f5d3cea4b67cf0a11a98",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 12,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 3,
+        "issue_ids": [
+          "RP1"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/setup-pre-commit",
+        "retrieved_at": "2026-12-08T04:41:45.710290+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-pre-commit/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-pre-commit/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-pre-commit/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "chief-of-staff",
+      "category": "in-progress",
+      "path": "skills/in-progress/chief-of-staff/SKILL.md",
+      "sha256": "1f508d8ebbdbad8704bb24c5016094897a4ebbfe5804e370434b5e5fbeb59c4a",
+      "skill_md_change_since_2026_09_15_pin": "added",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/chief-of-staff",
+        "retrieved_at": "2026-12-08T04:41:43.980747+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Nov 24, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/chief-of-staff/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Nov 25, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/chief-of-staff/security/socket"
+          },
+          "Snyk": {
+            "status": "fail",
+            "risk_level": "CRITICAL",
+            "audited_on": "Nov 24, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/chief-of-staff/security/snyk"
+          }
+        },
+        "conservative_result": "fail",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "claude-handoff",
+      "category": "in-progress",
+      "path": "skills/in-progress/claude-handoff/SKILL.md",
+      "sha256": "79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/claude-handoff",
+        "retrieved_at": "2026-12-08T04:41:44.013033+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/claude-handoff/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/claude-handoff/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Oct 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/claude-handoff/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "loop-me",
+      "category": "in-progress",
+      "path": "skills/in-progress/loop-me/SKILL.md",
+      "sha256": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "EA2"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/loop-me",
+        "retrieved_at": "2026-12-08T04:41:44.961406+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/loop-me/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/loop-me/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/loop-me/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "perfect-docs",
+      "category": "in-progress",
+      "path": "skills/in-progress/perfect-docs/SKILL.md",
+      "sha256": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+      "skill_md_change_since_2026_09_15_pin": "added",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/perfect-docs",
+        "retrieved_at": "2026-12-08T04:41:45.150645+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 1, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/perfect-docs/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Dec 2, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/perfect-docs/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 1, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/perfect-docs/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "setup-ts-deep-modules",
+      "category": "in-progress",
+      "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "sha256": "c7356ee122a8a60d9f95d08d4a73b1156387699f91147a16e21c45e55af65a29",
+      "skill_md_change_since_2026_09_15_pin": "modified",
+      "skillspector": {
+        "score": 7,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 1,
+        "issue_ids": [
+          "RP1"
+        ],
+        "completeness": "complete_with_caveats",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/setup-ts-deep-modules",
+        "retrieved_at": "2026-12-08T04:41:45.731480+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Dec 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-ts-deep-modules/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Aug 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-ts-deep-modules/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Dec 7, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/setup-ts-deep-modules/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "software-factory",
+      "category": "in-progress",
+      "path": "skills/in-progress/software-factory/SKILL.md",
+      "sha256": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
+      "skill_md_change_since_2026_09_15_pin": "added",
+      "skillspector": {
+        "score": 25,
+        "severity": "MEDIUM",
+        "recommendation": "CAUTION",
+        "issue_count": 2,
+        "issue_ids": [
+          "PE3",
+          "RP1"
+        ],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/software-factory",
+        "retrieved_at": "2026-12-08T04:41:45.813595+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Nov 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/software-factory/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Nov 20, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/software-factory/security/socket"
+          },
+          "Snyk": {
+            "status": "warn",
+            "risk_level": "MEDIUM",
+            "audited_on": "Nov 19, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/software-factory/security/snyk"
+          }
+        },
+        "conservative_result": "warn",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "writing-beats",
+      "category": "in-progress",
+      "path": "skills/in-progress/writing-beats/SKILL.md",
+      "sha256": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/writing-beats",
+        "retrieved_at": "2026-12-08T04:41:46.584251+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-beats/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-beats/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-beats/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "writing-fragments",
+      "category": "in-progress",
+      "path": "skills/in-progress/writing-fragments/SKILL.md",
+      "sha256": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/writing-fragments",
+        "retrieved_at": "2026-12-08T04:41:46.674450+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-fragments/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-fragments/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-fragments/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    },
+    {
+      "name": "writing-shape",
+      "category": "in-progress",
+      "path": "skills/in-progress/writing-shape/SKILL.md",
+      "sha256": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+      "skill_md_change_since_2026_09_15_pin": "unchanged",
+      "skillspector": {
+        "score": 0,
+        "severity": "LOW",
+        "recommendation": "SAFE",
+        "issue_count": 0,
+        "issue_ids": [],
+        "completeness": "complete",
+        "coverage_percent": 100.0,
+        "suppressed_count": 0
+      },
+      "registry": {
+        "url": "https://skills.sh/mattpocock/skills/writing-shape",
+        "retrieved_at": "2026-12-08T04:41:46.813113+00:00",
+        "providers": {
+          "Gen Agent Trust Hub": {
+            "status": "pass",
+            "risk_level": "SAFE",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-shape/security/agent-trust-hub"
+          },
+          "Socket": {
+            "status": "pass",
+            "risk_level": null,
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-shape/security/socket"
+          },
+          "Snyk": {
+            "status": "pass",
+            "risk_level": "LOW",
+            "audited_on": "Sep 15, 2026",
+            "url": "https://www.skills.sh/mattpocock/skills/writing-shape/security/snyk"
+          }
+        },
+        "conservative_result": "pass",
+        "snapshot_correspondence": "unproven; registry package hashes are not raw SKILL.md digests"
+      }
+    }
+  ]
+}
