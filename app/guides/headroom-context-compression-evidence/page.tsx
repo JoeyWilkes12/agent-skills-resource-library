@@ -8,7 +8,7 @@ const path = `${basePath}/guides/headroom-context-compression-evidence`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
   guide.deck ??
-  "A sourced guide to Headroom's effectiveness, coding-agent cost benchmarks, and security-review evidence.";
+  "What independent tests found about Headroom's effect on coding-agent costs, and what our security scan found.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -20,9 +20,21 @@ export const metadata: Metadata = {
 export default function HeadroomContextCompressionEvidencePage() {
   return (
     <MarkdownGuidePage
-      eyebrow="Guide · effectiveness and security evidence"
+      eyebrow="Guide · Cost and security evidence"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/headroom-context-compression-evidence.svg",
+        alt: "Paper-cut illustration: an open green suitcase packed with neatly pressed paper layers, with one long sheet sticking out over the side",
+      }}
+      trustReceipt={{
+        sourceClass: "Outside benchmarks, publisher docs and our own scan",
+        lastVerified: "December 22, 2026 (scan from September 25)",
+        interactionMode: "Read and plan",
+        effects: "Reading only. We didn't install Headroom",
+        outcome: "Decide whether a Headroom trial is worth running",
+      }}
     />
   );
 }

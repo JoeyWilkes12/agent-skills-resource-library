@@ -8,7 +8,7 @@ const path = `${basePath}/guides/jetbrains-ponytail-code-benchmark`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
   guide.deck ??
-  "A reading guide to JetBrains' paired benchmark of Ponytail minimal-code guidance for Claude Code.";
+  "What JetBrains and a later rerun measured when Ponytail told a coding agent to write less code.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -23,6 +23,18 @@ export default function JetBrainsPonytailCodeBenchmarkPage() {
       eyebrow="Guide · JetBrains benchmark"
       guide={guide}
       path={path}
+      numbered={false}
+      cover={{
+        src: "/guides/covers/jetbrains-ponytail-code-benchmark.svg",
+        alt: "Paper-cut illustration: a long ribbon of code, tied near the top like a ponytail, with a pair of scissors taking off its tail",
+      }}
+      trustReceipt={{
+        sourceClass: "JetBrains and Upstash tests, summarized by this library",
+        lastVerified: "December 22, 2026",
+        interactionMode: "Read and plan",
+        effects: "Reading only; the plugin itself runs hooks on your machine",
+        outcome: "Decide whether your agents over-build enough to try it",
+      }}
     />
   );
 }
