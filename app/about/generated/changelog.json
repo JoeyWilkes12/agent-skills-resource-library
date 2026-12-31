@@ -1,6 +1,76 @@
 {
-  "generatedFrom": "d1b50fedd81fe33df97d72348c2d3092e07eaab5",
+  "generatedFrom": "7c5f19358cbad07b74b83bd133d8a98186742ac2",
   "releases": [
+    {
+      "date": "2026-12-31",
+      "sections": [
+        {
+          "type": "Added",
+          "items": [
+            {
+              "kind": "project",
+              "text": "Added diagrams and cover art to guides, and rewrote the rtk guide.",
+              "commit": "1e6c099802edd3fc1b91cdc5cee03fb31a6657f0"
+            }
+          ]
+        },
+        {
+          "type": "Changed",
+          "items": [
+            {
+              "kind": "project",
+              "text": "Rewrote the research, evals and ratings guides.",
+              "commit": "1a9ce0e34e8bd733c6ad9689d11a64018bf0f7d7"
+            },
+            {
+              "kind": "project",
+              "text": "Rewrote the UI/UX Pro Max review.",
+              "commit": "450d8ffcc4b2cbb8e403a8432f255429fd15c04c"
+            },
+            {
+              "kind": "project",
+              "text": "Rewrote the Matt Pocock skills review around nine to try first.",
+              "commit": "3b2b4fdfae200d301c4c3235e0783f34e183e818"
+            },
+            {
+              "kind": "project",
+              "text": "Rewrote the concept and training guides.",
+              "commit": "c6994c241416d6ea984e0fb9b4a2116520b73593"
+            },
+            {
+              "kind": "project",
+              "text": "Rewrote the benchmark guides with newer evidence.",
+              "commit": "56e507e2d63b72953685813eca88221c1bf2cb79"
+            },
+            {
+              "kind": "project",
+              "text": "Rewrote the install and security guides.",
+              "commit": "b284624899ac5d0b560b136bbec387fb03bc0aae"
+            },
+            {
+              "kind": "project",
+              "text": "Rewrote the skill review and writing guides.",
+              "commit": "f950e8f28873d6d9fec971e87e3f90f4364638a1"
+            },
+            {
+              "kind": "project",
+              "text": "Made Guides the home page, with the resource library as the second page.",
+              "commit": "7c5f19358cbad07b74b83bd133d8a98186742ac2"
+            }
+          ]
+        },
+        {
+          "type": "Fixed",
+          "items": [
+            {
+              "kind": "project",
+              "text": "Fixed the two downloadable security-check skills.",
+              "commit": "be12586b62ae9a91b1cf59fbdacbef937b15dd09"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-10-26",
       "sections": [
@@ -10,7 +80,7 @@
             {
               "kind": "project",
               "text": "Update website dependencies to resolve security vulnerabilities.",
-              "commit": "d1b50fedd81fe33df97d72348c2d3092e07eaab5"
+              "commit": "c5910df64f580b333d5e28487aa30486d5ef0cf7"
             }
           ]
         }
