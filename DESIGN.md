@@ -2,11 +2,11 @@
 
 Status: proposed foundation, Guides-first
 
-Version: 0.3
+Version: 0.4
 
-Last reviewed: September 1, 2026
+Last reviewed: December 31, 2026
 
-This document turns the library's existing interface into a reusable visual, content, and interaction system. The first implementation surface is `/guides`: the index, reading layout, editorial blocks, trust signals, and authoring model.
+This document turns the library's existing interface into a reusable visual, content, and interaction system. The first implementation surface is the Guides collection, which is the home page: the index, reading layout, editorial blocks, trust signals, and authoring model.
 
 It is intentionally an extraction, not a rebrand. The existing navy, paper, mint, coral, editorial serif, compact utility type, and field-guide tone remain the visual authority. The system adds semantic names, clearer rules, and an agent-readable content contract.
 
@@ -115,11 +115,25 @@ Do not let a visual rating imply a security certificate or general quality guara
 
 ## Page anatomy
 
-### Guides index
+### Site structure
+
+The primary menu lists the pages in this order: Guides, Resource library, About.
+
+| Page | Address | Opening |
+| --- | --- | --- |
+| Guides | `/` (home), also `/guides` | The site's navy hero with the `SKILL.md` artwork |
+| Resource library | `/library` | A quiet paper heading, so the full-width navy hero with the `SKILL.md` artwork stays unique to the home page |
+| About | `/about` | The About introduction and QR code |
+
+Keep `/guides` working, with `/` as its canonical address. Keep forwarding old library links that arrive at `/` with a filter, a sort order, or `#library`.
+
+### Guides index (home page)
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
 │ Site header                                                │
+├────────────────────────────────────────────────────────────┤
+│ Navy hero: site promise, intro, CSV download, artwork      │
 ├────────────────────────────────────────────────────────────┤
 │ Guides thesis                                              │
 │ What this collection helps you decide and do               │
@@ -131,6 +145,8 @@ Do not let a visual rating imply a security certificate or general quality guara
 ├────────────────────────────────────────────────────────────┤
 │ Guide rows                                                 │
 │ Family · Title · Summary · trust metadata · arrow           │
+├────────────────────────────────────────────────────────────┤
+│ Mint band: link to the resource library                    │
 └────────────────────────────────────────────────────────────┘
 ```
 
@@ -138,7 +154,9 @@ Index rules:
 
 - Organize discovery around reader jobs, not the source file layout.
 - A card or row shows title, summary, family, and at most three high-signal metadata items.
+- Guides link back to `/#guides`, so a reader returns to the list and not to the hero.
 - Search may use hidden content topics, but result explanations should say why a guide matched.
+- An active search also links to the same search in the resource library.
 - Featured status is an editorial choice, not an implied ranking.
 - Use one featured guide. The rest remain a calm, sortable reading list.
 
@@ -245,7 +263,8 @@ Type roles:
 | Role | Size | Line height | Notes |
 | --- | --- | --- | --- |
 | Guide display | `clamp(3rem, 5.8vw, 5.4rem)` | `0.94` | Balance text; max 920px |
-| Index display | `clamp(3.2rem, 7vw, 6rem)` | `0.92` | One thesis, not a marketing slogan |
+| Page display | `clamp(3.2rem, 7vw, 6rem)` | `0.92` | The resource library's page title |
+| Index heading | `clamp(2.7rem, 5vw, 4.7rem)` | `0.95` | The guides thesis, one per page, not a marketing slogan |
 | Section heading | `clamp(2rem, 3.6vw, 3.2rem)` | `1.04` | Unnumbered unless sequence is real |
 | Reading body | `1.04rem` | `1.8` | 68–72ch measure |
 | Intro body | `1.15rem` | `1.7` | One short orientation passage |
@@ -268,7 +287,7 @@ Use a 4px base with the working scale `4, 8, 12, 16, 24, 32, 48, 64, 96, 128`.
 ### Layout
 
 - Site content maximum: 1440px.
-- Guides index: 1120px.
+- Guides index: the site content maximum, aligned with the home hero.
 - Guide shell: 1280px on wide screens.
 - Reading rail: `clamp(13rem, 17vw, 15rem)`.
 - Reading gap: `clamp(2rem, 4vw, 4rem)`.
@@ -291,7 +310,7 @@ Each block has one job. A block name describes its meaning, not its appearance.
 
 ### Navigation and framing
 
-- `GuideIndexHero`: explains the collection's job.
+- `GuidesHome`: the home hero, then the heading that explains the guides' job.
 - `GuideSearch`: searches titles, summaries, and curated content topics; reports why a result matched.
 - `GuideRow`: compact selection unit for non-featured guides.
 - `GuideHero`: family, title, deck, one primary action, and an optional cover illustration.
@@ -490,7 +509,7 @@ The existing code already supplies much of the foundation:
 | Existing implementation | System role | Direction |
 | --- | --- | --- |
 | `app/globals.css :root` | Primitive tokens | Split primitive and semantic roles; replace repeated hard-coded text colors incrementally |
-| `app/guides/page.tsx` | Guides index | Move catalog metadata out of the page; add task/family discovery and trust metadata |
+| `app/guides/guides-home.tsx` | Guides index and home page, used by `app/page.tsx` and `app/guides/page.tsx` | Move catalog metadata out of the page; add task/family discovery and trust metadata |
 | `app/guides/guide-reading-layout.tsx` | Reading shell | Keep; supports opt-in unnumbered contents for decision and conceptual guides; add consistent footer slots |
 | `app/guides/table-of-contents.tsx` | GuideTableOfContents | Active-state and compact behavior remain; `numbered={false}` uses an unordered list without section numbers |
 | `app/guides/markdown-guide.tsx` | Block parser/renderer | Evolve toward explicit semantic blocks and metadata rather than visual-only Markdown patterns |

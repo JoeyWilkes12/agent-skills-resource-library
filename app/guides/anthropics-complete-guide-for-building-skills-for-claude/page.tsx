@@ -250,7 +250,7 @@ export default function AnthropicCompleteGuidePage() {
             </section>
           </div>
 
-          <a className="guide-back" href={`${basePath}/guides`}>
+          <a className="guide-back" href={`${basePath}/#guides`}>
             ← Back to guides
           </a>
         </GuideReadingLayout>

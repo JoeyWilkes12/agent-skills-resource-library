@@ -6,7 +6,7 @@ import { SiteHeader } from "../site-header";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function MarkdownGuidePage({
-  backHref = "/guides",
+  backHref = "/#guides",
   backLabel = "Back to guides",
   cover,
   eyebrow,

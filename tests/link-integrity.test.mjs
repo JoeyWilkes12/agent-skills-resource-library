@@ -85,6 +85,7 @@ test("every authored hyperlink is valid and every local destination renders", as
   for (const pathname of [
     "/",
     "/about",
+    "/library",
     "/guides",
     "/guides/langfuse-cli-beta-security-review",
     "/guides/langfuse-cli-beta-security-review/detailed-review",

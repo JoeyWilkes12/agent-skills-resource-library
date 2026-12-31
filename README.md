@@ -1,9 +1,14 @@
 # Agent Skills Resource Library
 
-A searchable, novice-friendly catalog for learning, building, troubleshooting,
-applying, managing, and evaluating agent skills. The visual structure is a
-search-first asset library: featured starting points, faceted filters, and
-resource tiles rather than a document full of links.
+Original guides and a searchable, novice-friendly catalog for learning,
+building, troubleshooting, applying, managing, and evaluating agent skills.
+
+- **Guides** are the home page (`/`). `/guides` shows the same page so that
+  older links keep working.
+- **The resource library** is the second page (`/library`). It is a search-first
+  asset library: featured starting points, faceted filters, and resource tiles
+  rather than a document full of links. Older links to its filters or
+  `#library` on the home page are forwarded there.
 
 Selecting a tile expands its full description in place. The separate
 **See Resource ↗** control opens the publisher's page in a new tab.

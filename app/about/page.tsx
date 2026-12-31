@@ -47,8 +47,8 @@ export default function AboutPage() {
               guidance for people learning to find, build, troubleshoot, and
               evaluate AI agent skills.
             </p>
-            <a className="about-primary-link" href={`${basePath}/#library`}>
-              Browse the library <span aria-hidden="true">→</span>
+            <a className="about-primary-link" href={`${basePath}/library`}>
+              Browse the resource library <span aria-hidden="true">→</span>
             </a>
           </div>
 
@@ -72,7 +72,7 @@ export default function AboutPage() {
               />
             </a>
             <a className="about-qr-url" href={libraryUrl}>
-              Open the library <span aria-hidden="true">↗</span>
+              Open the site <span aria-hidden="true">↗</span>
             </a>
           </aside>
         </section>

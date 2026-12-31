@@ -554,7 +554,7 @@ export default function MicrosoftSkillOptThirdPartySnapshot() {
             </section>
           </div>
 
-          <a className="guide-back" href={`${basePath}/#library`}>
+          <a className="guide-back" href={`${basePath}/library`}>
             ← Back to the resource library
           </a>
         </GuideReadingLayout>
