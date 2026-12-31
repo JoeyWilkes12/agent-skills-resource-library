@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "7c5f19358cbad07b74b83bd133d8a98186742ac2",
+  "generatedFrom": "4f249ac32573081cae9ffaa520b2005f30bcfc55",
   "releases": [
     {
       "date": "2026-12-31",
@@ -56,6 +56,11 @@
               "kind": "project",
               "text": "Made Guides the home page, with the resource library as the second page.",
               "commit": "7c5f19358cbad07b74b83bd133d8a98186742ac2"
+            },
+            {
+              "kind": "project",
+              "text": "Moved the CSV download button to the library page.",
+              "commit": "4f249ac32573081cae9ffaa520b2005f30bcfc55"
             }
           ]
         },
@@ -675,7 +680,7 @@
             },
             {
               "kind": "project",
-              "text": "Move Anthropic verbatim guide to end.",
+              "text": "Moved Anthropic verbatim guide to end.",
               "commit": "8b29d4069e0be31d5c4921f21dacfb366933aaf9"
             }
           ]
