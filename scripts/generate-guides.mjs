@@ -102,6 +102,23 @@ const checklistTargetFile = resolve(
 );
 const checklist = JSON.parse(await readFile(checklistSourceFile, "utf8"));
 
+const indentedCode = (lines, indent = "") =>
+  ["```sh", ...lines, "```"].map((line) => `${indent}${line}`);
+
+/** Writes one check, with the command or file that answers it when there is one. */
+const checkLines = (item) =>
+  typeof item === "string"
+    ? [`- [ ] ${item}`]
+    : [
+        `- [ ] ${item.check}`,
+        "",
+        `  ${item.how}`,
+        "",
+        ...(item.command ? [...indentedCode(item.command, "  "), ""] : []),
+      ];
+
+const { copyStep, selfRunning } = checklist;
+
 const checklistLines = [
   `# ${checklist.title}`,
   "",
@@ -112,6 +129,26 @@ const checklistLines = [
   "## Safety rule",
   "",
   ...checklist.safetyItems.map((item) => `- [ ] ${item}`),
+  "",
+  `## ${selfRunning.title}`,
+  "",
+  selfRunning.intro,
+  "",
+  `| ${selfRunning.columns.join(" | ")} |`,
+  `| ${selfRunning.columns.map(() => "---").join(" | ")} |`,
+  ...selfRunning.features.map((feature) => `| ${feature.name} | ${feature.does} | ${feature.limit} |`),
+  "",
+  selfRunning.note,
+  "",
+  `## ${copyStep.title}`,
+  "",
+  copyStep.intro,
+  "",
+  ...indentedCode(copyStep.command),
+  "",
+  copyStep.warning,
+  "",
+  copyStep.limits,
 ];
 
 checklist.sections.forEach((section, index) => {
@@ -121,7 +158,7 @@ checklist.sections.forEach((section, index) => {
     "",
     section.intro,
     "",
-    ...section.items.map((item) => `- [ ] ${item}`),
+    ...section.items.flatMap(checkLines),
   );
 });
 
@@ -148,6 +185,6 @@ checklistLines.push(
 );
 
 await mkdir(dirname(checklistTargetFile), { recursive: true });
-await writeFile(checklistTargetFile, checklistLines.join("\n"));
+await writeFile(checklistTargetFile, checklistLines.join("\n").replace(/\n{3,}/g, "\n\n"));
 
 console.log("Generated portable pre-install checklist Markdown.");
