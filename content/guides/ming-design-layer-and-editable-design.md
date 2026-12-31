@@ -1,142 +1,181 @@
 ---
 slug: ming-design-layer-and-editable-design
-title: From images to editable design
-summary: Choose between Ming image layers, Ling UI reconstruction, and editable PowerPoint, with security evidence and related design workflows.
+title: Turning a flat image into an editable design
+summary: When splitting an image into layers is enough, when text and controls must be rebuilt, and why two skills that do the rebuilding are still on hold.
 family: decision
 audience: Designers, builders, presenters, skill reviewers
 interactionMode: read
 effects: Optional linked workflows upload images, use credentials, and write files
 sourceClass: mixed
 status: approved
-last_verified: 2026-09-30
+last_verified: 2026-12-22
 owner: AI Agent Skills Resource Library
 ---
 
-# From images to editable design
+# Turning a flat image into an editable design
 
-*Choose the output you need: transparent image layers, working UI code, editable PowerPoint objects, or motion built from code. Review the two Ling cookbook skills before adopting their workflows.*
+*Splitting a picture into layers gives you artwork you can move. Text you can retype and buttons that work still have to be rebuilt, and the two skills that do the rebuilding need fixes before you run them.*
 
-## Choose what needs to be editable
+An image model can produce a convincing poster, app screen or slide, but you get back one flat picture. The layer models in [Ming-Image](https://github.com/inclusionAI/Ming-Image) take a picture like that and split it into transparent PNGs. If a colleague only needs to move or swap the artwork, you can stop there.
 
-**A layered image is a useful starting point. The final medium determines what “editable” must mean.** Text boxes, interface controls, bitmap artwork, and animation timelines have different requirements. Decide which of those a colleague needs to change before choosing a model or skill.
+Two skills in inclusionAI's Ling cookbook go further. One rebuilds the picture as a web page, the other as a PowerPoint slide. This library read both on September 30, 2026, and **put installation on hold**. The PowerPoint skill can upload the wrong local file, and both can send an API key to an address nobody approved. You can borrow the method for a design brief without running the scripts.
 
-| Desired result | Suitable path | What to verify |
+## Choose by what has to stay editable
+
+```diagram
+{
+  "kind": "decision",
+  "title": "Which route fits the thing you're making?",
+  "questions": [
+    { "question": "Is there already a picture you need to match?", "exit": { "when": "No", "outcome": "Start in a design tool that keeps the work editable, such as Claude Design or Replit Design.", "tone": "neutral" } },
+    { "question": "Will people only move, hide or replace parts of the artwork?", "exit": { "when": "Yes", "outcome": "Split it into layers with a Ming Design-Layer model.", "tone": "ready" } },
+    { "question": "Does it have to work as a web page?", "exit": { "when": "Yes", "outcome": "Rebuild it in code. Borrow Ling UI Design's method, but don't run its scripts yet.", "tone": "review" } },
+    { "question": "Will people edit it in PowerPoint?", "exit": { "when": "Yes", "outcome": "Rebuild it as native text and shapes. Borrow Image to Editable PPT's method, but don't run its scripts yet.", "tone": "review" } }
+  ],
+  "otherwise": { "outcome": "If it needs to move, write the animation as code and keep the source with the video.", "tone": "neutral" },
+  "caption": "This is the library's own reading of the options. Pick the smallest route that gives people the edit they need."
+}
+```
+
+## What layer separation gives you
+
+```diagram
+{
+  "kind": "layers",
+  "title": "One flat picture, split into four roles",
+  "axis": { "from": "Front", "to": "Back" },
+  "layers": [
+    { "label": "Text", "detail": "Still pixels. Type it again as real text.", "tone": "accent" },
+    { "label": "Main artwork", "detail": "Crop each piece and keep it as an image." },
+    { "label": "Containers and decoration", "detail": "Redraw simple cards and frames as shapes or CSS." },
+    { "label": "Background", "detail": "Reuse it, or replace it with a plain fill." }
+  ],
+  "caption": "Both skills ask for this kind of split by default. A label records what was requested. The layer that comes back may overlap another, miss an object or contain invented pixels."
+}
+```
+
+**Primary source:** Ming-Image has two kinds of model. The Design models create a picture, and the Design-Layer models split an existing one. You supply the picture plus a layer plan in words, and get back one RGBA image (color plus transparency) per layer. The newest version is [0.2 Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer), published in November 2026. It can also split a character into body and clothing parts for animation, or pull out objects by their bounding boxes.
+
+Nothing in that output is a text box or a button. You can move a layer or replace it, but changing a word on it means making a new image.
+
+![A flat poster of a potted plant is pulled apart into four floating sheets, front to back: text, artwork, containers and background. Beside them the poster is rebuilt from working parts, with a keyboard typing the words again because the text layer is still only pixels.](/guides/visuals/layers-to-editable.webp "The rebuilt version is new work. You type the text again and redraw the cards and frames.")
+
+## Where you can run a layer model
+
+These were the options on December 22, 2026. We checked each route's page and code, and didn't generate anything.
+
+| Route | Version | What we found |
 | --- | --- | --- |
-| Separate artwork from a flat composition | Ming-Image-0.1-Design-Layer | Transparency, complete objects, alignment, and recomposition |
-| A working website from a visual reference | Ling UI Design workflow | Real text and controls, responsive layout, keyboard use, and functional behavior |
-| One editable slide from a slide image | Image to Editable PPT workflow | Native text boxes and simple shapes; independently movable artwork |
-| A brand-consistent prototype or presentation | Replit Design or Claude Design | Design-system fidelity, export quality, and the handoff format |
-| An explainer or motion sequence | Code-rendered motion workflow | Editable source, timing, assets, captions, and a reproducible render |
+| [Publisher's 0.2 demo](https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer) on Hugging Face | 0.2 | Online, and runs the model on Hugging Face's own GPUs. |
+| [Older 0.1 demo](https://huggingface.co/spaces/Xiaolong-Wang/Ming-Image-0.1-Design-Layer) on Hugging Face | 0.1 | Online. Its code forwards your picture to a separate API chosen by the demo's owner. |
+| [Novita's layer API](https://docs.novita.ai/api-reference/model-apis-ming-image-layer) | 0.1 | Documented, and the default service for Ling UI Design. Check the price and data terms. |
+| [OpenRouter listing](https://openrouter.ai/inclusionai/ming-image-0.1-design-layer) | 0.1 | Unavailable since November 12, 2026, according to OpenRouter. On September 30 it was listed as free. |
+| Your own hardware | 0.1 or 0.2 | MIT-licensed weights. The publisher tested one GPU with 80 GiB of memory. |
 
-**Editorial inference:** Choose the smallest workflow that delivers the required editing surface. A bitmap can be moved or replaced, but its text and pixels do not become native slide objects or semantic UI merely because it has layers.
+Start with a public or made-up picture, because every hosted route sends it to someone else's servers. Keep passwords and API keys out of prompts, and out of any image or file you publish. Ask for text, artwork, containers and background as separate layers.
 
-## What Ming and the two skills do
+OpenRouter's [image model list](https://openrouter.ai/models?fmt=cards&output_modalities=image) helps you compare prices and providers for other image models. It isn't a quality ranking, and a model that draws well may not be able to split a picture into layers.
 
-**Primary sources:** [Ming's publisher repository](https://github.com/inclusionAI/Ming-Image) distinguishes the Design model, which generates compositions, from the Design Layer model, which decomposes an existing image. The [Design Layer model card](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer) describes an image plus a requested layer plan producing RGBA image layers. These remain raster assets; inspect the output rather than assuming that the requested roles were followed exactly.
+## What the two skills do
 
-The requested [AntLing announcement](https://x.com/AntLingAGI/status/2102452049560703101) is included as context. **Unverified:** its post text could not be retrieved during this review, so the guide's capability claims come from the publisher documentation and pinned source files.
-
-| Skill | Intended use | How it creates editability |
+| Skill | Input and output | How it makes things editable |
 | --- | --- | --- |
-| [Ling UI Design](https://github.com/inclusionAI/ling-cookbook/tree/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design) | Text-to-code or screenshot-to-code | Obtains a reference, decomposes it, crops reusable artwork, then builds layout, text, and controls in code |
-| [Image to Editable PPT](https://github.com/inclusionAI/ling-cookbook/tree/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt) | One image reconstructed as one slide | Transcribes text, rebuilds simple containers as native shapes, and inserts tightly cropped bitmap artwork |
+| [Ling UI Design](https://github.com/inclusionAI/ling-cookbook/tree/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design) | A brief or screenshot becomes a web page | Splits a reference picture, crops the reusable artwork, then builds layout, text and controls in code |
+| [Image to Editable PPT](https://github.com/inclusionAI/ling-cookbook/tree/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt) | One picture becomes one slide | Retypes the text, redraws simple containers as native shapes, and places the artwork as tightly cropped images |
 
-Ling UI Design treats the brief as authoritative for copy and behavior, with generated imagery guiding appearance. Image to Editable PPT explicitly excludes ordinary text-to-deck writing and image generation. It requires a real PPTX render before delivery and explains that editable artwork may still be a bitmap. These are useful workflow contracts, not evidence that every reconstruction succeeds.
+Their rules are worth copying even if you never install them. Ling UI Design takes wording and behavior from the brief and uses the picture only for appearance. It never lets a screenshot stand in for page layout. Image to Editable PPT won't put the original picture behind editable text, and it requires the finished PPTX to be rendered and inspected before delivery. It isn't meant for writing a deck from scratch or for generating images.
 
-## Try the model and compare access options
+These are instructions to an agent. We haven't tested how often the result is any good.
 
-**Try out here:** [Hugging Face layer demo](https://huggingface.co/spaces/Xiaolong-Wang/Ming-Image-0.1-Design-Layer). The publisher model card links this Space, hosted under Xiaolong-Wang. Start with a public or synthetic image and ask for a clear separation of text, artwork, containers, and background. The demo was reachable; generation was not tested for this guide.
+## Why installation is on hold
 
-**API access or paid usage when applicable:** [Ming on OpenRouter](https://openrouter.ai/inclusionai/ming-image-0.1-design-layer?output_modalities=image). On September 30, 2026, that page listed the model as **Free**. Check the selected provider's current price, availability, and data terms before a run; the linked page does not establish a fixed future price. The cookbook scripts default to Novita's API, so OpenRouter access is a separate integration choice rather than a verified drop-in configuration for these helpers.
+Both skills were reviewed at [cookbook commit c4a519f](https://github.com/inclusionAI/ling-cookbook/tree/c4a519f51bc238acefef009f957540d91ddd41fd), dated September 23, 2026. Nothing was installed or run.
 
-**Check models here:** [OpenRouter image model comparison](https://openrouter.ai/models?fmt=cards&output_modalities=image). This is the requested image-output catalog, useful for comparing capabilities, providers, and pricing. It is not an independent quality leaderboard. A model suited to generating an image may not support layer decomposition; test the actual operation you need.
+**Independent finding, September 30, 2026:** NVIDIA SkillSpector v2.12.0 ([revision 2226747](https://github.com/NVIDIA/SkillSpector/tree/2226747e4ca97198bb82faf5085b8a75f2e1dc02)) scanned both folders with `--no-llm`.
 
-Optional model use sends the reference image and prompt to a third party. Optional skill use also reads and writes local files and may install dependencies. Keep credentials out of prompts and public assets, and agree on the endpoint and input material before using either workflow.
-
-## Other design paths worth considering
-
-| Path | Documented or reported fit | Evidence and practical consideration |
-| --- | --- | --- |
-| Replit Design | Carry a design system into app development | **Primary source:** [Replit design systems](https://docs.replit.com/design/design-systems-explained) and [DESIGN.md guidance](https://docs.replit.com/design/design-md) describe shared colors, type, spacing, components, and reference inputs. Useful when a working app and consistent system are the goal; check plan and usage before building |
-| Claude Design | Brand-aware prototypes, one-pagers, presentations, and exports | **Primary source:** [Claude Design documentation](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) describes canvas editing, code handoff, and PDF, PPTX, and HTML export. Check access and shared usage limits; an export still needs an editability and fidelity check |
-| Opus 5.5 motion workflows | Build a visual sequence from editable code | **Community reports:** [Rory Flynn's motion example](https://www.linkedin.com/feed/update/urn:li:activity:7509331578494283776/) and [Addy Osmani's browser explainer](https://www.linkedin.com/feed/update/urn:li:activity:7508775688909475840/) illustrate code and rendering workflows. Their speed and quality claims were not reproduced |
-
-[Opus 5.5](https://www.anthropic.com/claude/opus) is documented by Anthropic. “Opus 5.5 Motion” is used here to describe the community motion examples; this review did not verify a separate official product with that name. Keep the animation source and assets alongside the rendered video so later edits remain possible.
-
-## SkillSpector static review
-
-**Independent finding, reviewed September 30, 2026:** NVIDIA SkillSpector **v2.12.0**, updated from [NVIDIA revision 2226747](https://github.com/NVIDIA/SkillSpector/tree/2226747e4ca97198bb82faf5085b8a75f2e1dc02), scanned the exact two directories at [cookbook commit c4a519f](https://github.com/inclusionAI/ling-cookbook/tree/c4a519f51bc238acefef009f957540d91ddd41fd), dated September 23, 2026. Both scans used `--no-llm`. Neither package was installed or executed.
-
-| Exact artifact | Score and scanner recommendation | Static coverage | Interpretation |
+| Skill | Score and recommendation | Components fully inspected | Flags |
 | --- | --- | --- | --- |
-| Ling UI Design | **100 / critical / do not install** | 25 of 27 components; 92.6%; partial | Credential-file, environment, prompt, network, and dependency flags require context review |
-| Image to Editable PPT | **100 / critical / do not install** | 18 of 20 components; 90.0%; partial | Timeout-to-network taint, credential handling, prompt, renderer, and dependency flags require context review |
+| Ling UI Design | **100 / critical / do not install** | 25 of 27 (92.6%), partial | 35 |
+| Image to Editable PPT | **100 / critical / do not install** | 18 of 20 (90.0%), partial | 18 |
 
-The whole-repository preliminary scan also scored 100, but includes unrelated cookbook content. The two scoped results above are the relevant scan receipts. Both report a bounded parser limitation in SKILL.md and dependency-output limits. Coverage measures file accounting, not proof that every behavior was understood.
+A first scan of the whole cookbook also scored 100, but it included unrelated content. Both scoped scans hit parser limits on `SKILL.md` and limits on dependency output. The percentages count files; they don't measure how well each one was understood.
 
-[Inspect static findings and coverage](/data/security-reviews/ming-design/2026-09-30/skillspector-summary.json) and [inspect the file hashes](/data/security-reviews/ming-design/2026-09-30/artifact-manifest.json).
+Several alarming flags have ordinary explanations. Credential and environment warnings point at an `.env` template, ignore rules and test code. "Direct prompt extraction" refers to the prompt that describes the layers. The PPT scan's critical flags follow a timeout setting into a network call, and a timeout isn't a secret.
 
-## What the source review changes
+Clearing those flags doesn't clear the skills. A separate read of all 47 files (313,856 bytes) by a local coding agent, Codex, found real problems. The most direct one is an ordering mistake in the PPT skill:
 
-**Local Codex raw-artifact review:** All 47 files across the two packages were read, including instructions, references, scripts, tests, and manifests: 313,856 bytes. The following interpretation supplements the static scan. It does not change SkillSpector's reported score or constitute a SkillSpector LLM-assisted scan. No artifact content was sent to OpenRouter. Dependencies, the wider repository, remote services, and runtime behavior were outside this semantic review.
+```diagram
+{
+  "kind": "flow",
+  "title": "The PPT script uploads a file before checking it's an image",
+  "steps": [
+    { "label": "A file path is chosen", "detail": "You pass it, or the script reuses one from an earlier plan" },
+    { "label": "The script reads it", "detail": "Any local file works. Unknown types are labeled PNG" },
+    { "label": "It uploads the bytes", "detail": "Your API key goes with them", "tone": "stop" },
+    { "label": "It opens the images", "detail": "First the returned layers, then your source" }
+  ],
+  "caption": "A mistyped path, an old plan or a plan someone has altered can each send the wrong file. The review found this by reading the code and didn't demonstrate an attack. Pick the source picture yourself, keep it in the project folder, and confirm that it opens as an image first.",
+  "source": { "label": "Pinned upload code", "href": "https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/api_services/image_decomposer.py#L241-L307" }
+}
+```
 
-Several alarming matches have ordinary explanations. The `.env` template and ignore rules describe local credential setup. Ling's environment-copy flags occur in tests. The “Direct Prompt Extraction” matches refer to a layer-decomposition prompt and a prompt constructed from a layer plan, rather than extraction of the agent's hidden instructions. The PPT scanner treats environment-derived timeout numbers flowing into HTTP calls as credential exfiltration; a timeout argument is not itself transmitted as a secret.
+The script picks that path in its [source selection code](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/decompose_iterative.py#L516-L539). The review listed these other problems, with the fix each one needs before a pilot:
 
-Those false positives do not clear the workflow. The source review identified these concrete boundaries:
-
-| Material concern | Source evidence | Condition before a pilot |
+| Problem | Where it is | Fix before a pilot |
 | --- | --- | --- |
-| A PPT plan can select any existing local file and upload its bytes before image validation | [Plan source and API order](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/decompose_iterative.py#L526-L574) and [file read and upload](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/api_services/image_decomposer.py#L241-L307) | Require a human-selected source inside the case directory; validate it as an image before network use |
-| Configurable API endpoints receive bearer credentials and images; returned URLs have no host, redirect, or byte bounds | [UI request and downloads](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/_common.py#L270-L346) and [PPT URL downloads](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/api_services/image_decomposer.py#L383-L397) | Require approved HTTPS hosts, private-network and redirect controls, image validation, and response-size limits |
-| Default Requests behavior can use host credentials and proxy settings | The helpers use top-level Requests calls; [Requests netrc documentation](https://requests.readthedocs.io/en/latest/user/authentication/#netrc-authentication) explains implicit authentication | Use an isolated session and secret environment; explicitly control ambient authentication and proxies. This is conditional on host configuration, distinct from the timeout false positives |
-| Output paths can escape the task workspace; selected files can be replaced or deleted | [UI output guard](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/_common.py#L21-L29), [UI cleanup](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/decompose_layers.py#L86-L92), and [PPT export paths](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/scene_to_pptx.py#L25-L44) | Contain resolved inputs and outputs within an isolated case directory, validate names, and preserve existing files |
-| PPT export interpolates scene values into OOXML attributes and removes the old deck before writing the replacement | [Native PPT writer](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/pptx_native.py#L51-L90) and [package validation and write](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/pptx_native.py#L381-L394) | Validate shape values and escape attributes correctly; validate a staged deck before atomically replacing the previous output |
+| API keys and pictures go to whatever address is configured. Returned links are downloaded with no check on the host or on where a redirect leads, and no size limit. | [UI requests and downloads](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/_common.py#L270-L346), [PPT layer downloads](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/api_services/image_decomposer.py#L383-L397) | Allow only approved HTTPS hosts. Block private networks, recheck redirects, validate images and cap response size. |
+| The Python Requests library can add saved logins and proxy settings from your machine. This depends on how the machine is set up. | [Requests saved logins](https://requests.readthedocs.io/en/latest/user/authentication/#netrc-authentication), [Requests proxy settings](https://requests.readthedocs.io/en/latest/user/advanced/#proxies) | Use an isolated session with `trust_env` off, and pass credentials explicitly. |
+| Output paths can leave the project folder, and selected files can be replaced or deleted. | [UI output check](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/_common.py#L21-L29), [UI cleanup](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/decompose_layers.py#L86-L92), [PPT export paths](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/scene_to_pptx.py#L25-L44) | Keep all input and output inside one project folder, validate names and preserve existing files. |
+| PPT export puts unescaped values into the slide's XML, and deletes the old deck before writing the new one. | [PPT XML writer](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/pptx_native.py#L51-L90), [deck replacement](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/pptx_native.py#L381-L394) | Validate and escape values. Build and check the new deck as a separate file, then swap it in with one atomic replace, so a failed write can't destroy the old deck. |
+| Calling the slide builder directly skips the folder check, so a deck can embed other local files. | [Direct builder path](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/pptx_native.py#L270-L287) | Repeat the folder check at the point where the file is read. |
+| Neither skill sets its own cap on image dimensions. The PPT script also accepts decks of any size and doesn't catch layer records that point back to each other. | [PPT refinement records](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/decompose_iterative.py#L812-L861), [PPT scene groups](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/scene_dom.py#L95-L113), [deck validation](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/validate_pptx.py#L29-L63) | Set limits on nesting, archive size and image size before parsing, and reject circular records. |
+| The UI skill opens a browser for screenshots, and the PPT skill starts native rendering programs. Neither states what it's allowed to use. | [UI page capture](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/ling-ui-design/scripts/capture_page.py#L27-L51), [PPT renderers](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/render_pptx.py#L146-L220) | Approve each one through your agent's normal tool permissions. A skill can't grant itself wider access. |
 
-The normal PPT scene compiler checks asset containment, but [direct native-builder use](https://github.com/inclusionAI/ling-cookbook/blob/c4a519f51bc238acefef009f957540d91ddd41fd/resources/recommended-skills/image-to-editable-ppt/scripts/pptx_native.py#L270-L287) bypasses that guard and can embed unintended local files. Apply containment at the final file reader, and bound scene/ledger depth, cycles, archive sizes, and image sizes before parsing.
+The dependencies have minimum versions but no exact pins, so an advisory flag there is an open question about which version you'd get.
 
-Dependency minimum versions do not lock the exact installed environment. An advisory attached to an unpinned package is an unresolved version question, not proof that the eventual installed release is vulnerable. Browser capture and native renderers also require their normal tool permissions; a skill cannot grant itself broader access.
+**The decision:** don't install or run either skill until those endpoint, input, dependency and file-writing risks have been reviewed or limited. The review didn't establish malicious intent. A critical score is a reason to look closer.
 
-**Adoption decision:** Keep installation and execution on hold until the remaining endpoint, input, dependency, and write-scope risks have been reviewed or constrained. The useful workflow ideas can inform a design brief without running these helpers. An aggregate critical score is a reason to investigate, not a finding of malicious intent.
+### What has changed since the review
 
-[Inspect the local source review](/data/security-reviews/ming-design/2026-09-30/semantic-review.json) for source locations, findings, review coverage, and material limits.
+On December 22, 2026, 42 of the 47 reviewed files were identical on the cookbook's main branch. The other five add OpenRouter support to the PPT skill and remove one request setting from the UI skill. The review doesn't cover those edits, so review the exact files again after any update. The PPT skill's example settings now point to OpenRouter by default, where the model is no longer served, so they'd need changing before a first run.
 
-## skills.sh registry check
+### Nothing to go on from skills.sh
 
-**skills.sh registry check, retrieved September 30, 2026:** Neither exact inclusionAI listing could be verified. The canonical pages returned unavailable/404 content with HTTP 200; all six provider detail pages returned HTTP 404.
+The skills.sh registry had no listing for either skill on September 30, 2026, and still had none on December 22. Each skill's own address loads normally (HTTP 200) but says the skill isn't available. The six audit pages (Gen Agent Trust Hub, Socket and Snyk, for each skill) return 404. That means coverage is unknown, which is different from a pass. A similarly named PPT skill published by `ningzimu` does have passing badges, but it comes from another repository and says nothing about this one.
 
-| Registry reviewer | Ling UI Design | Image to Editable PPT |
+Even a listed audit has limits. It can lag behind the source, and it doesn't prove who published a skill, that your files match the audited ones, or that the dependencies and runtime behavior are safe.
+
+## If you're starting from a brief instead of a picture
+
+**Primary source:** [Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) builds designs, prototypes and one-pagers on a canvas you can edit directly. It now lives inside Claude; the standalone version closed on December 14, 2026. Designs export as HTML, PDF, PNG or a ZIP, and you can hand them to Claude Code. For an editable slide file, start from a deck instead: [Claude's export list](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) gives decks PowerPoint, PDF and Google Slides. Claude Design counts toward your plan's shared usage limits. Open the export and check that it's still editable.
+
+**Primary source:** Replit Design suits a working app that has to follow a brand. Its [design systems](https://docs.replit.com/design/design-systems-explained) store colors, type, spacing and example components, and a [DESIGN.md file](https://docs.replit.com/design/design-md) can seed one or describe it to an agent. Check plan limits before a large build.
+
+**Community reports:** for motion, two people have posted videos that Claude Opus 5.5 drew with code: [Rory Flynn's podcast reel](https://www.linkedin.com/feed/update/urn:li:activity:7509331578494283776/) and [Addy Osmani's browser explainer](https://www.linkedin.com/feed/update/urn:li:activity:7508775688909475840/). We didn't reproduce their speed or quality claims. Anthropic has since released [Opus 5.6](https://www.anthropic.com/claude/opus). Whichever model you use, keep the animation's source and assets with the video, or the next change means starting again.
+
+## Test the result by editing it
+
+| Output | Try this edit | Then look for |
 | --- | --- | --- |
-| Gen Agent Trust Hub | [Missing audit](https://skills.sh/inclusionai/ling-cookbook/ling-ui-design/security/agent-trust-hub) | [Missing audit](https://skills.sh/inclusionai/ling-cookbook/image-to-editable-ppt/security/agent-trust-hub) |
-| Socket | [Missing audit](https://skills.sh/inclusionai/ling-cookbook/ling-ui-design/security/socket) | [Missing audit](https://skills.sh/inclusionai/ling-cookbook/image-to-editable-ppt/security/socket) |
-| Snyk | [Missing audit](https://skills.sh/inclusionai/ling-cookbook/ling-ui-design/security/snyk) | [Missing audit](https://skills.sh/inclusionai/ling-cookbook/image-to-editable-ppt/security/snyk) |
+| Layers | Hide each one in turn, then stack them again and compare with the original | Rough edges, missing objects, overlaps, and background pixels the model invented |
+| Web page | Change some text, use every control from the keyboard, and try narrow and wide windows | Lost focus, poor contrast, overflow, missing assets and console errors |
+| Slide | Retype a line, recolor a shape and move each picture on its own | Old text still visible behind the new text, and changed proportions, wrapping or stacking in the rendered PPTX |
+| Animation | Change a label or a timing in the source and render again | Captions and audio out of sync, or no still version for people who turn motion off |
 
-**Coverage is unknown, not passing.** No verdict, detailed finding, audit timestamp, or content hash was available for either exact listing. A similarly named PPT listing under `ningzimu/image-to-editable-ppt-skill` belongs to a different repository; its passing badges are not evidence for this inclusionAI snapshot. No installation was performed to trigger an audit.
+If a layer fails, change the plan for that one object or find a better reference picture. If slide text or a shape won't edit, rebuild that object. Label anything you can't check as a draft.
 
-[Inspect the registry evidence](/data/security-reviews/ming-design/2026-09-30/skills-sh-registry-summary.json). Registry audits may lag source changes and do not establish publisher identity, exact-artifact correspondence, dependency safety, or runtime behavior. See the library's [Vercel security-check guide](/guides/vercel-skills-sh-security-check) for the method.
+Write down the provider, model, number of calls, retries, what you uploaded and what you were charged. Keep the original picture. Stop if the endpoint or data policy turns out to be different from what you agreed.
 
-## Verify the editing surface
+## Evidence, limits and related guides
 
-Use these checks on any chosen workflow after its execution has been approved and scoped.
+The library's review files are the [static scan results](/data/security-reviews/ming-design/2026-09-30/skillspector-summary.json), the [reviewed file hashes](/data/security-reviews/ming-design/2026-09-30/artifact-manifest.json), the [source review](/data/security-reviews/ming-design/2026-09-30/semantic-review.json), the [registry evidence](/data/security-reviews/ming-design/2026-09-30/skills-sh-registry-summary.json) and the [OWASP text check](/data/security-reviews/ming-design/2026-09-30/owasp-triage.json).
 
-- **Layers:** inspect every PNG, alpha edge, missing object, overlap, and recomposed image. A plausible background can contain invented pixels; compare with the source.
-- **UI:** change copy, operate controls with a keyboard, and inspect narrow and wide viewports. Check focus, contrast, overflow, assets, interactions, and console errors.
-- **Slides:** edit a text string, recolor a simple shape, and move each foreground image independently. Confirm no original text remains baked behind the native text. Render the actual PPTX and compare aspect ratio, wrapping, and stacking.
-- **Motion:** change a timing or label in source, rerender, and verify the intended frame. Inspect captions and audio synchronization; provide a static or reduced-motion alternative for interactive delivery.
-- **Cost and data:** record provider, model, calls, retries, inputs sent, and actual charges. Keep the original image and accepted source files so a failed transformation can be discarded.
+That last check looked for prompt-injection text using [OWASP's guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html). It found no direct patterns and no hidden Unicode. Sixteen strings that looked like API keys turned out to be templates, test data or code names. A clean text search can't rule out instructions hidden in an image, so treat pictures, any text read from them, layer plans, model replies and source files as data. Nothing written in them can approve a permission, a network request or a tool action.
 
-If layers fail, revise the plan for the specific missing object or obtain a better reference. If native text or shape editing fails, rebuild that object rather than calling the flattened output editable. If code or exports cannot be validated, label the result as a draft and keep the original. Stop API use if the endpoint or data policy differs from the agreed scope.
+The review read source code only. It didn't cover installed dependencies, the rest of the cookbook, remote services or runtime behavior, and no skill content was sent to OpenRouter or another external reviewer. We didn't measure model quality either. Before any pilot, isolate secrets and limit network access and output folders. Run records keep prompts, file paths and server messages, so read them before you share them.
 
-## Related resources in this library
-
-- [Aura skills](https://www.aura.build/skills) is an existing resource tile for reusable web-design guidance. Review any selected package before adoption.
-- [UI/UX Pro Max review](/guides/reviewing-ui-ux-pro-max-with-skillspector) connects visual-design skill choices with exact-artifact scanning and review, including banner, brand, design-system, and slide workflows.
-- [Writing without the AI sheen](/guides/writing-without-the-ai-sheen) helps refine creative briefs, interface labels, slide copy, and captions while preserving meaning and voice. Visual polish benefits from equally deliberate copy.
-- [Skill confidence checklist](/guides/so-you-found-a-skill-checklist) supplies the installation decision checks; [SkillSpector v2 walkthrough](/guides/skillspector-skill-demo-v2) explains the scan and semantic-review boundary.
-
-## Sources and review limits
-
-Capability claims above are publisher documentation, social examples are community reports, and the security findings are independent static and local source-review observations. This guide did not benchmark model quality, run either skill, upload an image, reproduce the motion demos, or test provider interoperability.
-
-The OWASP check uses [Prompt Injection Prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) to examine direct patterns, indirect inputs, hidden text, persistence, data movement, and tool boundaries. The direct-pattern and hidden-Unicode checks found no matches; 16 API-key-like matches were templates, test fixtures, or code names. [Inspect the OWASP text-triage receipt](/data/security-reviews/ming-design/2026-09-30/owasp-triage.json). Regex matches are leads; a clean regex result cannot rule out semantic or multimodal attacks. Treat images, OCR text, layer plans, model replies, and source files as data rather than authority to change permissions.
-
-Recheck the pinned artifact after updates. Static and local source review do not execute every path, validate all installed dependencies, prove publisher identity, or guarantee safe runtime behavior. Before a pilot, isolate secrets, constrain egress and outputs, and apply the [pre-install checklist](/guides/so-you-found-a-skill-checklist).
+- [Pre-install checklist](/guides/so-you-found-a-skill-checklist), for the decision to install
+- [SkillSpector walkthrough](/guides/skillspector-skill-demo-v2), on what a static scan can and can't tell you
+- [skills.sh security check](/guides/vercel-skills-sh-security-check), on reading registry audits
+- [UI/UX Pro Max review](/guides/reviewing-ui-ux-pro-max-with-skillspector), covering another set of design skills
+- [Writing without the AI sheen](/guides/writing-without-the-ai-sheen), for the words in the design

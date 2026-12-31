@@ -8,7 +8,7 @@ const path = `${basePath}/guides/ming-design-layer-and-editable-design`;
 const guide = parseMarkdownGuide(guideSource);
 const description =
   guide.deck ??
-  "Compare Ming layers, Ling UI, and editable PowerPoint workflows with scoped security evidence and practical design considerations.";
+  "When splitting an image into layers is enough, when text and controls must be rebuilt, and why two skills that do the rebuilding are still on hold.";
 
 export const metadata: Metadata = {
   title: `${guide.title} | Agent Skills Resource Library`,
@@ -20,16 +20,20 @@ export const metadata: Metadata = {
 export default function MingDesignLayerAndEditableDesignPage() {
   return (
     <MarkdownGuidePage
-      eyebrow="Guide · editable design and security evidence"
+      eyebrow="Guide · Editable design"
       guide={guide}
       path={path}
       numbered={false}
+      cover={{
+        src: "/guides/covers/ming-design-layer-and-editable-design.svg",
+        alt: "Paper-cut illustration: a flat poster separates into four floating sheets, with lines of text at the front, artwork and an empty frame behind it, and a plain background at the back",
+      }}
       trustReceipt={{
-        sourceClass: "Primary sources + independent review",
-        lastVerified: "September 30, 2026",
+        sourceClass: "Primary sources + this library's code review",
+        lastVerified: "December 22, 2026 (skill review: September 30, 2026)",
         interactionMode: "Read and compare",
         effects: "Optional use uploads images, uses API credentials, and writes files",
-        outcome: "Choose an editable output and review adoption risks",
+        outcome: "Pick a route, and know what to fix before using the skills",
       }}
     />
   );
