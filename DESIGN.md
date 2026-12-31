@@ -122,7 +122,7 @@ The primary menu lists the pages in this order: Guides, Resource library, About.
 | Page | Address | Opening |
 | --- | --- | --- |
 | Guides | `/` (home), also `/guides` | The site's navy hero with the `SKILL.md` artwork |
-| Resource library | `/library` | A quiet paper heading, so the full-width navy hero with the `SKILL.md` artwork stays unique to the home page |
+| Resource library | `/library` | A quiet paper heading with the CSV download, so the full-width navy hero with the `SKILL.md` artwork stays unique to the home page |
 | About | `/about` | The About introduction and QR code |
 
 Keep `/guides` working, with `/` as its canonical address. Keep forwarding old library links that arrive at `/` with a filter, a sort order, or `#library`.
@@ -133,7 +133,7 @@ Keep `/guides` working, with `/` as its canonical address. Keep forwarding old l
 ┌────────────────────────────────────────────────────────────┐
 │ Site header                                                │
 ├────────────────────────────────────────────────────────────┤
-│ Navy hero: site promise, intro, CSV download, artwork      │
+│ Navy hero: site promise, intro, artwork                    │
 ├────────────────────────────────────────────────────────────┤
 │ Guides thesis                                              │
 │ What this collection helps you decide and do               │

@@ -44,8 +44,7 @@ test("server-renders the guides as the home page", async () => {
   assert.match(html, /<link rel="canonical" href="http:\/\/localhost:3000\/"\/>/);
   assert.match(html, /Extensive guidance for(?:<!-- -->|\s|&nbsp;)+.*AI agent skills.*\./);
   assert.match(html, /troubleshoot/i);
-  assert.match(html, /href="\/data\/resources\.csv"/);
-  assert.match(html, /Download all resources \(CSV\)/);
+  assert.doesNotMatch(html, /resources\.csv|Download all resources/);
   assert.match(html, /<h2 id="guides-heading">Guides for building skills that hold up\.<\/h2>/);
   assert.match(html, /Search the guides/);
   assert.match(html, /<div class="header-menu">/);
@@ -64,7 +63,7 @@ test("server-renders the resource library as the second page", async () => {
   assert.match(html, /<h2 id="library-heading">All resources<\/h2>/);
   assert.match(html, /id="library"/);
   assert.match(html, PRIMARY_MENU);
-  assert.match(html, /href="\/data\/resources\.csv"/);
+  assert.match(html, /<a[^>]+href="\/data\/resources\.csv"[^>]*>Download all resources \(CSV\)/);
   assert.match(html, /href="\/guides\/resource-ratings"/);
   assert.doesNotMatch(html, /href="\/data\/resource-ratings\.md"/);
   assert.match(html, /aria-label="Filter resources"/);

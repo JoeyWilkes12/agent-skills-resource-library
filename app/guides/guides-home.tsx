@@ -19,13 +19,6 @@ export function GuidesHome() {
             Learn what skills are, build reliable workflows, troubleshoot what
             breaks, and evaluate whether they actually improve results.
           </p>
-          <a
-            className="hero-download-link"
-            href={`${basePath}/data/resources.csv`}
-            download="agent-skills-resource-library.csv"
-          >
-            Download all resources (CSV) <span aria-hidden="true">↓</span>
-          </a>
         </div>
         <div className="hero-artifact" aria-hidden="true">
           <span>SKILL</span>

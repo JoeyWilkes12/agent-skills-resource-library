@@ -131,6 +131,7 @@ function normalizeSubject(subject) {
     [/^Expand\b/i, "Expanded"],
     [/^Fix\b/i, "Fixed"],
     [/^Make\b/i, "Made"],
+    [/^Move\b/i, "Moved"],
     [/^Refine\b/i, "Refined"],
     [/^Remove\b/i, "Removed"],
     [/^Retire\b/i, "Retired"],
